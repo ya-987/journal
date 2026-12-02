@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル | KIBI Ability Research Institute Technical Journal</title>
+  <meta name="description" content="一般社団法人 機微力研究所 テクニカルジャーナル（Vol. 1, No. 1）研究ノート：AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル。">
+  <!-- Google Scholar / Academic Metadata -->
+  <meta name="citation_title" content="AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察">
+  <meta name="citation_author" content="山本 洋平">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_journal_title" content="KIBI Ability Research Institute Technical Journal">
+  <meta name="citation_volume" content="1">
+  <meta name="citation_issue" content="1">
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2c4f82;
+      --accent: #c59b27;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #222222;
+      --text-muted: #555555;
+      --border: #dce1e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #102440 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 1.6rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .journal-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 0.6rem;
+    }
+    header h1 {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+    }
+    header h1 a {
+      color: #ffffff;
+    }
+    header h1 a:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: #d6e0ee;
+      margin-bottom: 1rem;
+    }
+    .issn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.8rem;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.22);
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+    }
+    .issn-bar span strong {
+      color: #f3d27a;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.8rem;
+      padding: 0.8rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Main */
+    main {
+      padding: 2rem 1.5rem 3.5rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Article Styling */
+    .paper-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+    .paper-type {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8eef7;
+      padding: 0.2rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.7rem;
+    }
+    .paper-title-ja {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
+    }
+    .paper-title-en {
+      font-family: "Georgia", serif;
+      font-size: 1.02rem;
+      color: #444444;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .paper-authors {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 0.25rem;
+    }
+    .paper-affiliation {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .paper-citation-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .abstract-box {
+      background: #f8fafc;
+      border: 1px solid #d9e2ec;
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 2rem;
+      font-size: 0.93rem;
+    }
+    .abstract-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .keywords {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .paper-body h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .paper-body p {
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    .paper-body ul, .paper-body ol {
+      margin: 0.6rem 0 1.2rem 1.5rem;
+      font-size: 0.95rem;
+    }
+    .paper-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    .figure-box {
+      background: #fbfcfd;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.4rem 0;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #eef3f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .quote-box {
+      background: #f9fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.94rem;
+      color: #333333;
+    }
+
+    .paper-notes {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .paper-notes h4 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #1a222d;
+      color: #c5ced9;
+      padding: 2rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    footer .footer-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    footer a { color: #9ec5ff; }
+    .copyright {
+      max-width: 960px;
+      margin: 1.4rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      color: #8f9cad;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.35rem; }
+      section { padding: 1.3rem 1.2rem; }
+      .paper-title-ja { font-size: 1.22rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="journal-badge">Open Access Technical Journal</div>
+      <h1><a href="index.html">KIBI Ability Research Institute Technical Journal</a></h1>
+      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <div class="issn-bar">
+        <span><strong>ISSN (Online):</strong> 申請中（2026年12月取得予定）</span>
+        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="サイト内ナビゲーション">
+    <ul>
+      <li><a href="index.html">&larr; ジャーナル トップ（目次）へ戻る</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section>
+      <article>
+        <div class="paper-header">
+          <span class="paper-type">Research Note / 研究ノート（Article ID: KARI-RN-2026-02）</span>
+          <h2 class="paper-title-ja">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</h2>
+          <p class="paper-title-en">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety</p>
+          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+          <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+          <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 7–10 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>要旨 / Abstract</h3>
+          <p>
+            本研究ノートでは、AIおよび人事データ活用（HR Tech）が急速に進展する現代の組織運営において、人間の微細な感情や文脈の変化を察知・推測する能力である「機微力（KIBI）」が果たす役割を、テクノロジー（定量的予測・仮想実験）と人間的相互作用（多様性受容・心理的安全性）の二側面から考察する。まず、機微力データとHR Techを掛け合わせた9つの応用領域（科学採用、将来パフォーマンス分析、短期離職予測、適正配置、相性配属、ハイパフォーマー分析、エンゲージメント要因分析、退職・休職リスク分析）を体系化し、データ駆動型の仮想実験がもたらす試行錯誤の優位性を整理する。続いて、ダイバーシティ＆インクルージョン（D&amp;I）の現場における対人摩擦の克服プロセスに着目し、組織変化に伴う心理的揺らぎを吸収する「組織ダンパー（Organizational Damper）」としての機微力の機能的意義を提示する。
+          </p>
+          <p class="keywords"><strong>キーワード：</strong>機微力（KIBI）、HR Tech、ピープルアナリティクス、ダイバーシティ＆インクルージョン（D&amp;I）、心理的安全性、組織ダンパー</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1．はじめに</h3>
+          <p>
+            生成AIやデータサイエンスの社会実装が進むなか、組織の意思決定や人材マネジメントにおいても、経験と勘に依存した従来型アプローチから、データに基づく定量的・科学的なアプローチ（HR Tech／ピープルアナリティクス）への移行が加速している。一方で、組織のイノベーションや持続的成長の源泉は、多様な価値観を持つ個々人の相互作用と感情的な納得感にあり、単なる数値最適化のみでは組織内の摩擦や心理的疲弊を防ぐことはできない。
+          </p>
+          <p>
+            一般社団法人 機微力研究所では、人の気持ちの些細な変化を察知・推測する能力を<strong>「機微力（KIBI）」</strong>と定義し、その定量的測定手法および人材育成・組織開発への応用に関する研究を国内外の学会を通じて推進してきた。本研究ノートでは、テクノロジー（HR Tech）と人間の感性（機微力）を統合する枠組みと、多様な個が混ざり合う組織における「組織ダンパー」としての機微力の機能について整理する。
+          </p>
+
+          <h3>2．機微力とHR Techの統合：9つの応用領域と仮想実験の意義</h3>
+          <p>
+            機微力の測定データおよび行動指標をHR Techと掛け合わせることで、採用から配置、育成、リテンションに至る人材マネジメントの全プロセスを構造的に高度化することが可能となる。現在、当研究所および連携現場において検討・検証が進められている主要テーマは、以下の9領域に大別される（図表1）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表1　機微力データとHR Techの掛け算による9つの研究・応用領域</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">フェーズ</th>
+                  <th style="width: 76%;">具体的な分析・モデル化テーマ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>採用・初期適応</strong></td>
+                  <td>
+                    ① 人事データマネジメントおよび統計技術を活用した科学採用<br>
+                    ② 新規採用者の将来パフォーマンス分析<br>
+                    ③ 新規採用者の短期離職可能性分析（予測）
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>配置・チーム編成</strong></td>
+                  <td>
+                    ④ 適正配置モデルの構築<br>
+                    ⑤ 相性スコアに基づく相性配属（チームダイナミクス最適化）
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>育成・活躍支援</strong></td>
+                  <td>
+                    ⑥ ハイパフォーマー特性分析<br>
+                    ⑦ エンゲージメント向上要因分析
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>ウェルビーイング・予防</strong></td>
+                  <td>
+                    ⑧ 従業員別退職リスク分析<br>
+                    ⑨ 従業員別休職リスク分析（メンタルヘルス不調の早期予兆検知）
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            HR Techにおけるモデル構築は、仮説設定と検証を地道に繰り返す試行錯誤のプロセスである。予測結果と現実のギャップを真摯に見つめ、継続的にモデルを修正していく根気が求められる。一方で、データとシミュレーションを用いるアプローチには、<strong>「仮想実験（Virtual Experiment）」</strong>としての大きな利点がある。現実の組織では実行リスクが高い施策や、従来の常識からは外れた斬新な配置・介入アイデアであっても、仮想空間上で迅速かつ安全に試行・検証できる点は、組織開発における探索スピードを飛躍的に高める要因となる。
+          </p>
+
+          <h3>3．ダイバーシティ＆インクルージョンにおける「機微力」の役割</h3>
+          <p>
+            テクノロジーによる定量的アプローチと並行して不可欠なのが、人間の感情や意識の層に対するアプローチである。多様なバックグラウンドを持つメンバーが協働するダイバーシティ＆インクルージョン（D&amp;I）の現場では、単なる理論の知識習得だけでは本質的な相互理解には到達しない。
+          </p>
+          <p>
+            機微力（KIBI理論）の導入現場における実践的対話からは、以下の段階的プロセスが浮かび上がる。
+          </p>
+
+          <div class="quote-box">
+            <strong>認知的理解から情緒的共鳴へのプロセス：</strong><br>
+            1. まず、KIBI理論を知識として体系的に理解する（認知的基盤の形成）。<br>
+            2. 次に、実際の対話の場で「機微」が絡み合い、価値観の衝突や心理的痛みを伴う相互作用を経験する（本質的な関係構築の起点）。<br>
+            3. その摩擦を経て初めて、他者の異質性を排除せず「異なることを良しとし、混ざり合うことを宝とする」ための<strong>共通言語</strong>として機微力が機能し始める。
+          </div>
+
+          <p>
+            組織内イノベーションの鍵は、異なる専門性や文化を持つ部署・メンバー同士が、画一化されるのではなく「異なるまま」相互を受け入れ、新たな価値へと結合できるか否かにある。機微力は、この異質性の結合を媒介するインターフェースとして機能する。
+          </p>
+
+          <h3>4．「組織ダンパー」としての機微力と今後の展望</h3>
+          <p>
+            環境変化やテクノロジー導入が激しい現代の組織においては、構造改革や方針転換に伴う心理的な「揺れ」が不可避的に発生する。機微力を組織全体へ浸透させる本質的意義は、この揺れを吸収・緩和する<strong>「組織ダンパー（Organizational Damper）」</strong>としての機能にある。
+          </p>
+          <p>
+            建築構造における制震ダンパーが外部からの衝撃エネルギーを吸収して建物の崩壊を防ぐように、組織メンバー一人ひとりが機微力を備えることで、変化に対する心理的な衝撃が緩衝され、組織全体の<strong>心理的安全性（Psychological Safety）</strong>が担保される。AI・HR Techによる客観的なデータ駆動と、機微力による人間的な緩衝作用を両輪として実装していくことが、次世代の自律分散型組織運営における重要な設計原理となる。
+          </p>
+
+          <div class="paper-notes">
+            <h4>注記・参考文献 / Notes &amp; References</h4>
+            <ul>
+              <li><strong>初出・再構成に関する注記：</strong>本研究ノートは、著者が過去に発表した専門誌コラム（2021年7月寄稿「AI時代・感性の時代にこそ大切にしたい『機微力』〜テクノロジーとの掛け算。その現場から〜」）の知見を基礎とし、一般社団法人 機微力研究所の非営利学術研究の立場から、HR Tech応用領域の体系化および組織論的視座を加えて再構成・発展させたものである。</li>
+              <li><strong>利益相反（COI）の開示：</strong>本研究ノートは一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用製品・検定・サービスの推奨を目的とするものではない。</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; ジャーナル トップ（目次）へ戻る</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+      </div>
+      <div>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 KIBI Ability Research Institute. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
