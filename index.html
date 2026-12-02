@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KIBI Ability Research Institute Technical Journal | Vol. 1, No. 1 (2026)</title>
   <meta name="description" content="一般社団法人 機微力研究所（KIBI Ability Research Institute）が発行するオンライン学術・技術報告誌。創刊号（Vol. 1, No. 1）全文公開ページ。">
+  <!-- Google Scholar / Academic Metadata (Article 1) -->
+  <meta name="citation_title" content="非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針">
+  <meta name="citation_author" content="山本 洋平">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_journal_title" content="KIBI Ability Research Institute Technical Journal">
+  <meta name="citation_volume" content="1">
+  <meta name="citation_issue" content="1">
   <style>
     :root {
       --primary: #1b365d;
@@ -17,6 +24,7 @@
       --border: #dce1e7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
       background-color: var(--bg);
@@ -117,7 +125,7 @@
       border: 1px solid #d5dfec;
       padding: 0.9rem 1.25rem;
       border-radius: 4px;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -134,8 +142,110 @@
       color: var(--text-muted);
     }
 
+    /* Table of Contents Cards */
+    .toc-wrapper {
+      margin-bottom: 2.4rem;
+    }
+    .toc-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+    .toc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .toc-card {
+      background: #fbfcfd;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--primary);
+      border-radius: 5px;
+      padding: 1rem 1.25rem;
+      transition: background-color 0.15s ease;
+    }
+    .toc-card.featured-new {
+      border-left-color: var(--accent);
+    }
+    .toc-card:hover {
+      background: #f4f7fb;
+    }
+    .toc-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .toc-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8eef7;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+    }
+    .toc-badge.note {
+      color: #7c5c00;
+      background: #fbf3db;
+    }
+    .toc-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.45;
+      margin-bottom: 0.3rem;
+    }
+    .toc-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .toc-action {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 0.25rem 0.85rem;
+      border-radius: 3px;
+    }
+    .toc-action:hover {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Next Article Banner */
+    .next-article-box {
+      margin-top: 2rem;
+      background: #f8fafc;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 1.1rem 1.35rem;
+    }
+    .next-article-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #7c5c00;
+      margin-bottom: 0.3rem;
+    }
+    .next-article-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
     /* Full Article Styling */
     .paper-header {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
       border-bottom: 2px solid var(--primary);
       padding-bottom: 1.4rem;
       margin-bottom: 1.8rem;
@@ -386,7 +496,9 @@
 
   <nav aria-label="サイト内ナビゲーション">
     <ul>
-      <li><a href="#current-issue">創刊号（Vol. 1, No. 1）全文</a></li>
+      <li><a href="#current-issue">創刊号（Vol. 1, No. 1）目次</a></li>
+      <li><a href="#article-01">技術報告（01）</a></li>
+      <li><a href="rn-2026-02.html">研究ノート（02）</a></li>
       <li><a href="#about">本誌について</a></li>
       <li><a href="#policy">編集・倫理方針</a></li>
       <li><a href="#publisher">発行機関・奥付</a></li>
@@ -395,7 +507,7 @@
 
   <main class="container">
 
-    <!-- 最新号（創刊号・本文全文掲載） -->
+    <!-- 最新号（創刊号・目次＋第1論文全文掲載） -->
     <section id="current-issue">
       <h2>最新号 / Current Issue</h2>
       <div class="issue-meta">
@@ -403,7 +515,35 @@
         <span class="pubdate">発行日：2026年12月（Published: December 2026）</span>
       </div>
 
-      <article>
+      <!-- 収録記事一覧（目次） -->
+      <div class="toc-wrapper">
+        <div class="toc-heading">収録記事一覧 / Table of Contents（全2編）</div>
+        <div class="toc-grid">
+          <div class="toc-card">
+            <div class="toc-card-meta">
+              <span class="toc-badge">Technical Report / 技術報告</span>
+              <span>Article ID: KARI-TR-2026-01</span>
+              <span>pp. 1–6</span>
+            </div>
+            <div class="toc-title">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</div>
+            <div class="toc-author">山本 洋平（一般社団法人 機微力研究所）</div>
+            <a href="#article-01" class="toc-action">このページで全文を読む &darr;</a>
+          </div>
+
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta">
+              <span class="toc-badge note">Research Note / 研究ノート</span>
+              <span>Article ID: KARI-RN-2026-02</span>
+              <span>pp. 7–10</span>
+            </div>
+            <div class="toc-title">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</div>
+            <div class="toc-author">山本 洋平（一般社団法人 機微力研究所）</div>
+            <a href="rn-2026-02.html" class="toc-action">全文ページを読む &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <article id="article-01">
         <div class="paper-header">
           <span class="paper-type">Technical Report / 技術報告（Article ID: KARI-TR-2026-01）</span>
           <h3 class="paper-title-ja">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</h3>
@@ -581,6 +721,12 @@
               <li><strong>関連学会発表：</strong>山本洋平, 飯島美帆, 小間菜月, 関研一，「人の気持ちの些細な変化を察する能力の測定方法に関する検討」，第28回国際P2M学会 秋季研究発表大会 予稿集．</li>
               <li><strong>利益相反（COI）の開示：</strong>本報告は一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用製品・サービスの推奨を目的とするものではない。</li>
             </ul>
+          </div>
+
+          <div class="next-article-box">
+            <div class="next-article-label">Vol. 1, No. 1 収録記事（次ページ）</div>
+            <div class="next-article-title">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察（研究ノート / KARI-RN-2026-02）</div>
+            <a href="rn-2026-02.html" class="toc-action">全文ページを読む &rarr;</a>
           </div>
         </div>
       </article>
