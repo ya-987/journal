@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIBI Ability Research Institute Technical Journal | Vol. 1, No. 1 (2027)</title>
+  <meta name="description" content="一般社団法人 機微力研究所（KIBI Ability Research Institute）が発行するオンライン学術・技術報告誌。創刊号（Vol. 1, No. 1）全文公開ページ。">
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2c4f82;
+      --accent: #c59b27;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #222222;
+      --text-muted: #555555;
+      --border: #dce1e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #102440 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .journal-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+    }
+    header h1 {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #d6e0ee;
+      margin-bottom: 1.2rem;
+    }
+    .issn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      font-size: 0.88rem;
+      background: rgba(0,0,0,0.22);
+      padding: 0.7rem 1rem;
+      border-radius: 4px;
+    }
+    .issn-bar span strong {
+      color: #f3d27a;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.8rem;
+      padding: 0.85rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Main */
+    main {
+      padding: 2.2rem 1.5rem 3.5rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+    }
+    section > h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Issue Header */
+    .issue-meta {
+      background: #f1f4f9;
+      border: 1px solid #d5dfec;
+      padding: 0.9rem 1.25rem;
+      border-radius: 4px;
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .issue-meta .vol {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .issue-meta .pubdate {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Full Article Styling */
+    .paper-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+    .paper-type {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8eef7;
+      padding: 0.2rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.7rem;
+    }
+    .paper-title-ja {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
+    }
+    .paper-title-en {
+      font-family: "Georgia", serif;
+      font-size: 1.02rem;
+      color: #444444;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .paper-authors {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 0.25rem;
+    }
+    .paper-affiliation {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .paper-citation-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .abstract-box {
+      background: #f8fafc;
+      border: 1px solid #d9e2ec;
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 2rem;
+      font-size: 0.93rem;
+    }
+    .abstract-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .keywords {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .paper-body h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .paper-body h4 {
+      font-size: 1rem;
+      color: #222222;
+      margin: 1.3rem 0 0.5rem;
+    }
+    .paper-body p {
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    .paper-body ul, .paper-body ol {
+      margin: 0.6rem 0 1.2rem 1.5rem;
+      font-size: 0.95rem;
+    }
+    .paper-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Figures & Tables in Paper */
+    .figure-box {
+      background: #fbfcfd;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+    .factor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+    .factor-item {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.86rem;
+    }
+    .factor-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem 1.2rem;
+      font-size: 0.87rem;
+      list-style: none;
+      margin: 0 !important;
+    }
+    .param-grid li {
+      padding: 0.3rem 0.5rem;
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 3px;
+      margin-bottom: 0 !important;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.6rem 0;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #eef3f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .paper-notes {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .paper-notes h4 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+
+    /* Info Table */
+    table.meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    table.meta-table th, table.meta-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.meta-table th {
+      width: 28%;
+      color: var(--primary);
+      background: #f9fafc;
+      font-weight: 600;
+    }
+
+    /* Policy List */
+    .policy-list {
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+    }
+    .policy-list li {
+      margin-bottom: 0.65rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a222d;
+      color: #c5ced9;
+      padding: 2rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    footer .footer-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    footer a { color: #9ec5ff; }
+    .copyright {
+      max-width: 960px;
+      margin: 1.4rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      color: #8f9cad;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.45rem; }
+      section { padding: 1.3rem 1.2rem; }
+      .paper-title-ja { font-size: 1.25rem; }
+      table.meta-table th { width: 38%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="journal-badge">Open Access Technical Journal</div>
+      <h1>KIBI Ability Research Institute Technical Journal</h1>
+      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <div class="issn-bar">
+        <!-- ▼ ISSN取得後に「ISSN XXXX-XXXX (Online)」へ書き換えてください -->
+        <span><strong>ISSN (Online):</strong> 申請中（2027年1月取得予定）</span>
+        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="サイト内ナビゲーション">
+    <ul>
+      <li><a href="#current-issue">創刊号（Vol. 1, No. 1）全文</a></li>
+      <li><a href="#about">本誌について</a></li>
+      <li><a href="#policy">編集・倫理方針</a></li>
+      <li><a href="#publisher">発行機関・奥付</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- 最新号（創刊号・本文全文掲載） -->
+    <section id="current-issue">
+      <h2>最新号 / Current Issue</h2>
+      <div class="issue-meta">
+        <span class="vol">Vol. 1, No. 1（創刊号）</span>
+        <span class="pubdate">発行日：2027年1月（Published: January 2027）</span>
+      </div>
+
+      <article>
+        <div class="paper-header">
+          <span class="paper-type">Technical Report / 技術報告（Article ID: KARI-TR-2027-01）</span>
+          <h3 class="paper-title-ja">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</h3>
+          <p class="paper-title-en">Structural Analysis of "KIBI Ability" in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction</p>
+          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+          <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+          <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 1–6 | 公開日：2027年1月 | オープンアクセス（HTML全文公開）</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>要旨 / Abstract</h3>
+          <p>
+            本技術報告では、人間の微細な感情の揺らぎや文脈の変化を察知し、適切な相互作用を導く能力である「機微力（KIBI）」の理論的構造を整理したうえで、非対面・オンラインコミュニケーション環境特有の認知的負荷および相互作用摩擦のメカニズムを明らかにする。機微力を構成する5つのファクター（状況想像力・リアクション力・気持ち察し力・共感力・柔軟性）および醸成の3要素（相手軸思考・自己相対化・アクセプタンス）を提示し、対面・ビデオ・電話の3条件を比較した面接模擬実験（SD法による印象ずれ値分析および行動観察）の知見を踏まえ、非対面時に影響を与える16のマルチモーダル・パラメータと、音声伝達遅延（双方向約0.30秒）が日常会話の「間」（約0.2秒）との乖離を通じて疲労を誘発する構造を分析する。最後に、非言語・言語・音響の3領域を統合した5つの摩擦低減ガイドラインを体系化し、今後のHuman-in-the-Loop型AIインタラクションおよび教育現場支援への応用可能性を展望する。
+          </p>
+          <p class="keywords"><strong>キーワード：</strong>機微力（KIBI）、オンラインコミュニケーション、非言語インタラクション、SD法、マルチモーダル分析、Human-in-the-Loop</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1．はじめに</h3>
+          <p>
+            リモートワークやオンライン教育の定着に伴い、組織運営や学習支援の場におけるコミュニケーション様式は、従来の対面（Face-to-Face：以下、F2F）を前提としたモデルから、画面と音声を介した非対面・ハイブリッド型へと構造的に移行している。F2F環境においては、空間の共有を通じた暗黙知の伝達やハイコンテクストな関係構築が自然に行われてきたが、二次元の画面と制限された音響チャネルのみを介するオンライン環境では、微細な非言語情報が欠落・変質しやすく、意図しない齟齬や心理的疲労、さらにはメンタルヘルス上の課題を引き起こす要因となっている。
+          </p>
+          <p>
+            一般社団法人 機微力研究所では、東京大学・東京工科大学・千葉工業大学等の研究機関との学術的連携を通じて、人間のわずかな感情の揺らぎを感じ取り、相手の状況や内面を察知して最適な応答を導く能力を<strong>「機微力（KIBI Ability）」</strong>と定義し、その定量的測定および理論化を進めてきた。本報告では、機微力の構成要素を体系化するとともに、非対面環境におけるコミュニケーション特性の実証的知見と、摩擦を低減するための実践的ガイドラインを技術報告として整理する。
+          </p>
+
+          <h3>2．「機微力（KIBI）」の理論的構造と醸成要因</h3>
+          <p>
+            機微力は単一の性格特性ではなく、「相手を知る」プロセスと「自己を調整する」プロセスが連動する複合的能力である。これまでの研究により、機微力は以下の5つのファクターから構成されることが整理されている（図表1）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表1　機微力（KIBI）を構成する5つのファクター</div>
+            <div class="factor-grid">
+              <div class="factor-item">
+                <strong>① 状況想像力</strong>
+                相手が置かれている環境・文脈・制約条件を立体的に把握する力。
+              </div>
+              <div class="factor-item">
+                <strong>② リアクション力</strong>
+                視線・頷き・声色など、相手の微細な外表的変化を即座に察知する力。
+              </div>
+              <div class="factor-item">
+                <strong>③ 気持ち察し力</strong>
+                外表的サインの背後にある相手の心の揺らぎや感情変化を推論する力。
+              </div>
+              <div class="factor-item">
+                <strong>④ 共感力</strong>
+                自己と他者の価値観の違いを理解したうえで、相手の目線に立って捉える力。
+              </div>
+              <div class="factor-item">
+                <strong>⑤ 柔軟性</strong>
+                把握した状況と感情に基づき、相手にとって最適な応答や振る舞いを模索する力。
+              </div>
+            </div>
+          </div>
+
+          <p>
+            さらに、機微力の醸成・育成においては、次の3つの認知的態度が基盤として機能する。
+          </p>
+          <ol>
+            <li><strong>相手軸思考：</strong>自己の前提を一旦保留し、相手の立場から同一の事象を再構成して思考・感受しようとする志向性。</li>
+            <li><strong>自己相対化：</strong>自己視点でも相手視点でもなく、第三者的な俯瞰視点から相互作用全体を客観的に捉えるメタ認知能力。</li>
+            <li><strong>アクセプタンス（受容）：</strong>相手の言動に対して拙速に評価・反発せず、まず事象をありのまま受け入れたうえで共通点と相違点を識別する態度。</li>
+          </ol>
+
+          <h3>3．非対面環境における相互作用特性と実証実験の知見</h3>
+          <h4>3.1 オンライン特有の副次的効果と潜在的リスク</h4>
+          <p>
+            オンラインコミュニケーションは必ずしもF2Fの劣化版ではない。たとえば、進行役の接続トラブルといった不測の事態において、参加者が即座に声掛けを行ったり、ホスト不在の時間を自律的に活用してフラットな議論へ移行したりするなど、階層性を超えた相互承認が生まれやすい側面を持つ。一方で、画面越しには物理的な緊張感が緩和される反面、発言の責任感が希薄化しやすく、「言い逃げ」や情緒的なすれ違いが潜在化しやすいという構造的課題も存在する。
+          </p>
+
+          <h4>3.2 対面・ビデオ・電話の比較実験（SD法および行動観察）</h4>
+          <p>
+            コミュニケーション媒体の違いが「相手の気持ちの察しやすさ」に与える影響を検証するため、採用面接を模した「対面面接」「ビデオ面接」「電話面接」の3条件による官能評価試験および動画行動観察を実施した（山本ほか, 国際P2M学会発表）。実験では、応募者が面接官から受けた印象と、面接官自身が与えたと認識している印象を、SD法（Semantic Differential法：7段階尺度、「つめたい—温かい」「緊張した—リラックスした」等の形容詞対）を用いて評価し、両者の「ずれ値」を算出するとともに、アイコンタクト・頷き・笑顔の単独および同期頻度を計測した。
+          </p>
+          <p>
+            その結果、対面条件と比較してビデオ条件および電話条件では、相手の微細な情緒変化を察知する精度（印象の一致度）が変化することが確認された。特に視覚情報を欠く電話条件では、「リラックス」「温和」の指標が低下する一方で「頼りがい」が過大に評価される傾向が見られ、媒体特性によって対人印象に系統的なバイアスが生じることが示唆された。
+          </p>
+
+          <h3>4．非対面時の16パラメータと「間」の遅延による認知的疲労</h3>
+          <p>
+            非対面コミュニケーションの質を左右する要素は、言語内容のみならず、視覚・聴覚・環境条件を含む多層的なパラメータから成る。本研究では、非対面時の印象形成および相互作用に影響を与える主要素として、以下の16パラメータを抽出した（図表2）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表2　非対面コミュニケーションに影響を与える16パラメータ</div>
+            <ul class="param-grid">
+              <li>① 頷きの回数・速度</li>
+              <li>② 笑顔の頻度</li>
+              <li>③ 目線（視線位置）</li>
+              <li>④ 姿勢・ジェスチャー</li>
+              <li>⑤ 間・相槌のタイミング</li>
+              <li>⑥ 瞬きの回数・速度</li>
+              <li>⑦ 話す速度（発話速度）</li>
+              <li>⑧ 声の高低（ピッチ）</li>
+              <li>⑨ 表情の変化</li>
+              <li>⑩ 眼鏡（瞳孔の視認性）</li>
+              <li>⑪ マスク（口元の視認性）</li>
+              <li>⑫ 気遣いの言葉の有無</li>
+              <li>⑬ 包容力（総合的受容感）</li>
+              <li>⑭ 息づかい（吐息等）</li>
+              <li>⑮ 音響環境（雑音・干渉）</li>
+              <li>⑯ モニターの大小・解像度</li>
+            </ul>
+          </div>
+
+          <p>
+            また、オンライン環境特有の疲労感の主要因として、<strong>音声伝達遅延と日常会話の「間」の乖離</strong>が挙げられる。一般的なネットワーク経由の音声伝達では一方向あたり約0.15秒、双方向で約0.30秒の遅延が発生する。これに対し、人間の日常会話における自然な発話交代の静寂（「間」）は約0.2秒とされている。この約0.1秒の微細なズレを人間の脳は違和感や認知的摩擦として敏感に検知し続けるため、画面の凝視や複数ウィンドウの横断、空間距離感の喪失と相まって、F2Fとは異質の疲労が蓄積する。さらに、この「間」の取りにくさは、場を和ませるユーモアや笑いの総量を減少させる要因にもなっている。
+          </p>
+
+          <h3>5．摩擦低減のための5つのガイドライン</h3>
+          <p>
+            以上の実証的知見およびパラメータ分析に基づき、【非言語面】【言語面】【音響面】の3分野を統合した「非対面コミュニケーション摩擦低減ガイドライン」を5項目に体系化した（図表3）。物理的な機材や回線品質の問題を除き、参加者および主催者の双方の振る舞いを設計することで、心理的不快感や発言躊躇を構造的に緩和できる。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表3　非対面コミュニケーションにおける5つの課題と対策ガイドライン</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 17%;">区分</th>
+                  <th style="width: 27%;">顕在化する課題</th>
+                  <th style="width: 32%;">具体的な対策（行動設計）</th>
+                  <th style="width: 24%;">期待される効果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>参加者側 ①</strong><br>（非言語）</td>
+                  <td>カメラ越しに常に視線が合っている状態が「監視感・不快感」を生みやすい。</td>
+                  <td>あえて視線を外す、メモを取る等の動きを加える。視線を合わせる際は頷きや相槌を意図的に大きく示す。</td>
+                  <td>心理的不快感が軽減され、話しやすい好印象が形成される。</td>
+                </tr>
+                <tr>
+                  <td><strong>参加者側 ②</strong><br>（非言語）</td>
+                  <td>遅延により発言のタイミング（ターンテイキング）を見計らうことが難しい。</td>
+                  <td>少し前のめりに座り直す、ミュートを明示的に解除するなど、発話意図の視覚的サインを出す。</td>
+                  <td>周囲が画面上の微細なサインを察知しやすくなり、円滑な発言交代が促される。</td>
+                </tr>
+                <tr>
+                  <td><strong>参加者側 ③</strong><br>（言語・音響）</td>
+                  <td>言語化能力への苦手意識から消極的な姿勢に終始しがちになる。</td>
+                  <td>ジェスチャーと柔らかい表情を併用し、語彙の巧拙よりも発話に込めた「思い」と適切な音圧を意識する。</td>
+                  <td>聞き手に誠実な意図が伝わり、対人評価と信頼感が向上する。</td>
+                </tr>
+                <tr>
+                  <td><strong>主催者側 ④</strong><br>（非言語）</td>
+                  <td>相手の反応が分かりづらいため、一方的な発話や過度なリアクション要求に陥る。</td>
+                  <td>一方通行を避け、参加者の声を都度確認しながら進行する。参加者側も頷きや笑顔で応答を返す。</td>
+                  <td>双方向のフィードバックループが回復し、安定した場の空気が醸成される。</td>
+                </tr>
+                <tr>
+                  <td><strong>主催者側 ⑤</strong><br>（総合・場づくり）</td>
+                  <td>主催者都合の進行に偏り、一部参加者が関与しづらい空気が固定化する。</td>
+                  <td>互いの立場から見た不安を理解し、譲歩と安心の提供を前提とした進行設計を継続する。</td>
+                  <td>場の淀みや歪みが可視化され、組織課題の解決と創発的な議論に繋がる。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>6．おわりに：生成AI・マルチモーダル計測時代への展望</h3>
+          <p>
+            F2Fコミュニケーションにおいて人々が無意識に共有している「場の空気」や「熱量」は、オンライン環境では二次元の映像と音声という限定的なチャネルへと圧縮される。しかし、他者理解を志向する内省と「機微力（KIBI）」の重要性は、非対面環境や生成AIが介在する現代においてこそ一層高まっている。
+          </p>
+          <p>
+            本報告で整理した16パラメータおよび5つのファクターは、現在当研究所が推進しているマルチモーダル感性AIを用いた非接触型の「認知的摩擦（Cognitive Friction）」および「深い納得（Deep Conviction）」の検知モデル、ならびに教育現場におけるHuman-in-the-Loop型の授業設計検証モデルの基礎理論として継承されている。今後は、人間の暗黙知を代替するのではなく拡張するAIインタラクションの設計原理として、さらなる実証研究を進めていく。
+          </p>
+
+          <div class="paper-notes">
+            <h4>注記・参考文献 / Notes &amp; References</h4>
+            <ul>
+              <li><strong>初出・再構成に関する注記：</strong>本技術報告は、著者が過去に発表した商業誌寄稿（『企業と人材』2020年8月号, pp. 40–45）および学会発表の知見を基礎とし、一般社団法人 機微力研究所の非営利学術研究の立場から、理論体系および最新の研究展望を加えて全面的に再構成・発展させたものである。</li>
+              <li><strong>関連学会発表：</strong>山本洋平, 飯島美帆, 小間菜月, 関研一，「人の気持ちの些細な変化を察する能力の測定方法に関する検討」，第28回国際P2M学会 秋季研究発表大会 予稿集．</li>
+              <li><strong>利益相反（COI）の開示：</strong>本報告は一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用製品・サービスの推奨を目的とするものではない。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 本誌について -->
+    <section id="about">
+      <h2>本誌について / Aims &amp; Scope</h2>
+      <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">
+        『KIBI Ability Research Institute Technical Journal』は、一般社団法人 機微力研究所が発行するオンライン学術・技術報告誌です。人間の微細な認知・感性・文脈判断を構造化する「機微力（KIBI）」の理論研究、教育工学・インストラクショナルデザイン（ID）、Human-in-the-Loop型AIインタラクション、および自律分散型AI組織運営に関する最新の研究成果・技術報告・研究ノートを迅速かつオープンに公開することを目的としています。
+      </p>
+      <p style="font-size: 0.94rem;">
+        本誌に掲載されるすべての論文・技術報告は、非営利の学術的知見の共有を目的として無料で閲覧・利用可能です（オープンアクセス）。
+      </p>
+    </section>
+
+    <!-- 編集・倫理方針 -->
+    <section id="policy">
+      <h2>編集・研究倫理方針 / Editorial &amp; Ethics Policy</h2>
+      <ul class="policy-list">
+        <li><strong>品質管理（作成と検証の分離）：</strong>掲載原稿は、所内の独立した品質検証プロセスおよび編集委員会の確認を経て公開されます。なお、本誌は所内テクニカルレポート・技術報告誌であり、外部学会の査読付き原著論文とは明確に区分して管理します。</li>
+        <li><strong>研究倫理・利益相反（COI）管理：</strong>人間を対象とする実証データを含む報告については、匿名加工・インフォームドコンセント等の倫理的配慮を徹底し、関連企業等との利益相反（COI）がある場合は本文中に明記します。</li>
+        <li><strong>著作権：</strong>掲載記事の著作権は特段の記載がない限り著者または一般社団法人 機微力研究所に帰属します。出典を明記した学術的引用を歓迎します。</li>
+      </ul>
+    </section>
+
+    <!-- 発行機関・奥付（ISSN審査必須情報） -->
+    <section id="publisher">
+      <h2>発行機関・奥付 / Publisher Information</h2>
+      <table class="meta-table">
+        <tr>
+          <th>誌名（Title）</th>
+          <td>KIBI Ability Research Institute Technical Journal<br>（一般社団法人 機微力研究所 テクニカルジャーナル）</td>
+        </tr>
+        <tr>
+          <th>ISSN（Online）</th>
+          <td>申請中（2027年1月取得予定）</td>
+        </tr>
+        <tr>
+          <th>刊行頻度・創刊</th>
+          <td>不定期刊（年1回以上発行） / 2027年1月創刊（Vol. 1, No. 1）</td>
+        </tr>
+        <tr>
+          <th>発行機関（Publisher）</th>
+          <td>一般社団法人 機微力研究所（KIBI Ability Research Institute）</td>
+        </tr>
+        <tr>
+          <th>代表者・編集長</th>
+          <td>山本 洋平（Yohei Yamamoto）</td>
+        </tr>
+        <tr>
+          <th>出版地・所在地<br>（Place of Publication）</th>
+          <td>〒110-0016 東京都台東区台東3-42-7 2階（日本 / Tokyo, Japan）</td>
+        </tr>
+        <tr>
+          <th>連絡先・公式サイト</th>
+          <td>TEL：03-6848-1191<br>公式サイト：<a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">https://kibi-lab.or.jp/</a></td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+      </div>
+      <div>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2027 KIBI Ability Research Institute. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
