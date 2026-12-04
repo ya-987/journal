@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究 | KIBI Ability Research Institute Technical Journal</title>
+  <meta name="description" content="一般社団法人 機微力研究所 テクニカルジャーナル（Vol. 1, No. 1）事例研究報告：機微力相互作用モデル（P-E-A構造）に基づくマネジャー職と営業スペシャリスト職の個人内能力プロファイル対比。">
+  <!-- Google Scholar / Academic Metadata -->
+  <meta name="citation_title" content="機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比">
+  <meta name="citation_author" content="山本 洋平">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_journal_title" content="KIBI Ability Research Institute Technical Journal">
+  <meta name="citation_volume" content="1">
+  <meta name="citation_issue" content="1">
+  <meta name="citation_firstpage" content="11">
+  <meta name="citation_lastpage" content="16">
+  <meta name="citation_issn" content="2761-1663">
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2c4f82;
+      --accent: #c59b27;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #222222;
+      --text-muted: #555555;
+      --border: #dce1e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #102440 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 1.6rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .journal-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 0.6rem;
+    }
+    header h1 {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+    }
+    header h1 a {
+      color: #ffffff;
+    }
+    header h1 a:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: #d6e0ee;
+      margin-bottom: 1rem;
+    }
+    .issn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.8rem;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.22);
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+    }
+    .issn-bar span strong {
+      color: #f3d27a;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.8rem;
+      padding: 0.8rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Main */
+    main {
+      padding: 2rem 1.5rem 3.5rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Article Styling */
+    .paper-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+    .paper-type {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1f5c3a;
+      background: #e6f4ec;
+      padding: 0.2rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.7rem;
+    }
+    .paper-title-ja {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
+    }
+    .paper-title-en {
+      font-family: "Georgia", serif;
+      font-size: 1.02rem;
+      color: #444444;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .paper-authors {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 0.25rem;
+    }
+    .paper-affiliation {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .paper-citation-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .abstract-box {
+      background: #f8fafc;
+      border: 1px solid #d9e2ec;
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 2rem;
+      font-size: 0.93rem;
+    }
+    .abstract-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .keywords {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .paper-body h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .paper-body h4 {
+      font-size: 1rem;
+      color: #222222;
+      margin: 1.3rem 0 0.5rem;
+    }
+    .paper-body p {
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    .paper-body ul, .paper-body ol {
+      margin: 0.6rem 0 1.2rem 1.5rem;
+      font-size: 0.95rem;
+    }
+    .paper-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    .figure-box {
+      background: #fbfcfd;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+    .pea-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .pea-card {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+    }
+    .pea-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.93rem;
+      margin-bottom: 0.3rem;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.4rem 0;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #eef3f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .quote-box {
+      background: #f9fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.94rem;
+      color: #333333;
+    }
+
+    .paper-notes {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .paper-notes h4 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #1a222d;
+      color: #c5ced9;
+      padding: 2rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    footer .footer-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    footer a { color: #9ec5ff; }
+    .copyright {
+      max-width: 960px;
+      margin: 1.4rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      color: #8f9cad;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.35rem; }
+      section { padding: 1.3rem 1.2rem; }
+      .paper-title-ja { font-size: 1.22rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="journal-badge">Open Access Technical Journal</div>
+      <h1><a href="index.html">KIBI Ability Research Institute Technical Journal</a></h1>
+      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <div class="issn-bar">
+        <span><strong>ISSN 2761-1663 (Online)</strong></span>
+        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="サイト内ナビゲーション">
+    <ul>
+      <li><a href="index.html">&larr; ジャーナル トップ（目次）へ戻る</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section>
+      <article>
+        <div class="paper-header">
+          <span class="paper-type">Case Study / 事例研究報告（Article ID: KARI-CS-2026-03）</span>
+          <h2 class="paper-title-ja">機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</h2>
+          <p class="paper-title-en">An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles</p>
+          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+          <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+          <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 11–16 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>要旨 / Abstract</h3>
+          <p>
+            本事例研究報告では、企業組織におけるキャリア登用・役割配置（マネジャー職と営業スペシャリスト職）のミスマッチおよびそれに伴う離職リスクという実践的課題に対し、ニクラス・ルーマン（Niklas Luhmann）の相互作用システム論を援用した「機微力相互作用モデル（P-E-A構造：PERCEPTION–EMOTION–ACTION）」を用いた探索的検証の結果を報告する。従来の人事評価や適性検査がスコアの絶対値による序列化に偏りがちであったのに対し、本研究では6つの能力領域（機微力、知的資本、心理的資本、社会的資本、異文化理解、多文化共生）から構成される定量的評価結果をP-E-Aの3段階へマッピングし、個人内における相対的な順位構造（個人内プロファイル）に着目した。都内人材系営業組織を対象とした混合研究法（定性インタビューによるコンピテンシー仮説構築と、モデル人材4名の定量データ対比）の結果、マネジャー職モデル（2名）はいずれもPERCEPTION（知覚）が最上位に位置する「知覚優位型」を示した一方、営業スペシャリスト職モデル（2名）はいずれもPERCEPTIONが相対的に最下位となりEMOTION・ACTIONが上位を占める「情動・行動優位型」を示すという明確な対照性が観察された。最後に、本モデルを選別（スクリーニング）ではなく「配置後のエンゲージメント向上と組織適応（マインドマッチ）支援」へ応用する倫理的意義と、小標本（<em>N</em> = 4）に基づく探索的事例研究としての限界を論じる。
+          </p>
+          <p class="keywords"><strong>キーワード：</strong>機微力相互作用モデル、P-E-A構造、個人内能力プロファイル、コンピテンシーモデル、マインドマッチ、混合研究法、職務役割適合性</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1．はじめに：研究背景と課題設定</h3>
+          <p>
+            多くの日本企業、とりわけ営業組織においては、個人の業績評価が高い社員をそのまま管理職（マネジャー職）へ登用する慣行が根強く残っている。しかし、プレイヤーとしての成果を規定する能力構造と、複雑な利害や多様なメンバーの心理状態を統合するマネジメント能力の構造は必ずしも一致しない。客観的な適性指標を欠いたまま、本人の意向や上司の主観的見極めのみに依存してキャリアチェンジが行われた結果、いわゆる「ピーターの法則」的な役割不適応が生じ、本人の心理的疲弊や早期離職を招く事例が後を絶たない。
+          </p>
+          <p>
+            こうした課題に対し、データに基づくピープルアナリティクス（People Analytics）の導入が期待されているが、中堅・中小企業や成長組織においては、機械学習モデルを構築するに足る大規模な人事データの蓄積が存在しないケースが大半である。そのため、大規模データに依存せず、小規模な組織単位でも職務役割と個人の特性の適合性（Person–Job Fit / Person–Organization Fit）を理論的に説明・可視化できる枠組みが求められている。
+          </p>
+          <p>
+            本報告では、一般社団法人 機微力研究所が推進するKIBI理論に基づき、個人の対人・社会的能力の「絶対値（優劣）」ではなく「個人内の相対的構造（型）」に着目した<strong>機微力相互作用モデル（KIBI Interaction Model）</strong>を提示し、営業組織におけるマネジャー職と営業スペシャリスト職のコンピテンシーモデルを対象とした探索的事例研究の知見を報告する。
+          </p>
+
+          <h3>2．理論的枠組み：機微力相互作用モデル（P-E-A構造）</h3>
+          <h4>2.1 ルーマンの相互作用システムとP-E-Aの3フェーズ</h4>
+          <p>
+            社会学者ニクラス・ルーマン（Niklas Luhmann）は、対面的な場におけるコミュニケーションを「送り手と受け手が情報をやりとりする相互作用システム」として定式化した。本研究ではこの視座を組織内の対人相互作用へと援用し、人間が他者や環境と関わる認知・行動プロセスを以下の3つの連続的フェーズに構造化する（図表1）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表1　機微力相互作用モデル（P-E-A構造）の3フェーズ</div>
+            <div class="pea-flow">
+              <div class="pea-card">
+                <strong>P：PERCEPTION（知覚・状況認識）</strong>
+                周囲の微細な変化、文脈、他者の非言語的サインや複雑な環境情報を正確に認識・知覚する段階。
+              </div>
+              <div class="pea-card">
+                <strong>E：EMOTION（感情・情動喚起）</strong>
+                知覚した情報に対して感情的な反応や共感、あるいは目標達成に向けた内発的な熱量・情動を抱く段階。
+              </div>
+              <div class="pea-card">
+                <strong>A：ACTION（行動・実践表出）</strong>
+                知覚と感情を踏まえ、具体的な発話、意思決定、対人働きかけなどの実行行動へ移す段階。
+              </div>
+            </div>
+          </div>
+
+          <h4>2.2 6能力領域と「個人内プロファイル（イプサティブ視点）」への着目</h4>
+          <p>
+            本研究の定量測定には、ソーシャルスキルおよび多文化適応能力を多面的に測定するアセスメント（100問・所要時間約60分）を用いた。本アセスメントでは、①機微力、②グローバル人材：知的資本、③グローバル人材：心理的資本、④グローバル人材：社会的資本、⑤異文化理解領域、⑥多文化共生領域の計6領域（領域A〜F）のスコアが取得される。
+          </p>
+          <p>
+            従来の多くの適性検査では、各スコアの絶対値の高低（ノルム準拠的な序列化）によって人材の優劣を判断する傾向がある。しかし、組織における職務役割の適合性は「能力の総量」よりも「どの認知・行動フェーズを起点として世界を捉えているか」という<strong>個人内の相対的な順位構造（Intra-individual profile / イプサティブ視点）</strong>に強く依存すると考えられる。そこで本研究では、6領域の測定データをP（知覚）・E（感情）・A（行動）の3段階へ照合し、個人内におけるP・E・Aの順位配置、とりわけ<strong>PERCEPTION（知覚）が相対的に最上位に位置するか最下位に位置するか</strong>という構造的特性に着目した。
+          </p>
+
+          <h3>3．調査設計と方法（混合研究法）</h3>
+          <p>
+            本研究は、定性データによる理論的仮説の構築と、定量データによるプロファイル検証を組み合わせた探索的混合研究法（Exploratory Mixed Methods）およびトライアンギュレーション（多角的検証）の設計を採用した。
+          </p>
+          <ul>
+            <li><strong>対象組織：</strong>都内に拠点を置く人材系営業組織（調査実施時期：2020年11月）。同組織では営業職のキャリアパスとして「マネジャー職」と「営業スペシャリスト職」の複線型キャリアが用意されているが、適職判断の客観的基準がなく、マネジャー登用後の不適応・離職が経営課題となっていた。</li>
+            <li><strong>Step 1（定性調査・仮説構築）：</strong>対象組織の社長、役員、および現場社員に対して半構造化インタビューを実施し、両職種におけるハイパフォーマーの行動特性と組織が期待する役割要件を抽出した。</li>
+            <li><strong>Step 2（定量調査・プロファイル対比）：</strong>組織内でコンピテンシーモデル（ロールモデル）と認定されている社員4名——マネジャー職モデル2名（被験者 <code>2020_No.1</code>、<code>2020_No.2</code>）および営業スペシャリスト職モデル2名（被験者 <code>2020_No.3</code>、<code>2020_No.4</code>）——を対象にアセスメントを実施し、機微力相互作用モデル（P-E-A構造）における個人内順位プロファイルを比較した。</li>
+          </ul>
+
+          <h3>4．結果と考察</h3>
+          <h4>4.1 定性インタビューから導出された仮説</h4>
+          <p>
+            経営層および現場社員へのインタビュー分析の結果、マネジャー職においては単一の数値目標の達成だけでなく、メンバーの心理状態、顧客要件、組織方針といった複数の変数が複雑に絡み合うため、<strong>「的確な状況認識能力（PERCEPTION）」</strong>が最優先のコンピテンシーであるという仮説が導かれた。一方、営業スペシャリスト職においては、受注という明確なゴールに向けて迷わず推進する熱量と実行力が重視される傾向が確認された。
+          </p>
+
+          <h4>4.2 モデル人材4名におけるP-E-Aプロファイルの対照的構造</h4>
+          <p>
+            定量アセスメントの結果をP-E-Aの個人内順位構造として整理したところ、定性インタビューから導かれた仮説と完全に整合する対照的なパターンが検出された（図表2）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">図表2　職務役割別モデル人材（<em>N</em> = 4）におけるP-E-A個人内プロファイルの対比</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">職務役割（モデル群）</th>
+                  <th style="width: 18%;">被験者ID</th>
+                  <th style="width: 26%;">P-E-A 個人内順位構造</th>
+                  <th style="width: 34%;">役割特性との理論的整合性</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>マネジャー職モデル群</strong><br>（<em>n</em> = 2）</td>
+                  <td><code>2020_No.1</code><br><code>2020_No.2</code></td>
+                  <td><strong>PERCEPTION（知覚）が最上位</strong><br>（P &gt; E・A：知覚優位型）</td>
+                  <td>目標が単一でなく複雑な利害・感情が交錯する環境下で、状況の微細な変化を正確に捉え、致命的な判断ミスを防ぐ構造。</td>
+                </tr>
+                <tr>
+                  <td><strong>営業スペシャリスト職モデル群</strong><br>（<em>n</em> = 2）</td>
+                  <td><code>2020_No.3</code><br><code>2020_No.4</code></td>
+                  <td><strong>PERCEPTION（知覚）が最下位</strong><br>（E・A &gt; P：情動・行動優位型）</td>
+                  <td>受注という明確なゴールに対し、過度な状況詮索よりも高い熱量（EMOTION）と推進力（ACTION）で突破する構造。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>4.3 考察：スコアの「高低」ではなく「型」の適合性（マインドマッチ）</h4>
+          <p>
+            本事例で特筆すべき点は、営業スペシャリスト職モデルにおいてPERCEPTIONが相対的に最下位であったことが、決して「能力の欠如」を意味するものではないという点である。むしろ、明確な目標に向かって突き進む役割においては、周囲の微細なノイズを過剰に知覚して立ち止まるよりも、PERCEPTIONを凌駕するEMOTION（情動・熱量）とACTION（実行力）が前面に出るプロファイルこそが、高いパフォーマンスを支える機能的優位性として働いていると解釈できる。
+          </p>
+          <p>
+            逆に、この「情動・行動優位型」のプロファイルを持つ優秀なプレイヤーを、十分な役割転換支援や自己認識の機会なしに複雑な利害調整が求められるマネジャー職へ登用した場合、状況認識のズレから部下との心理的摩擦や判断ミスが生じやすくなる。すなわち、経験と勘に頼っていた従来の登用判断の成否を、機微力相互作用モデルという「型」の適合性（マインドマッチ）によって理論的に説明できる可能性が示唆された。
+          </p>
+
+          <h3>5．実務的・倫理的含意と研究の限界</h3>
+          <h4>5.1 スクリーニングではなく「適応支援・心理的安全性」のための活用</h4>
+          <div class="quote-box">
+            <strong>倫理的原則：</strong>機微力相互作用モデルによるプロファイル分析は、採用や登用における「足切り（スクリーニング）」を目的とするものではない。一義的な目的は、入社後・配置後の<strong>エンゲージメント向上</strong>、キャリア選択における<strong>本人の納得感の醸成</strong>、およびチーム内の<strong>心理的安全性の確保</strong>にある。
+          </div>
+          <p>
+            個人内プロファイルの可視化は、「あなたはマネジャーに向いていない」と烙印を押すためのツールではなく、「現在の自身の強みはE・A優位にあるため、マネジメントを担う際には意識的にP（状況認識・傾聴）を補完するチーム編成や対話設計を行う」といった、<strong>自己相対化と相互補完的な組織設計</strong>のための共通言語として機能させることが重要である。
+          </p>
+
+          <h4>5.2 本研究の限界と今後の展望</h4>
+          <p>
+            本報告は、単一組織内のコンピテンシーモデル人材4名（<em>N</em> = 4）を対象とした仮説生成型の探索的事例研究（Exploratory Case Study）であり、得られた知見を直ちに他業種や一般集団へ統計的に一般化することはできない。今後は、対象組織およびサンプルサイズを拡大した多変量解析や、配置後の離職率・エンゲージメント推移を追跡する縦断研究（Longitudinal Study）を通じて、機微力相互作用モデルの予測的妥当性および構成概念妥当性を段階的に検証していく必要がある。
+          </p>
+
+          <div class="paper-notes">
+            <h4>注記・参考文献 / Notes &amp; References</h4>
+            <ul>
+              <li><strong>初出・再構成に関する注記：</strong>本事例研究報告は、一般社団法人 機微力研究所および株式会社KIBIが2020年11月に実施し、2020年12月にプレスリリースとして公表した検証事例（都内人材系営業組織におけるコンピテンシーモデル検証）を基礎とし、非営利学術研究の立場から理論的枠組み・方法論・限界と倫理的含意を整理して学術報告として全面的に再構成したものである。</li>
+              <li><strong>関連学会発表：</strong>山本洋平, 飯島美帆, 小関菜月, 関研一，「人の気持ちの些細な変化を察する能力の測定方法に関する検討」，第28回国際P2M学会 秋季研究発表大会 予稿集（2019年10月）．</li>
+              <li><strong>理論的参照：</strong>Luhmann, N. (1984). <em>Soziale Systeme: Grundriß einer allgemeinen Theorie</em>. Suhrkamp.（邦訳：佐藤勉監訳『社会システム理論』恒星社厚生閣）</li>
+              <li><strong>利益相反（COI）の開示：</strong>本調査のデータ取得には一般社団法人 機微力研究所が提供する「機微力検定」および株式会社KIBIとの連携現場が用いられているが、本報告は一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用サービスの販売推奨を目的とするものではない。</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; ジャーナル トップ（目次）へ戻る</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+      </div>
+      <div>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 KIBI Ability Research Institute. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
