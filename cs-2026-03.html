@@ -15,6 +15,9 @@
   <meta name="citation_firstpage" content="11">
   <meta name="citation_lastpage" content="16">
   <meta name="citation_issn" content="2761-1663">
+  <meta name="DC.title" lang="en" content="An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles">
+  <meta name="DC.description" lang="en" content="Applying Niklas Luhmann's interaction systems theory to the KIBI Interaction Model (Perception-Emotion-Action), this exploratory mixed-methods case study contrasts intra-individual capability profiles between managerial and sales specialist role models (N=4).">
+  <meta name="citation_language" content="ja">
   <style>
     :root {
       --primary: #1b365d;
@@ -27,8 +30,9 @@
       --border: #dce1e7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.85;
@@ -42,6 +46,9 @@
       color: #ffffff;
       padding: 2rem 1.5rem 1.6rem;
       border-bottom: 4px solid var(--accent);
+    }
+    header.home-header {
+      padding: 2.5rem 1.5rem 2rem;
     }
     .container {
       max-width: 960px;
@@ -64,15 +71,14 @@
       line-height: 1.3;
       margin-bottom: 0.3rem;
     }
-    header h1 a {
-      color: #ffffff;
+    header.home-header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
     }
-    header h1 a:hover {
-      text-decoration: none;
-      opacity: 0.9;
-    }
+    header h1 a { color: #ffffff; }
+    header h1 a:hover { text-decoration: none; opacity: 0.9; }
     .subtitle {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #d6e0ee;
       margin-bottom: 1rem;
     }
@@ -85,34 +91,83 @@
       padding: 0.6rem 1rem;
       border-radius: 4px;
     }
-    .issn-bar span strong {
-      color: #f3d27a;
-    }
+    .issn-bar span strong { color: #f3d27a; }
 
-    /* Navigation */
+    /* Navigation + Global Language Switcher */
     nav {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
     }
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.8rem;
-      padding: 0.8rem 1.5rem;
-      max-width: 960px;
-      margin: 0 auto;
-      font-size: 0.9rem;
+      gap: 0.4rem 1.4rem;
+      font-size: 0.88rem;
       font-weight: 600;
+    }
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      padding: 0.28rem 0.7rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      background: #eef3f9;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Language Visibility */
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    .lang-inline { display: none; }
+    .lang-inline.active { display: inline; }
+    .lang-flex { display: none; }
+    .lang-flex.active { display: flex; }
+
+    .translation-banner {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.84rem;
+      color: #334155;
     }
 
     /* Main */
-    main {
-      padding: 2rem 1.5rem 3.5rem;
-    }
+    main { padding: 2rem 1.5rem 3.5rem; }
     section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -120,6 +175,86 @@
       padding: 2rem 2.2rem;
       margin-bottom: 2rem;
     }
+    section > h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Issue & TOC */
+    .issue-meta {
+      background: #f1f4f9;
+      border: 1px solid #d5dfec;
+      padding: 0.9rem 1.25rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .issue-meta .vol { font-size: 1.08rem; font-weight: 700; color: var(--primary); }
+    .issue-meta .pubdate { font-size: 0.9rem; color: var(--text-muted); }
+
+    .toc-wrapper { margin-bottom: 2.4rem; }
+    .toc-heading { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-bottom: 0.85rem; letter-spacing: 0.03em; }
+    .toc-grid { display: flex; flex-direction: column; gap: 0.9rem; }
+    .toc-card {
+      background: #fbfcfd;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--primary);
+      border-radius: 5px;
+      padding: 1rem 1.25rem;
+      transition: background-color 0.15s ease;
+    }
+    .toc-card.featured-new { border-left-color: var(--accent); }
+    .toc-card:hover { background: #f4f7fb; }
+    .toc-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .toc-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8eef7;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+    }
+    .toc-badge.note { color: #7c5c00; background: #fbf3db; }
+    .toc-badge.case { color: #1f5c3a; background: #e6f4ec; }
+    .toc-title { font-size: 1.02rem; font-weight: 700; color: #111111; line-height: 1.45; margin-bottom: 0.3rem; }
+    .toc-author { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .toc-action {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 0.25rem 0.85rem;
+      border-radius: 3px;
+    }
+    .toc-action:hover { background: var(--primary); color: #ffffff; text-decoration: none; }
+
+    .next-article-box {
+      margin-top: 2rem;
+      background: #f8fafc;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 1.1rem 1.35rem;
+    }
+    .next-article-label { font-size: 0.8rem; font-weight: 700; color: #7c5c00; margin-bottom: 0.3rem; }
+    .next-article-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
 
     /* Article Styling */
     .paper-header {
@@ -127,46 +262,39 @@
       padding-bottom: 1.4rem;
       margin-bottom: 1.8rem;
     }
+    .home-paper-header {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
+    }
     .paper-type {
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 700;
-      color: #1f5c3a;
-      background: #e6f4ec;
+      color: var(--primary);
+      background: #e8eef7;
       padding: 0.2rem 0.65rem;
       border-radius: 3px;
       margin-bottom: 0.7rem;
     }
-    .paper-title-ja {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 1.5rem;
+    .paper-type.case-type { color: #1f5c3a; background: #e6f4ec; }
+    .paper-title-main {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.48rem;
       font-weight: 700;
       color: #111111;
       line-height: 1.45;
       margin-bottom: 0.45rem;
     }
-    .paper-title-en {
-      font-family: "Georgia", serif;
-      font-size: 1.02rem;
+    .paper-title-sub {
+      font-family: "Georgia", "Yu Mincho", serif;
+      font-size: 0.98rem;
       color: #444444;
       font-style: italic;
       margin-bottom: 1rem;
     }
-    .paper-authors {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #222222;
-      margin-bottom: 0.25rem;
-    }
-    .paper-affiliation {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
-    .paper-citation-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
+    .paper-authors { font-size: 0.95rem; font-weight: 600; color: #222222; margin-bottom: 0.25rem; }
+    .paper-affiliation { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .paper-citation-meta { font-size: 0.84rem; color: var(--text-muted); }
 
     .abstract-box {
       background: #f8fafc;
@@ -176,16 +304,8 @@
       margin-bottom: 2rem;
       font-size: 0.93rem;
     }
-    .abstract-box h3 {
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-    .keywords {
-      margin-top: 0.8rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .abstract-box h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .keywords { margin-top: 0.8rem; font-size: 0.86rem; color: var(--text-muted); }
 
     .paper-body h3 {
       font-size: 1.12rem;
@@ -194,23 +314,10 @@
       padding-bottom: 0.3rem;
       border-bottom: 1px solid #e2e8f0;
     }
-    .paper-body h4 {
-      font-size: 1rem;
-      color: #222222;
-      margin: 1.3rem 0 0.5rem;
-    }
-    .paper-body p {
-      font-size: 0.96rem;
-      margin-bottom: 1rem;
-      text-align: justify;
-    }
-    .paper-body ul, .paper-body ol {
-      margin: 0.6rem 0 1.2rem 1.5rem;
-      font-size: 0.95rem;
-    }
-    .paper-body li {
-      margin-bottom: 0.45rem;
-    }
+    .paper-body h4 { font-size: 1rem; color: #222222; margin: 1.3rem 0 0.5rem; }
+    .paper-body p { font-size: 0.96rem; margin-bottom: 1rem; text-align: justify; }
+    .paper-body ul, .paper-body ol { margin: 0.6rem 0 1.2rem 1.5rem; font-size: 0.95rem; }
+    .paper-body li { margin-bottom: 0.45rem; }
 
     .figure-box {
       background: #fbfcfd;
@@ -226,12 +333,34 @@
       margin-bottom: 0.8rem;
       text-align: center;
     }
-    .pea-flow {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-top: 0.5rem;
+    .factor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+    .factor-item {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.86rem;
     }
+    .factor-item strong { display: block; color: var(--primary); margin-bottom: 0.25rem; font-size: 0.9rem; }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem 1.2rem;
+      font-size: 0.87rem;
+      list-style: none;
+      margin: 0 !important;
+    }
+    .param-grid li {
+      padding: 0.3rem 0.5rem;
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 3px;
+      margin-bottom: 0 !important;
+    }
+
+    .pea-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
     .pea-card {
       background: #ffffff;
       border: 1px solid #d5dfec;
@@ -240,30 +369,11 @@
       padding: 0.85rem 1rem;
       font-size: 0.87rem;
     }
-    .pea-card strong {
-      display: block;
-      color: var(--primary);
-      font-size: 0.93rem;
-      margin-bottom: 0.3rem;
-    }
+    .pea-card strong { display: block; color: var(--primary); font-size: 0.93rem; margin-bottom: 0.3rem; }
 
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin: 0.4rem 0;
-    }
-    table.data-table th, table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.data-table th {
-      background: #eef3f9;
-      color: var(--primary);
-      font-weight: 700;
-    }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.4rem 0; }
+    table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+    table.data-table th { background: #eef3f9; color: var(--primary); font-weight: 700; }
 
     .quote-box {
       background: #f9fafc;
@@ -281,48 +391,29 @@
       font-size: 0.86rem;
       color: var(--text-muted);
     }
-    .paper-notes h4 {
-      font-size: 0.92rem;
-      color: var(--primary);
-      margin: 0 0 0.5rem;
-    }
+    .paper-notes h4 { font-size: 0.92rem; color: var(--primary); margin: 0 0 0.5rem; }
 
-    .back-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    table.meta-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    table.meta-table th, table.meta-table td { border-bottom: 1px solid var(--border); padding: 0.75rem 0.8rem; text-align: left; vertical-align: top; }
+    table.meta-table th { width: 28%; color: var(--primary); background: #f9fafc; font-weight: 600; }
 
-    footer {
-      background: #1a222d;
-      color: #c5ced9;
-      padding: 2rem 1.5rem;
-      font-size: 0.86rem;
-    }
-    footer .footer-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1.2rem;
-    }
+    .policy-list { padding-left: 1.25rem; font-size: 0.93rem; }
+    .policy-list li { margin-bottom: 0.65rem; }
+
+    .back-link { display: inline-block; margin-top: 1.5rem; font-size: 0.9rem; font-weight: 600; }
+
+    footer { background: #1a222d; color: #c5ced9; padding: 2rem 1.5rem; font-size: 0.86rem; }
+    footer .footer-grid { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; }
     footer a { color: #9ec5ff; }
-    .copyright {
-      max-width: 960px;
-      margin: 1.4rem auto 0;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.8rem;
-      color: #8f9cad;
-    }
+    .copyright { max-width: 960px; margin: 1.4rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; color: #8f9cad; }
 
     @media (max-width: 640px) {
-      header h1 { font-size: 1.35rem; }
+      header h1, header.home-header h1 { font-size: 1.35rem; }
       section { padding: 1.3rem 1.2rem; }
-      .paper-title-ja { font-size: 1.22rem; }
+      .paper-title-main { font-size: 1.22rem; }
+      table.meta-table th { width: 38%; }
     }
+
   </style>
 </head>
 <body>
@@ -331,28 +422,58 @@
     <div class="container">
       <div class="journal-badge">Open Access Technical Journal</div>
       <h1><a href="index.html">KIBI Ability Research Institute Technical Journal</a></h1>
-      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <p class="subtitle">
+        <span class="lang-inline active" data-lang="ja">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</span>
+        <span class="lang-inline" data-lang="en">Technical Journal of KIBI Ability Research Institute (Institutional Research &amp; Technical Reports)</span>
+        <span class="lang-inline" data-lang="zh">一般社团法人 机微力研究所 技术期刊（所内研究报告·技术论文集）</span>
+        <span class="lang-inline" data-lang="es">Revista Técnica del KIBI Ability Research Institute (Informes de Investigación y Artículos Técnicos)</span>
+      </p>
       <div class="issn-bar">
         <span><strong>ISSN 2761-1663 (Online)</strong></span>
-        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
-        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline active" data-lang="ja"><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span class="lang-inline" data-lang="en"><strong>Publisher:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版机构:</strong> 一般社团法人 机微力研究所</span>
+        <span class="lang-inline" data-lang="es"><strong>Editorial:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline active" data-lang="ja"><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="en"><strong>Place of Publication:</strong> Taito-ku, Tokyo, Japan</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版地:</strong> 日本东京都台东区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="es"><strong>Lugar de publicación:</strong> Taito-ku, Tokio, Japón</span>
       </div>
     </div>
   </header>
 
-  <nav aria-label="サイト内ナビゲーション">
-    <ul>
-      <li><a href="index.html">&larr; ジャーナル トップ（目次）へ戻る</a></li>
-    </ul>
+  <nav aria-label="Site Navigation">
+    <div class="nav-inner">
+      <ul>
+        <li>
+          <a href="index.html">
+            <span class="lang-inline active" data-lang="ja">&larr; ジャーナル トップ（目次）へ戻る</span>
+            <span class="lang-inline" data-lang="en">&larr; Back to Journal Home (TOC)</span>
+            <span class="lang-inline" data-lang="zh">&larr; 返回期刊首页（目录）</span>
+            <span class="lang-inline" data-lang="es">&larr; Volver al inicio de la revista (Índice)</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ja" aria-pressed="true">日本語 (Canonical)</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+
+    </div>
   </nav>
 
   <main class="container">
     <section>
-      <article>
+
+      <!-- ================= JAPANESE (CANONICAL) ================= -->
+      <article class="lang-content active" data-lang="ja" lang="ja">
         <div class="paper-header">
-          <span class="paper-type">Case Study / 事例研究報告（Article ID: KARI-CS-2026-03）</span>
-          <h2 class="paper-title-ja">機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</h2>
-          <p class="paper-title-en">An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles</p>
+          <span class="paper-type case-type">Case Study / 事例研究報告（Article ID: KARI-CS-2026-03）</span>
+          <h2 class="paper-title-main">機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</h2>
+          <p class="paper-title-sub">An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles</p>
           <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
           <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
           <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 11–16 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
@@ -494,23 +615,545 @@
           <a href="index.html" class="back-link">&larr; ジャーナル トップ（目次）へ戻る</a>
         </div>
       </article>
+
+      <!-- ================= ENGLISH ================= -->
+      <article class="lang-content" data-lang="en" lang="en">
+        <div class="translation-banner">
+          <strong>English Translation:</strong> Full-text English version of this article. The canonical version of record is published in Japanese.
+        </div>
+        <div class="paper-header">
+          <span class="paper-type case-type">Case Study (Article ID: KARI-CS-2026-03)</span>
+          <h2 class="paper-title-main">An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles</h2>
+          <p class="paper-title-sub">Original Japanese Title: 機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</p>
+          <p class="paper-authors">Yohei Yamamoto</p>
+          <p class="paper-affiliation">KIBI Ability Research Institute, Tokyo, Japan</p>
+          <p class="paper-citation-meta">Volume/Issue: Vol. 1, No. 1, pp. 11–16 | Published: December 2026 | Open Access (Full HTML)</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>Abstract</h3>
+          <p>
+            To address the practical challenge of promotion mismatches and resulting turnover risk between managerial and sales specialist tracks, this exploratory case study reports empirical findings using the "KIBI Interaction Model (P-E-A Structure: PERCEPTION–EMOTION–ACTION)," grounded in Niklas Luhmann's interaction systems theory. Whereas conventional HR evaluations and aptitude tests tend to rank individuals by absolute scores, this study maps quantitative assessment results across six capability domains (KIBI Ability, Intellectual Capital, Psychological Capital, Social Capital, Intercultural Understanding, and Multicultural Coexistence) onto the three P-E-A phases to focus on intra-individual relative ranking structures (intra-individual profiles). Using an exploratory mixed-methods design in a Tokyo-based HR sales organization—combining qualitative interviews to form competency hypotheses with quantitative data contrasting four organizational role models—a clear structural contrast emerged: both managerial role models (<em>n</em> = 2) exhibited a "Perception-dominant profile" with PERCEPTION ranked highest, whereas both sales specialist role models (<em>n</em> = 2) exhibited an "Emotion/Action-dominant profile" with PERCEPTION ranked lowest and EMOTION/ACTION at the top. Finally, the report discusses the ethical significance of applying this model not for exclusionary screening but for post-placement engagement and Mind-Match support, along with its limitations as a small-sample (<em>N</em> = 4) exploratory case study.
+          </p>
+          <p class="keywords"><strong>Keywords:</strong> KIBI Interaction Model, P-E-A Structure, Intra-Individual Capability Profile, Competency Model, Mind Match, Mixed Methods, Role-Competency Alignment</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1. Introduction: Research Background and Problem Statement</h3>
+          <p>
+            In many Japanese companies—particularly within sales organizations—the custom of promoting high-performing individual contributors directly into managerial roles remains deeply entrenched. However, the capability structure that drives individual sales performance does not necessarily align with the management capability required to integrate complex stakeholder interests and diverse team members' psychological states. When career transitions rely solely on employee preference or subjective supervisor judgment without objective indicators, role maladaptation akin to the "Peter Principle" frequently occurs, leading to psychological exhaustion and early turnover.
+          </p>
+          <p>
+            While data-driven People Analytics is widely expected to address this issue, most small-to-medium enterprises and growing organizations lack the massive HR datasets required to train machine learning models. Consequently, there is a pressing need for a theoretically grounded framework that can explain and visualize Person–Job Fit and Person–Organization Fit even in small organizational units without relying on big data.
+          </p>
+          <p>
+            Grounded in the KIBI Theory advanced by the KIBI Ability Research Institute, this report presents the <strong>KIBI Interaction Model</strong>—which examines intra-individual relative structural patterns ("types") rather than absolute score superiority—and shares findings from an exploratory case study contrasting managerial and sales specialist competency models.
+          </p>
+
+          <h3>2. Theoretical Framework: The KIBI Interaction Model (P-E-A Structure)</h3>
+          <h4>2.1 Luhmann's Interaction Systems and the Three P-E-A Phases</h4>
+          <p>
+            Sociologist Niklas Luhmann formulated face-to-face communication as an "interaction system" in which senders and receivers exchange information. Applying this perspective to interpersonal interaction within organizations, this study structures the cognitive and behavioral process through which humans engage with others and their environment into three sequential phases (Figure 1).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Figure 1. Three Phases of the KIBI Interaction Model (P-E-A Structure)</div>
+            <div class="pea-flow">
+              <div class="pea-card">
+                <strong>P: PERCEPTION (Situational Awareness)</strong>
+                Accurately perceiving subtle environmental shifts, context, nonverbal cues from others, and complex situational information.
+              </div>
+              <div class="pea-card">
+                <strong>E: EMOTION (Affective Arousal)</strong>
+                Experiencing emotional resonance, empathy, or intrinsic drive and affective energy toward achieving goals in response to perceived information.
+              </div>
+              <div class="pea-card">
+                <strong>A: ACTION (Behavioral Expression)</strong>
+                Translating perception and emotion into concrete verbalization, decision-making, interpersonal outreach, and execution.
+              </div>
+            </div>
+          </div>
+
+          <h4>2.2 Six Capability Domains and the Intra-Individual (Ipsative) Perspective</h4>
+          <p>
+            Quantitative measurement employed a multifaceted assessment of social skills and multicultural adaptability (100 items, approx. 60 minutes), generating scores across six domains (Domains A–F): (1) KIBI Ability, (2) Global Talent: Intellectual Capital, (3) Global Talent: Psychological Capital, (4) Global Talent: Social Capital, (5) Intercultural Understanding, and (6) Multicultural Coexistence.
+          </p>
+          <p>
+            Conventional aptitude tests typically judge talent superiority by norm-referenced absolute scores. Yet role alignment in organizations depends less on "total volume of ability" than on which cognitive-behavioral phase serves as the individual's primary starting point—their <strong>intra-individual relative ranking structure (ipsative perspective)</strong>. Therefore, this study mapped the six domain scores onto the P, E, and A phases, focusing specifically on whether <strong>PERCEPTION ranked highest or lowest</strong> within each individual's profile.
+          </p>
+
+          <h3>3. Research Design and Methodology (Mixed Methods)</h3>
+          <p>
+            This study adopted an Exploratory Mixed Methods design with triangulation, combining qualitative hypothesis generation with quantitative profile verification.
+          </p>
+          <ul>
+            <li><strong>Target Organization:</strong> A Tokyo-based HR sales organization (survey conducted November 2020). Although the firm offered a dual-track career path ("Manager" and "Sales Specialist"), the lack of objective criteria led to post-promotion maladaptation and turnover.</li>
+            <li><strong>Step 1 (Qualitative Investigation &amp; Hypothesis Generation):</strong> Semi-structured interviews were conducted with the CEO, executives, and frontline staff to extract high-performer behavioral traits and organizational expectations for both roles.</li>
+            <li><strong>Step 2 (Quantitative Assessment &amp; Profile Contrast):</strong> Four employees recognized internally as competency role models—two managerial models (<code>2020_No.1</code>, <code>2020_No.2</code>) and two sales specialist models (<code>2020_No.3</code>, <code>2020_No.4</code>)—completed the assessment, and their intra-individual P-E-A ranking profiles were contrasted.</li>
+          </ul>
+
+          <h3>4. Results and Discussion</h3>
+          <h4>4.1 Hypotheses Derived from Qualitative Interviews</h4>
+          <p>
+            Analysis of executive and staff interviews yielded the hypothesis that because managers must integrate multiple intersecting variables—team members' psychological states, client requirements, and corporate policy—rather than pursue a single numerical target, <strong>accurate situational awareness (PERCEPTION)</strong> is their top-priority competency. Conversely, sales specialists were expected to demonstrate focused drive and execution energy toward the clear goal of closing deals.
+          </p>
+
+          <h4>4.2 Contrasting P-E-A Profiles Among Four Role Models</h4>
+          <p>
+            Organizing the quantitative assessment data into intra-individual P-E-A rankings revealed a striking contrast fully consistent with the qualitative hypothesis (Table 2).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Table 2. Comparison of Intra-Individual P-E-A Profiles by Role Model Group (<em>N</em> = 4)</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Role Model Group</th>
+                  <th style="width: 18%;">Participant ID</th>
+                  <th style="width: 26%;">Intra-Individual P-E-A Ranking</th>
+                  <th style="width: 34%;">Theoretical Alignment with Role Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Managerial Models</strong><br>(<em>n</em> = 2)</td>
+                  <td><code>2020_No.1</code><br><code>2020_No.2</code></td>
+                  <td><strong>PERCEPTION Ranked Highest</strong><br>(P &gt; E, A: Perception-Dominant)</td>
+                  <td>In complex environments with competing interests and emotions, accurately sensing subtle contextual shifts prevents critical judgment errors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sales Specialist Models</strong><br>(<em>n</em> = 2)</td>
+                  <td><code>2020_No.3</code><br><code>2020_No.4</code></td>
+                  <td><strong>PERCEPTION Ranked Lowest</strong><br>(E, A &gt; P: Emotion/Action-Dominant)</td>
+                  <td>Toward a clear sales target, breaking through via high emotional energy (EMOTION) and execution drive (ACTION) outweighs excessive situational hesitation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>4.3 Discussion: Alignment of "Type" (Mind Match) Rather Than Score Magnitude</h4>
+          <p>
+            Crucially, the fact that PERCEPTION ranked lowest among sales specialist models does not indicate a "deficit in ability." Rather, in roles demanding decisive forward momentum toward a clear goal, a profile in which EMOTION (drive) and ACTION (execution) take precedence over PERCEPTION functions as a performance advantage, preventing over-analysis of peripheral noise.
+          </p>
+          <p>
+            Conversely, promoting a high-performing Emotion/Action-dominant player into a complex managerial role without transition support or self-awareness opportunities can easily trigger misread situations, psychological friction with subordinates, and decision-making errors. Thus, promotion outcomes previously left to intuition may be theoretically explained through structural "type" alignment (Mind Match) in the KIBI Interaction Model.
+          </p>
+
+          <h3>5. Practical &amp; Ethical Implications and Limitations</h3>
+          <h4>5.1 Application for Adaptation Support and Psychological Safety, Not Screening</h4>
+          <div class="quote-box">
+            <strong>Ethical Principle:</strong> Profile analysis using the KIBI Interaction Model is never intended for exclusionary "screening" in hiring or promotion. Its primary purpose is fostering post-placement <strong>engagement</strong>, strengthening <strong>individual conviction</strong> in career choices, and ensuring <strong>psychological safety</strong> within teams.
+          </div>
+          <p>
+            Visualizing intra-individual profiles should not label someone as "unfit for management." Instead, it should serve as a shared language for <strong>self-relativization and mutually complementary team design</strong>—for example, recognizing one's E/A-dominant strengths and intentionally pairing with team structures or dialogue practices that complement P (situational awareness and active listening) when assuming management duties.
+          </p>
+
+          <h4>5.2 Limitations and Future Directions</h4>
+          <p>
+            As a hypothesis-generating exploratory case study of four role models (<em>N</em> = 4) within a single organization, these findings cannot be immediately generalized statistically to other industries or broader populations. Future research should expand sample sizes and organizational diversity using multivariate analysis and longitudinal studies tracking turnover and engagement trajectories to rigorously validate the predictive and construct validity of the KIBI Interaction Model.
+          </p>
+
+          <div class="paper-notes">
+            <h4>Notes &amp; References</h4>
+            <ul>
+              <li><strong>Note on Prior Publication &amp; Reconstruction:</strong> This case study is based on a validation study conducted in November 2020 and announced via press release in December 2020 by the KIBI Ability Research Institute and KIBI Inc., comprehensively reconstructed as an academic report detailing its theoretical framework, methodology, limitations, and ethical implications.</li>
+              <li><strong>Related Conference Presentation:</strong> Yamamoto, Y., Iijima, M., Koseki, N., &amp; Seki, K. (2019). Study on measurement methods for the ability to sense subtle changes in human feelings. <em>Proceedings of the 28th International Association of P2M Autumn Conference</em>.</li>
+              <li><strong>Theoretical Reference:</strong> Luhmann, N. (1984). <em>Soziale Systeme: Grundriß einer allgemeinen Theorie</em>. Suhrkamp.</li>
+              <li><strong>Conflict of Interest (COI) Disclosure:</strong> Data collection utilized the "KIBI Assessment" provided by the Institute in collaboration with KIBI Inc.; however, this report was produced strictly as a nonprofit academic activity of the KIBI Ability Research Institute and does not promote commercial services.</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; Back to Journal Home (TOC)</a>
+        </div>
+      </article>
+
+      <!-- ================= CHINESE (SIMPLIFIED) ================= -->
+      <article class="lang-content" data-lang="zh" lang="zh">
+        <div class="translation-banner">
+          <strong>中文译本：</strong>本文为完整中文翻译版本，学术规范原版（Canonical Version）以日语发布。
+        </div>
+        <div class="paper-header">
+          <span class="paper-type case-type">案例研究报告 / Case Study（文章编号：KARI-CS-2026-03）</span>
+          <h2 class="paper-title-main">基于机微力交互模型（P-E-A结构）的岗位角色适配性探索性案例研究：管理岗与销售专家岗个人内部能力画像对比</h2>
+          <p class="paper-title-sub">日语原题：機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</p>
+          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+          <p class="paper-affiliation">一般社团法人 机微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+          <p class="paper-citation-meta">刊载卷期：Vol. 1, No. 1, pp. 11–16 | 发布日期：2026年12月 | 开放获取（HTML全文公开）</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>摘要 / Abstract</h3>
+          <p>
+            针对企业组织中职业晋升与岗位配置（管理岗与销售专家岗）错配及由此引发的离职风险这一实践课题，本案例研究报告借鉴社会学家尼克拉斯·卢曼（Niklas Luhmann）的交互系统理论，汇报采用“机微力交互模型（P-E-A结构：知觉PERCEPTION–情感EMOTION–行动ACTION）”开展探索性验证的结果。传统人事评价与适性测评往往偏重于依据绝对分数高低进行排序，而本研究将六大能力领域（机微力、知识资本、心理资本、社会资本、跨文化理解、多元文化共生）的定量评估结果映射至P-E-A三阶段，重点考察个人内部的相对顺位结构（个人内部能力画像）。对东京某人力资源销售组织采用混合研究法（定性访谈构建胜任力假设与4名标杆员工定量数据对比）的结果显示：2名管理岗标杆均呈现PERCEPTION（知觉）居于首位的“知觉主导型”，而2名销售专家岗标杆均呈现PERCEPTION相对居末、EMOTION与ACTION居前的“情感·行动主导型”，呈现出鲜明的结构对比。最后，报告探讨了将该模型用于入职配置后的敬业度提升与心理适配（Mind Match）支持而非淘汰筛选的伦理意义，并说明了小样本（<em>N</em> = 4）探索性研究的局限性。
+          </p>
+          <p class="keywords"><strong>关键词：</strong>机微力交互模型、P-E-A结构、个人内部能力画像、胜任力模型、心理适配（Mind Match）、混合研究法、岗位角色适配性</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1．引言：研究背景与问题提出</h3>
+          <p>
+            在许多日本企业、尤其是销售组织中，将个人业绩突出的员工直接提拔为管理者（管理岗）的惯例依然根深蒂固。然而，决定一线业务员绩效的能力结构与统筹复杂利益及多元成员心理状态的管理能力结构并不完全一致。在缺乏客观适性指标的情况下，仅凭本人意愿或上级主观判断进行岗位转换，往往引发类似“彼得原理”的角色不适应，导致心理倦怠与早期离职。
+          </p>
+          <p>
+            尽管各界寄望于引入基于数据的人才分析（People Analytics），但中小企业及成长型组织大多缺乏足以构建机器学习模型的大规模人事数据积累。因此，亟需一种不依赖大数据、即使在小型组织单元中也能从理论上解释并可视化人岗匹配（Person–Job Fit）与人企匹配（Person–Organization Fit）的分析框架。
+          </p>
+          <p>
+            本报告基于一般社团法人 机微力研究所推进的KIBI理论，提出不以绝对分值论优劣、而着眼于个人内部相对结构（类型）的<strong>机微力交互模型（KIBI Interaction Model）</strong>，并汇报针对销售组织中管理岗与销售专家岗胜任力模型的探索性案例研究成果。
+          </p>
+
+          <h3>2．理论框架：机微力交互模型（P-E-A结构）</h3>
+          <h4>2.1 卢曼的交互系统与P-E-A三阶段</h4>
+          <p>
+            社会学家尼克拉斯·卢曼（Niklas Luhmann）将面对面场景中的沟通界定为“发送者与接收者交换信息的交互系统”。本研究将该视角引入组织内的人际互动，将人类与他人及环境互动的认知与行为过程结构化为以下三个连续阶段（图1）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">图1　机微力交互模型（P-E-A结构）的三个阶段</div>
+            <div class="pea-flow">
+              <div class="pea-card">
+                <strong>P：PERCEPTION（知觉与情境认知）</strong>
+                准确识别并感知周围的细微变化、语境、他人的非语言信号及复杂环境信息的阶段。
+              </div>
+              <div class="pea-card">
+                <strong>E：EMOTION（情感与情绪唤起）</strong>
+                对感知到的信息产生情感反应、共情，或萌生面向目标达成的内驱热情与情绪能量的阶段。
+              </div>
+              <div class="pea-card">
+                <strong>A：ACTION（行动与实践表达）</strong>
+                基于知觉与情感，转化为具体发言、决策制定及人际推动等执行行为的阶段。
+              </div>
+            </div>
+          </div>
+
+          <h4>2.2 六大能力领域与“个人内部画像（个体常模视角）”</h4>
+          <p>
+            本研究采用多维度测量社会技能与跨文化适应能力的测评工具（共100题，耗时约60分钟），获取以下6个领域（领域A〜F）的评分：①机微力、②全球化人才：知识资本、③全球化人才：心理资本、④全球化人才：社会资本、⑤跨文化理解领域、⑥多元文化共生领域。
+          </p>
+          <p>
+            传统适性测评通常依据各维度绝对分数高低（常模参照排序）评判人才优劣。然而，组织中的岗位适配度与其说取决于“能力总量”，不如说更强烈地取决于个体以哪一认知行为阶段为起点来把握世界，即<strong>个人内部的相对顺位结构（个体常模/Ipsative视角）</strong>。因此，本研究将6领域数据映射至P、E、A三阶段，重点考察<strong>PERCEPTION（知觉）在个人内部处于最高位还是最低位</strong>的结构特征。
+          </p>
+
+          <h3>3．研究设计与方法（混合研究法）</h3>
+          <p>
+            本研究采用结合定性假设构建与定量画像验证的探索性混合研究法（Exploratory Mixed Methods）及三角互证（Triangulation）设计：
+          </p>
+          <ul>
+            <li><strong>调研组织：</strong>位于东京的人力资源销售组织（调研时间：2020年11月）。该组织设有“管理岗”与“销售专家岗”双通道职业路径，但缺乏客观适岗标准，晋升管理岗后的不适应与离职成为经营痛点。</li>
+            <li><strong>Step 1（定性调研与假设构建）：</strong>对社长、高管及一线员工开展半结构化访谈，提炼两类岗位高绩效者的行为特征与组织期望要件。</li>
+            <li><strong>Step 2（定量测评与画像对比）：</strong>选取组织内部公认的4名胜任力标杆员工——管理岗标杆2名（受试者 <code>2020_No.1</code>、<code>2020_No.2</code>）与销售专家岗标杆2名（受试者 <code>2020_No.3</code>、<code>2020_No.4</code>）——实施测评，对比其P-E-A个人内部顺位画像。</li>
+          </ul>
+
+          <h3>4．结果与讨论</h3>
+          <h4>4.1 定性访谈得出的核心假设</h4>
+          <p>
+            对管理层及一线员工的访谈分析表明，管理岗不仅要达成单一数字指标，还需统筹成员心理状态、客户需求与组织方针等多元变量，因此<strong>“精准的情境认知能力（PERCEPTION）”</strong>是最优先胜任力；而销售专家岗则更看重面向签单这一明确目标坚定推进的热情与执行力。
+          </p>
+
+          <h4>4.2 4名标杆员工P-E-A画像的鲜明对比</h4>
+          <p>
+            将定量测评整理为P-E-A个人内部顺位后，呈现出与定性假设完全吻合的对照模式（表2）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">表2　不同岗位标杆员工（<em>N</em> = 4）的P-E-A个人内部画像对比</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">岗位类别（标杆组）</th>
+                  <th style="width: 18%;">受试者编号</th>
+                  <th style="width: 26%;">P-E-A 个人内部顺位结构</th>
+                  <th style="width: 34%;">与岗位特征的理论契合性</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>管理岗标杆组</strong><br>（<em>n</em> = 2）</td>
+                  <td><code>2020_No.1</code><br><code>2020_No.2</code></td>
+                  <td><strong>PERCEPTION（知觉）居首</strong><br>（P &gt; E・A：知觉主导型）</td>
+                  <td>在多目标与复杂利益情感交织的环境中，精准捕捉细微变化，避免致命决策失误。</td>
+                </tr>
+                <tr>
+                  <td><strong>销售专家岗标杆组</strong><br>（<em>n</em> = 2）</td>
+                  <td><code>2020_No.3</code><br><code>2020_No.4</code></td>
+                  <td><strong>PERCEPTION（知觉）居末</strong><br>（E・A &gt; P：情感·行动主导型）</td>
+                  <td>面对签单这一明确目标，不过度揣测周遭噪声，以高热情（EMOTION）与行动力（ACTION）实现突破。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>4.3 讨论：并非分值“高低”，而是“类型”的契合（Mind Match）</h4>
+          <p>
+            本案例最值得关注之处在于，销售专家岗标杆的PERCEPTION相对居末绝不意味着“能力欠缺”。相反，在面向明确目标全力推进的角色中，由EMOTION（热情）与ACTION（执行力）凌驾于PERCEPTION之上的结构，恰恰避免了因过度感知微弱干扰而停滞，发挥着支撑高绩效的功能性优势。
+          </p>
+          <p>
+            反之，若在缺乏充分角色转换辅导与自我认知机会的情况下，将“情感·行动主导型”的优秀业务骨干直接提拔至需要复杂利益协调的管理岗，极易因情境认知偏差引发与下属的心理摩擦及判断失误。这表明，过去依赖经验与直觉的晋升成败，有望通过机微力交互模型的“类型适配（Mind Match）”获得理论解释。
+          </p>
+
+          <h3>5．实践与伦理含意及研究局限</h3>
+          <h4>5.1 用于“适应支持与心理安全感”而非淘汰筛选</h4>
+          <div class="quote-box">
+            <strong>伦理原则：</strong>基于机微力交互模型的画像分析绝不以招聘或晋升中的“淘汰筛选（Screening）”为目的。其首要目标在于提升入职与配置后的<strong>敬业度</strong>、增强职业选择中的<strong>本人认同感</strong>，以及维护团队内的<strong>心理安全感</strong>。
+          </div>
+          <p>
+            个人内部画像的可视化并非贴上“你不适合做管理者”标签的工具，而应作为<strong>自我相对化与互补型组织设计</strong>的共通语言——例如认识到自身优势在于E・A主导，从而在承担管理职责时有意识地通过团队搭配与对话机制补足P（情境认知与倾听）。
+          </p>
+
+          <h4>5.2 研究局限与未来展望</h4>
+          <p>
+            本报告系基于单一组织内4名标杆员工（<em>N</em> = 4）的假设生成型探索性案例研究，所得结论尚不能直接进行跨行业或大样本统计推广。未来有必要扩大调研组织与样本规模，结合多变量分析及追踪配置后离职率与敬业度演变的纵向研究（Longitudinal Study），逐步验证机微力交互模型的预测效度与构念效度。
+          </p>
+
+          <div class="paper-notes">
+            <h4>附注与参考文献 / Notes &amp; References</h4>
+            <ul>
+              <li><strong>初出与重构说明：</strong>本报告以一般社团法人 机微力研究所与株式会社KIBI于2020年11月实施、2020年12月以新闻稿形式发布的验证案例为基础，立足非营利学术研究立场，补充理论框架、方法论、局限性与伦理含意全面重构而成。</li>
+              <li><strong>相关学会发表：</strong>山本洋平, 饭岛美帆, 小关菜月, 关研一，《关于察觉他人细微情感变化能力测量方法的探讨》，第28届国际P2M学会秋季研究发表大会论文集（2019年10月）。</li>
+              <li><strong>理论参考：</strong>Luhmann, N. (1984). <em>Soziale Systeme: Grundriß einer allgemeinen Theorie</em>. Suhrkamp.</li>
+              <li><strong>利益冲突（COI）声明：</strong>本研究数据采集使用了本研究所提供的“机微力检定”及株式会社KIBI合作现场，但本报告系一般社团法人 机微力研究所非营利学术成果，不以推销任何商业服务为目的。</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; 返回期刊首页（目录）</a>
+        </div>
+      </article>
+
+      <!-- ================= SPANISH ================= -->
+      <article class="lang-content" data-lang="es" lang="es">
+        <div class="translation-banner">
+          <strong>Traducción al español:</strong> Versión completa en español de este artículo. La versión canónica oficial se publica en japonés.
+        </div>
+        <div class="paper-header">
+          <span class="paper-type case-type">Estudio de caso / Case Study (ID: KARI-CS-2026-03)</span>
+          <h2 class="paper-title-main">Estudio de caso exploratorio sobre la alineación rol-competencia basado en el Modelo de Interacción KIBI (Estructura P-E-A): Contraste de perfiles de capacidad intraindividual entre roles gerenciales y especialistas en ventas</h2>
+          <p class="paper-title-sub">Título original en japonés: 機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</p>
+          <p class="paper-authors">Yohei Yamamoto</p>
+          <p class="paper-affiliation">KIBI Ability Research Institute, Tokio, Japón</p>
+          <p class="paper-citation-meta">Volumen/Número: Vol. 1, No. 1, pp. 11–16 | Publicación: Diciembre de 2026 | Acceso abierto (HTML completo)</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>Resumen / Abstract</h3>
+          <p>
+            Para abordar el desajuste en promociones internas y el consiguiente riesgo de rotación entre roles gerenciales y especialistas en ventas, este estudio de caso exploratorio presenta los resultados empíricos del "Modelo de Interacción KIBI (Estructura P-E-A: PERCEPCIÓN–EMOCIÓN–ACCIÓN)", fundamentado en la teoría de sistemas de interacción de Niklas Luhmann. Mientras que las evaluaciones tradicionales suelen clasificar a las personas según puntuaciones absolutas, este estudio mapea seis dominios cuantitativos de capacidad (Capacidad KIBI, Capital Intelectual, Capital Psicológico, Capital Social, Comprensión Intercultural y Convivencia Multicultural) en las tres fases P-E-A para examinar la jerarquía relativa interna (perfil intraindividual). Mediante un diseño exploratorio de métodos mixtos en una organización de ventas de recursos humanos en Tokio —combinando entrevistas cualitativas con la evaluación cuantitativa de cuatro modelos de rol— se observó un contraste estructural nítido: ambos modelos gerenciales (<em>n</em> = 2) mostraron un "perfil dominante en Percepción" (PERCEPCIÓN en primer lugar), mientras que ambos especialistas en ventas (<em>n</em> = 2) mostraron un "perfil dominante en Emoción/Acción" (PERCEPCIÓN en último lugar). Finalmente, se analizan el principio ético de aplicar el modelo para el apoyo a la adaptación (Mind Match) en lugar del descarte, y las limitaciones de una muestra pequeña (<em>N</em> = 4).
+          </p>
+          <p class="keywords"><strong>Palabras clave:</strong> Modelo de Interacción KIBI, Estructura P-E-A, Perfil de capacidad intraindividual, Modelo de competencias, Mind Match, Métodos mixtos, Alineación rol-competencia</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1. Introducción: Antecedentes y planteamiento del problema</h3>
+          <p>
+            En muchas empresas japonesas, especialmente en organizaciones comerciales, persiste la costumbre de ascender directamente a puestos gerenciales a quienes destacan por su desempeño individual. Sin embargo, la estructura de capacidades que explica el éxito como vendedor individual no coincide necesariamente con la requerida para gestionar intereses complejos y estados psicológicos diversos de un equipo. Cuando los cambios de carrera dependen únicamente de la preferencia personal o el criterio subjetivo de los superiores, surgen desajustes de rol similares al "principio de Peter", derivando en agotamiento psicológico y rotación temprana.
+          </p>
+          <p>
+            Aunque se espera que People Analytics resuelva este problema, la mayoría de las pymes y organizaciones en crecimiento carecen del gran volumen de datos de RR. HH. necesario para entrenar modelos de aprendizaje automático. Por ello, se requiere un marco teórico capaz de explicar y visualizar el ajuste persona-puesto y persona-organización incluso en unidades organizacionales pequeñas sin depender de macrodatos.
+          </p>
+          <p>
+            Basado en la teoría KIBI promovida por el KIBI Ability Research Institute, este informe presenta el <strong>Modelo de Interacción KIBI</strong> —centrado en la estructura relativa interna ("tipo") en lugar de puntuaciones absolutas— y expone los hallazgos de un estudio de caso exploratorio que contrasta perfiles de gerentes y especialistas en ventas.
+          </p>
+
+          <h3>2. Marco teórico: El Modelo de Interacción KIBI (Estructura P-E-A)</h3>
+          <h4>2.1 Sistemas de interacción de Luhmann y las tres fases P-E-A</h4>
+          <p>
+            El sociólogo Niklas Luhmann definió la comunicación presencial como un "sistema de interacción" donde emisores y receptores intercambian información. Aplicando esta perspectiva a las interacciones organizacionales, este estudio estructura el proceso cognitivo-conductual en tres fases secuenciales (Figura 1).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Figura 1. Las tres fases del Modelo de Interacción KIBI (Estructura P-E-A)</div>
+            <div class="pea-flow">
+              <div class="pea-card">
+                <strong>P: PERCEPTION (Percepción y conciencia situacional)</strong>
+                Captar con precisión cambios sutiles del entorno, el contexto, señales no verbales ajenas e información situacional compleja.
+              </div>
+              <div class="pea-card">
+                <strong>E: EMOTION (Emoción y activación afectiva)</strong>
+                Experimentar empatía, resonancia emocional o impulso afectivo intrínseco orientado al logro de metas a partir de lo percibido.
+              </div>
+              <div class="pea-card">
+                <strong>A: ACTION (Acción y expresión práctica)</strong>
+                Traducir la percepción y la emoción en comunicación verbal, toma de decisiones, iniciativa interpersonal y ejecución concreta.
+              </div>
+            </div>
+          </div>
+
+          <h4>2.2 Seis dominios de capacidad y perspectiva intraindividual (ipsativa)</h4>
+          <p>
+            La medición cuantitativa empleó una evaluación multifacética de habilidades sociales y adaptación multicultural (100 ítems, aprox. 60 minutos) que evalúa seis dominios (A–F): (1) Capacidad KIBI, (2) Capital Intelectual Global, (3) Capital Psicológico Global, (4) Capital Social Global, (5) Comprensión Intercultural y (6) Convivencia Multicultural.
+          </p>
+          <p>
+            Las pruebas tradicionales suelen jerarquizar candidatos por puntuaciones absolutas normativas. Sin embargo, el ajuste a un rol depende más de qué fase cognitivo-conductual actúa como punto de partida predominante en cada persona: su <strong>jerarquía relativa intraindividual (perspectiva ipsativa)</strong>. Así, los seis dominios se mapearon en las fases P, E y A, prestando especial atención a si <strong>PERCEPTION ocupaba el primer o el último lugar</strong> dentro del perfil personal.
+          </p>
+
+          <h3>3. Diseño de investigación y metodología (Métodos mixtos)</h3>
+          <p>
+            Se adoptó un diseño exploratorio de métodos mixtos con triangulación, combinando la generación cualitativa de hipótesis con la verificación cuantitativa de perfiles:
+          </p>
+          <ul>
+            <li><strong>Organización participante:</strong> Empresa comercial de recursos humanos en Tokio (noviembre de 2020). Aunque ofrecía una doble vía profesional ("Gerente" y "Especialista en ventas"), la ausencia de criterios objetivos generaba desadaptación y rotación tras los ascensos gerenciales.</li>
+            <li><strong>Paso 1 (Investigación cualitativa):</strong> Entrevistas semiestructuradas al director general, ejecutivos y personal de campo para identificar competencias clave y expectativas de ambos roles.</li>
+            <li><strong>Paso 2 (Evaluación cuantitativa):</strong> Aplicación del instrumento a cuatro empleados reconocidos internamente como modelos de rol —dos modelos gerenciales (<code>2020_No.1</code>, <code>2020_No.2</code>) y dos especialistas en ventas (<code>2020_No.3</code>, <code>2020_No.4</code>)— para contrastar sus perfiles intraindividuales P-E-A.</li>
+          </ul>
+
+          <h3>4. Resultados y discusión</h3>
+          <h4>4.1 Hipótesis derivada de las entrevistas cualitativas</h4>
+          <p>
+            El análisis de las entrevistas condujo a la hipótesis de que, dado que los gerentes deben equilibrar múltiples variables interrelacionadas (estado psicológico del equipo, requisitos del cliente y directrices corporativas), la <strong>conciencia situacional precisa (PERCEPTION)</strong> constituye su competencia prioritaria. En cambio, para los especialistas en ventas predominaban la energía de impulso y la ejecución orientada al cierre comercial.
+          </p>
+
+          <h4>4.2 Contraste de perfiles P-E-A en los cuatro modelos de rol</h4>
+          <p>
+            Al ordenar los datos cuantitativos como jerarquías intraindividuales P-E-A, emergió un patrón de contraste totalmente coherente con la hipótesis cualitativa (Tabla 2).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Tabla 2. Comparación de perfiles intraindividuales P-E-A por grupo de modelos de rol (<em>N</em> = 4)</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Grupo de rol</th>
+                  <th style="width: 18%;">ID Participante</th>
+                  <th style="width: 26%;">Jerarquía P-E-A intraindividual</th>
+                  <th style="width: 34%;">Alineación teórica con el rol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Modelos gerenciales</strong><br>(<em>n</em> = 2)</td>
+                  <td><code>2020_No.1</code><br><code>2020_No.2</code></td>
+                  <td><strong>PERCEPTION en primer lugar</strong><br>(P &gt; E, A: Dominante en Percepción)</td>
+                  <td>En entornos complejos de intereses y emociones cruzadas, captar cambios sutiles evita errores críticos de juicio.</td>
+                </tr>
+                <tr>
+                  <td><strong>Especialistas en ventas</strong><br>(<em>n</em> = 2)</td>
+                  <td><code>2020_No.3</code><br><code>2020_No.4</code></td>
+                  <td><strong>PERCEPTION en último lugar</strong><br>(E, A &gt; P: Dominante en Emoción/Acción)</td>
+                  <td>Ante metas comerciales claras, avanzar con alta energía (EMOTION) y ejecución (ACTION) supera la vacilación excesiva.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>4.3 Discusión: Alineación de "tipo" (Mind Match) frente a magnitud de puntuación</h4>
+          <p>
+            Un hallazgo esencial es que el hecho de que PERCEPTION ocupara el último lugar relativo en los especialistas en ventas no implica una "falta de capacidad". Por el contrario, en funciones enfocadas en metas claras, un perfil donde EMOTION y ACTION lideran sobre PERCEPTION actúa como ventaja funcional que impide paralizarse ante el ruido periférico.
+          </p>
+          <p>
+            A la inversa, ascender a un colaborador destacado de perfil Emoción/Acción a un puesto gerencial complejo sin acompañamiento ni autoconocimiento facilita errores de lectura situacional y fricciones con el equipo. Así, el éxito o fracaso de las promociones podría explicarse teóricamente mediante la alineación de "tipo" (Mind Match) del Modelo de Interacción KIBI.
+          </p>
+
+          <h3>5. Implicaciones prácticas, éticas y limitaciones</h3>
+          <h4>5.1 Uso para el apoyo a la adaptación y seguridad psicológica, no para el descarte</h4>
+          <div class="quote-box">
+            <strong>Principio ético:</strong> El análisis de perfiles mediante el Modelo de Interacción KIBI no tiene como fin el descarte o filtrado excluyente (screening). Su propósito primordial es mejorar el <strong>compromiso</strong> posterior a la asignación, fomentar la <strong>convicción personal</strong> en la trayectoria profesional y resguardar la <strong>seguridad psicológica</strong> del equipo.
+          </div>
+          <p>
+            Visualizar perfiles intraindividuales no debe etiquetar a nadie como "no apto para gestionar", sino servir como lenguaje común para la <strong>autorrelativización y el diseño complementario de equipos</strong>, por ejemplo, compensando conscientemente la fase P (escucha y lectura contextual) mediante estructuras de diálogo al asumir responsabilidades gerenciales.
+          </p>
+
+          <h4>5.2 Limitaciones y perspectivas futuras</h4>
+          <p>
+            Tratándose de un estudio de caso exploratorio generador de hipótesis con cuatro modelos de rol (<em>N</em> = 4) en una sola organización, los hallazgos no pueden generalizarse estadísticamente de inmediato. Futuras investigaciones deberán ampliar la muestra y la diversidad sectorial mediante análisis multivariado y estudios longitudinales que evalúen rotación y compromiso para consolidar la validez predictiva y de constructo del modelo.
+          </p>
+
+          <div class="paper-notes">
+            <h4>Notas y referencias / Notes &amp; References</h4>
+            <ul>
+              <li><strong>Nota sobre publicación previa y reconstrucción:</strong> Este estudio se basa en una validación realizada en noviembre de 2020 y difundida en diciembre de 2020 por el KIBI Ability Research Institute y KIBI Inc., reconstruida integralmente como informe académico sin fines de lucro con su marco teórico, metodología, limitaciones e implicaciones éticas.</li>
+              <li><strong>Presentación relacionada:</strong> Yamamoto, Y., Iijima, M., Koseki, N., &amp; Seki, K. (2019). Estudio sobre métodos de medición de la capacidad para percibir cambios sutiles en los sentimientos humanos. <em>28.º Congreso de Otoño de la Asociación Internacional de P2M</em>.</li>
+              <li><strong>Referencia teórica:</strong> Luhmann, N. (1984). <em>Soziale Systeme: Grundriß einer allgemeinen Theorie</em>. Suhrkamp.</li>
+              <li><strong>Declaración de COI:</strong> Aunque la recolección de datos utilizó la evaluación KIBI en colaboración con KIBI Inc., este informe corresponde estrictamente a la actividad académica sin fines de lucro del Instituto y no promueve servicios comerciales.</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; Volver al inicio de la revista (Índice)</a>
+        </div>
+      </article>
+
     </section>
   </main>
 
+  
   <footer>
     <div class="footer-grid">
       <div>
-        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
-        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        <div class="lang-content active" data-lang="ja" lang="ja">
+          <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+          〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        </div>
+        <div class="lang-content" data-lang="en" lang="en">
+          <strong>KIBI Ability Research Institute</strong> (General Incorporated Association)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokyo 110-0016, Japan / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="zh" lang="zh">
+          <strong>一般社团法人 机微力研究所</strong>（KIBI Ability Research Institute）<br>
+          日本东京都台东区台东3-42-7 2层（邮编110-0016） / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="es" lang="es">
+          <strong>KIBI Ability Research Institute</strong> (Asociación General Incorporada)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokio 110-0016, Japón / TEL: +81-3-6848-1191
+        </div>
       </div>
       <div>
-        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">
+          <span class="lang-inline active" data-lang="ja">研究所公式サイト</span>
+          <span class="lang-inline" data-lang="en">Official Institute Website</span>
+          <span class="lang-inline" data-lang="zh">研究所官方网站</span>
+          <span class="lang-inline" data-lang="es">Sitio web oficial del Instituto</span>
+        </a>
       </div>
     </div>
     <div class="copyright">
       &copy; 2026 KIBI Ability Research Institute. All rights reserved.
     </div>
   </footer>
+
+  
+  <script>
+    (function () {
+      const SUPPORTED = ['ja', 'en', 'zh', 'es'];
+      const STORAGE_KEY = 'kibi_journal_lang';
+
+      function setLanguage(lang, save) {
+        if (!SUPPORTED.includes(lang)) lang = 'ja';
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.lang-content, .lang-inline, .lang-flex').forEach(el => {
+          el.classList.toggle('active', el.dataset.lang === lang);
+        });
+
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      // Priority: URL ?lang=xx > localStorage > browser language > default 'ja'
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+      let savedLang = '';
+      try { savedLang = (localStorage.getItem(STORAGE_KEY) || '').toLowerCase(); } catch (e) {}
+      const navLang = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+
+      if (SUPPORTED.includes(urlLang)) {
+        setLanguage(urlLang, true);
+      } else if (SUPPORTED.includes(savedLang)) {
+        setLanguage(savedLang, false);
+      } else if (SUPPORTED.includes(navLang)) {
+        setLanguage(navLang, false);
+      } else {
+        setLanguage('ja', false);
+      }
+    })();
+  </script>
 
 </body>
 </html>

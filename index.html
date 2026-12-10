@@ -12,7 +12,12 @@
   <meta name="citation_journal_title" content="KIBI Ability Research Institute Technical Journal">
   <meta name="citation_volume" content="1">
   <meta name="citation_issue" content="1">
+  <meta name="citation_firstpage" content="1">
+  <meta name="citation_lastpage" content="6">
   <meta name="citation_issn" content="2761-1663">
+  <meta name="DC.title" lang="en" content="Structural Analysis of 'KIBI Ability' in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction">
+  <meta name="DC.description" lang="en" content="This technical report systematizes the theoretical structure of KIBI Ability (five core factors and three cultivation attitudes), identifies 16 multimodal parameters and acoustic latency effects in online communication, and proposes five practical guidelines for mitigating interactional friction.">
+  <meta name="citation_language" content="ja">
   <style>
     :root {
       --primary: #1b365d;
@@ -27,7 +32,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.85;
@@ -39,8 +44,11 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, #102440 100%);
       color: #ffffff;
-      padding: 2.5rem 1.5rem 2rem;
+      padding: 2rem 1.5rem 1.6rem;
       border-bottom: 4px solid var(--accent);
+    }
+    header.home-header {
+      padding: 2.5rem 1.5rem 2rem;
     }
     .container {
       max-width: 960px;
@@ -54,57 +62,112 @@
       background: rgba(255,255,255,0.14);
       padding: 0.25rem 0.7rem;
       border-radius: 3px;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.6rem;
     }
     header h1 {
       font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 1.9rem;
+      font-size: 1.6rem;
       font-weight: 700;
       line-height: 1.3;
+      margin-bottom: 0.3rem;
+    }
+    header.home-header h1 {
+      font-size: 1.9rem;
       margin-bottom: 0.4rem;
     }
+    header h1 a { color: #ffffff; }
+    header h1 a:hover { text-decoration: none; opacity: 0.9; }
     .subtitle {
-      font-size: 1rem;
+      font-size: 0.94rem;
       color: #d6e0ee;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
     .issn-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem 2rem;
-      font-size: 0.88rem;
+      gap: 0.6rem 1.8rem;
+      font-size: 0.85rem;
       background: rgba(0,0,0,0.22);
-      padding: 0.7rem 1rem;
+      padding: 0.6rem 1rem;
       border-radius: 4px;
     }
-    .issn-bar span strong {
-      color: #f3d27a;
-    }
+    .issn-bar span strong { color: #f3d27a; }
 
-    /* Navigation */
+    /* Navigation + Global Language Switcher */
     nav {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
     }
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.8rem;
-      padding: 0.85rem 1.5rem;
-      max-width: 960px;
-      margin: 0 auto;
-      font-size: 0.92rem;
+      gap: 0.4rem 1.4rem;
+      font-size: 0.88rem;
       font-weight: 600;
+    }
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      padding: 0.28rem 0.7rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      background: #eef3f9;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Language Visibility */
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    .lang-inline { display: none; }
+    .lang-inline.active { display: inline; }
+    .lang-flex { display: none; }
+    .lang-flex.active { display: flex; }
+
+    .translation-banner {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.84rem;
+      color: #334155;
     }
 
     /* Main */
-    main {
-      padding: 2.2rem 1.5rem 3.5rem;
-    }
+    main { padding: 2rem 1.5rem 3.5rem; }
     section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -120,7 +183,7 @@
       margin-bottom: 1.3rem;
     }
 
-    /* Issue Header */
+    /* Issue & TOC */
     .issue-meta {
       background: #f1f4f9;
       border: 1px solid #d5dfec;
@@ -133,32 +196,12 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .issue-meta .vol {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .issue-meta .pubdate {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .issue-meta .vol { font-size: 1.08rem; font-weight: 700; color: var(--primary); }
+    .issue-meta .pubdate { font-size: 0.9rem; color: var(--text-muted); }
 
-    /* Table of Contents Cards */
-    .toc-wrapper {
-      margin-bottom: 2.4rem;
-    }
-    .toc-heading {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.85rem;
-      letter-spacing: 0.03em;
-    }
-    .toc-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
+    .toc-wrapper { margin-bottom: 2.4rem; }
+    .toc-heading { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-bottom: 0.85rem; letter-spacing: 0.03em; }
+    .toc-grid { display: flex; flex-direction: column; gap: 0.9rem; }
     .toc-card {
       background: #fbfcfd;
       border: 1px solid #d5dfec;
@@ -167,12 +210,8 @@
       padding: 1rem 1.25rem;
       transition: background-color 0.15s ease;
     }
-    .toc-card.featured-new {
-      border-left-color: var(--accent);
-    }
-    .toc-card:hover {
-      background: #f4f7fb;
-    }
+    .toc-card.featured-new { border-left-color: var(--accent); }
+    .toc-card:hover { background: #f4f7fb; }
     .toc-card-meta {
       display: flex;
       flex-wrap: wrap;
@@ -190,26 +229,10 @@
       padding: 0.15rem 0.55rem;
       border-radius: 3px;
     }
-    .toc-badge.note {
-      color: #7c5c00;
-      background: #fbf3db;
-    }
-    .toc-badge.case {
-      color: #1f5c3a;
-      background: #e6f4ec;
-    }
-    .toc-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #111111;
-      line-height: 1.45;
-      margin-bottom: 0.3rem;
-    }
-    .toc-author {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
+    .toc-badge.note { color: #7c5c00; background: #fbf3db; }
+    .toc-badge.case { color: #1f5c3a; background: #e6f4ec; }
+    .toc-title { font-size: 1.02rem; font-weight: 700; color: #111111; line-height: 1.45; margin-bottom: 0.3rem; }
+    .toc-author { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; }
     .toc-action {
       display: inline-block;
       font-size: 0.84rem;
@@ -220,13 +243,8 @@
       padding: 0.25rem 0.85rem;
       border-radius: 3px;
     }
-    .toc-action:hover {
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-    }
+    .toc-action:hover { background: var(--primary); color: #ffffff; text-decoration: none; }
 
-    /* Next Article Banner */
     .next-article-box {
       margin-top: 2rem;
       background: #f8fafc;
@@ -235,25 +253,18 @@
       border-radius: 5px;
       padding: 1.1rem 1.35rem;
     }
-    .next-article-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #7c5c00;
-      margin-bottom: 0.3rem;
-    }
-    .next-article-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
+    .next-article-label { font-size: 0.8rem; font-weight: 700; color: #7c5c00; margin-bottom: 0.3rem; }
+    .next-article-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
 
-    /* Full Article Styling */
+    /* Article Styling */
     .paper-header {
-      border-top: 1px solid var(--border);
-      padding-top: 1.8rem;
       border-bottom: 2px solid var(--primary);
       padding-bottom: 1.4rem;
       margin-bottom: 1.8rem;
+    }
+    .home-paper-header {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
     }
     .paper-type {
       display: inline-block;
@@ -265,36 +276,25 @@
       border-radius: 3px;
       margin-bottom: 0.7rem;
     }
-    .paper-title-ja {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 1.5rem;
+    .paper-type.case-type { color: #1f5c3a; background: #e6f4ec; }
+    .paper-title-main {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.48rem;
       font-weight: 700;
       color: #111111;
       line-height: 1.45;
       margin-bottom: 0.45rem;
     }
-    .paper-title-en {
-      font-family: "Georgia", serif;
-      font-size: 1.02rem;
+    .paper-title-sub {
+      font-family: "Georgia", "Yu Mincho", serif;
+      font-size: 0.98rem;
       color: #444444;
       font-style: italic;
       margin-bottom: 1rem;
     }
-    .paper-authors {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #222222;
-      margin-bottom: 0.25rem;
-    }
-    .paper-affiliation {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
-    .paper-citation-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
+    .paper-authors { font-size: 0.95rem; font-weight: 600; color: #222222; margin-bottom: 0.25rem; }
+    .paper-affiliation { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .paper-citation-meta { font-size: 0.84rem; color: var(--text-muted); }
 
     .abstract-box {
       background: #f8fafc;
@@ -304,16 +304,8 @@
       margin-bottom: 2rem;
       font-size: 0.93rem;
     }
-    .abstract-box h3 {
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-    .keywords {
-      margin-top: 0.8rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .abstract-box h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .keywords { margin-top: 0.8rem; font-size: 0.86rem; color: var(--text-muted); }
 
     .paper-body h3 {
       font-size: 1.12rem;
@@ -322,25 +314,11 @@
       padding-bottom: 0.3rem;
       border-bottom: 1px solid #e2e8f0;
     }
-    .paper-body h4 {
-      font-size: 1rem;
-      color: #222222;
-      margin: 1.3rem 0 0.5rem;
-    }
-    .paper-body p {
-      font-size: 0.96rem;
-      margin-bottom: 1rem;
-      text-align: justify;
-    }
-    .paper-body ul, .paper-body ol {
-      margin: 0.6rem 0 1.2rem 1.5rem;
-      font-size: 0.95rem;
-    }
-    .paper-body li {
-      margin-bottom: 0.45rem;
-    }
+    .paper-body h4 { font-size: 1rem; color: #222222; margin: 1.3rem 0 0.5rem; }
+    .paper-body p { font-size: 0.96rem; margin-bottom: 1rem; text-align: justify; }
+    .paper-body ul, .paper-body ol { margin: 0.6rem 0 1.2rem 1.5rem; font-size: 0.95rem; }
+    .paper-body li { margin-bottom: 0.45rem; }
 
-    /* Figures & Tables in Paper */
     .figure-box {
       background: #fbfcfd;
       border: 1px solid var(--border);
@@ -355,11 +333,7 @@
       margin-bottom: 0.8rem;
       text-align: center;
     }
-    .factor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.75rem;
-    }
+    .factor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
     .factor-item {
       background: #ffffff;
       border: 1px solid #d5dfec;
@@ -368,12 +342,7 @@
       padding: 0.75rem 0.85rem;
       font-size: 0.86rem;
     }
-    .factor-item strong {
-      display: block;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-      font-size: 0.9rem;
-    }
+    .factor-item strong { display: block; color: var(--primary); margin-bottom: 0.25rem; font-size: 0.9rem; }
 
     .param-grid {
       display: grid;
@@ -391,22 +360,28 @@
       margin-bottom: 0 !important;
     }
 
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin: 0.6rem 0;
+    .pea-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
+    .pea-card {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
     }
-    table.data-table th, table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.data-table th {
-      background: #eef3f9;
-      color: var(--primary);
-      font-weight: 700;
+    .pea-card strong { display: block; color: var(--primary); font-size: 0.93rem; margin-bottom: 0.3rem; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.4rem 0; }
+    table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+    table.data-table th { background: #eef3f9; color: var(--primary); font-weight: 700; }
+
+    .quote-box {
+      background: #f9fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.94rem;
+      color: #333333;
     }
 
     .paper-notes {
@@ -416,141 +391,165 @@
       font-size: 0.86rem;
       color: var(--text-muted);
     }
-    .paper-notes h4 {
-      font-size: 0.92rem;
-      color: var(--primary);
-      margin: 0 0 0.5rem;
-    }
+    .paper-notes h4 { font-size: 0.92rem; color: var(--primary); margin: 0 0 0.5rem; }
 
-    /* Info Table */
-    table.meta-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.93rem;
-    }
-    table.meta-table th, table.meta-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 0.8rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.meta-table th {
-      width: 28%;
-      color: var(--primary);
-      background: #f9fafc;
-      font-weight: 600;
-    }
+    table.meta-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    table.meta-table th, table.meta-table td { border-bottom: 1px solid var(--border); padding: 0.75rem 0.8rem; text-align: left; vertical-align: top; }
+    table.meta-table th { width: 28%; color: var(--primary); background: #f9fafc; font-weight: 600; }
 
-    /* Policy List */
-    .policy-list {
-      padding-left: 1.25rem;
-      font-size: 0.93rem;
-    }
-    .policy-list li {
-      margin-bottom: 0.65rem;
-    }
+    .policy-list { padding-left: 1.25rem; font-size: 0.93rem; }
+    .policy-list li { margin-bottom: 0.65rem; }
 
-    /* Footer */
-    footer {
-      background: #1a222d;
-      color: #c5ced9;
-      padding: 2rem 1.5rem;
-      font-size: 0.86rem;
-    }
-    footer .footer-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1.2rem;
-    }
+    .back-link { display: inline-block; margin-top: 1.5rem; font-size: 0.9rem; font-weight: 600; }
+
+    footer { background: #1a222d; color: #c5ced9; padding: 2rem 1.5rem; font-size: 0.86rem; }
+    footer .footer-grid { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; }
     footer a { color: #9ec5ff; }
-    .copyright {
-      max-width: 960px;
-      margin: 1.4rem auto 0;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.8rem;
-      color: #8f9cad;
-    }
+    .copyright { max-width: 960px; margin: 1.4rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; color: #8f9cad; }
 
     @media (max-width: 640px) {
-      header h1 { font-size: 1.45rem; }
+      header h1, header.home-header h1 { font-size: 1.35rem; }
       section { padding: 1.3rem 1.2rem; }
-      .paper-title-ja { font-size: 1.25rem; }
+      .paper-title-main { font-size: 1.22rem; }
       table.meta-table th { width: 38%; }
     }
+
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="home-header">
     <div class="container">
       <div class="journal-badge">Open Access Technical Journal</div>
       <h1>KIBI Ability Research Institute Technical Journal</h1>
-      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <p class="subtitle">
+        <span class="lang-inline active" data-lang="ja">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</span>
+        <span class="lang-inline" data-lang="en">Technical Journal of KIBI Ability Research Institute (Institutional Research &amp; Technical Reports)</span>
+        <span class="lang-inline" data-lang="zh">一般社团法人 机微力研究所 技术期刊（所内研究报告·技术论文集）</span>
+        <span class="lang-inline" data-lang="es">Revista Técnica del KIBI Ability Research Institute (Informes de Investigación y Artículos Técnicos)</span>
+      </p>
       <div class="issn-bar">
         <span><strong>ISSN 2761-1663 (Online)</strong></span>
-        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
-        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline active" data-lang="ja"><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span class="lang-inline" data-lang="en"><strong>Publisher:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版机构:</strong> 一般社团法人 机微力研究所</span>
+        <span class="lang-inline" data-lang="es"><strong>Editorial:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline active" data-lang="ja"><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="en"><strong>Place of Publication:</strong> Taito-ku, Tokyo, Japan</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版地:</strong> 日本东京都台东区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="es"><strong>Lugar de publicación:</strong> Taito-ku, Tokio, Japón</span>
       </div>
     </div>
   </header>
 
-  <nav aria-label="サイト内ナビゲーション">
-    <ul>
-      <li><a href="#current-issue">創刊号（Vol. 1, No. 1）目次</a></li>
-      <li><a href="#article-01">技術報告（01）</a></li>
-      <li><a href="rn-2026-02.html">研究ノート（02）</a></li>
-      <li><a href="cs-2026-03.html">事例研究（03）</a></li>
-      <li><a href="#about">本誌について</a></li>
-      <li><a href="#policy">編集・倫理方針</a></li>
-      <li><a href="#publisher">発行機関・奥付</a></li>
-    </ul>
+  <nav aria-label="Site Navigation">
+    <div class="nav-inner">
+      <ul>
+        <li>
+          <a href="#current-issue">
+            <span class="lang-inline active" data-lang="ja">創刊号目次</span>
+            <span class="lang-inline" data-lang="en">Vol. 1 TOC</span>
+            <span class="lang-inline" data-lang="zh">创刊号目录</span>
+            <span class="lang-inline" data-lang="es">Índice Vol. 1</span>
+          </a>
+        </li>
+        <li>
+          <a href="#article-01">
+            <span class="lang-inline active" data-lang="ja">技術報告(01)</span>
+            <span class="lang-inline" data-lang="en">Report (01)</span>
+            <span class="lang-inline" data-lang="zh">技术报告(01)</span>
+            <span class="lang-inline" data-lang="es">Informe (01)</span>
+          </a>
+        </li>
+        <li>
+          <a href="rn-2026-02.html">
+            <span class="lang-inline active" data-lang="ja">研究ノート(02)</span>
+            <span class="lang-inline" data-lang="en">Note (02)</span>
+            <span class="lang-inline" data-lang="zh">研究笔记(02)</span>
+            <span class="lang-inline" data-lang="es">Nota (02)</span>
+          </a>
+        </li>
+        <li>
+          <a href="cs-2026-03.html">
+            <span class="lang-inline active" data-lang="ja">事例研究(03)</span>
+            <span class="lang-inline" data-lang="en">Case Study (03)</span>
+            <span class="lang-inline" data-lang="zh">案例研究(03)</span>
+            <span class="lang-inline" data-lang="es">Caso (03)</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about">
+            <span class="lang-inline active" data-lang="ja">本誌について</span>
+            <span class="lang-inline" data-lang="en">About</span>
+            <span class="lang-inline" data-lang="zh">关于本刊</span>
+            <span class="lang-inline" data-lang="es">Acerca de</span>
+          </a>
+        </li>
+        <li>
+          <a href="#publisher">
+            <span class="lang-inline active" data-lang="ja">奥付</span>
+            <span class="lang-inline" data-lang="en">Publisher</span>
+            <span class="lang-inline" data-lang="zh">出版信息</span>
+            <span class="lang-inline" data-lang="es">Editorial</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ja" aria-pressed="true">日本語 (Canonical)</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+
+    </div>
   </nav>
 
   <main class="container">
 
-    <!-- 最新号（創刊号・目次＋第1論文全文掲載） -->
+    <!-- ==================== CURRENT ISSUE & ARTICLE 01 ==================== -->
     <section id="current-issue">
-      <h2>最新号 / Current Issue</h2>
+      <h2>
+        <span class="lang-inline active" data-lang="ja">最新号 / Current Issue</span>
+        <span class="lang-inline" data-lang="en">Current Issue</span>
+        <span class="lang-inline" data-lang="zh">最新一期 / Current Issue</span>
+        <span class="lang-inline" data-lang="es">Número actual / Current Issue</span>
+      </h2>
+
+      <!-- Issue Meta -->
       <div class="issue-meta">
-        <span class="vol">Vol. 1, No. 1（創刊号）</span>
-        <span class="pubdate">発行日：2026年12月（Published: December 2026）</span>
+        <span class="vol">
+          <span class="lang-inline active" data-lang="ja">Vol. 1, No. 1（創刊号）</span>
+          <span class="lang-inline" data-lang="en">Vol. 1, No. 1 (Inaugural Issue)</span>
+          <span class="lang-inline" data-lang="zh">Vol. 1, No. 1（创刊号）</span>
+          <span class="lang-inline" data-lang="es">Vol. 1, No. 1 (Número inaugural)</span>
+        </span>
+        <span class="pubdate">
+          <span class="lang-inline active" data-lang="ja">発行日：2026年12月（Published: December 2026）</span>
+          <span class="lang-inline" data-lang="en">Published: December 2026</span>
+          <span class="lang-inline" data-lang="zh">出版日期：2026年12月</span>
+          <span class="lang-inline" data-lang="es">Publicado: Diciembre de 2026</span>
+        </span>
       </div>
 
-      <!-- 収録記事一覧（目次） -->
-      <div class="toc-wrapper">
+      <!-- TOC: JAPANESE -->
+      <div class="toc-wrapper lang-content active" data-lang="ja" lang="ja">
         <div class="toc-heading">収録記事一覧 / Table of Contents（全3編）</div>
         <div class="toc-grid">
           <div class="toc-card">
-            <div class="toc-card-meta">
-              <span class="toc-badge">Technical Report / 技術報告</span>
-              <span>Article ID: KARI-TR-2026-01</span>
-              <span>pp. 1–6</span>
-            </div>
+            <div class="toc-card-meta"><span class="toc-badge">Technical Report / 技術報告</span><span>Article ID: KARI-TR-2026-01</span><span>pp. 1–6</span></div>
             <div class="toc-title">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</div>
             <div class="toc-author">山本 洋平（一般社団法人 機微力研究所）</div>
             <a href="#article-01" class="toc-action">このページで全文を読む &darr;</a>
           </div>
-
           <div class="toc-card featured-new">
-            <div class="toc-card-meta">
-              <span class="toc-badge note">Research Note / 研究ノート</span>
-              <span>Article ID: KARI-RN-2026-02</span>
-              <span>pp. 7–10</span>
-            </div>
+            <div class="toc-card-meta"><span class="toc-badge note">Research Note / 研究ノート</span><span>Article ID: KARI-RN-2026-02</span><span>pp. 7–10</span></div>
             <div class="toc-title">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</div>
             <div class="toc-author">山本 洋平（一般社団法人 機微力研究所）</div>
             <a href="rn-2026-02.html" class="toc-action">全文ページを読む &rarr;</a>
           </div>
           <div class="toc-card featured-new">
-            <div class="toc-card-meta">
-              <span class="toc-badge case">Case Study / 事例研究報告</span>
-              <span>Article ID: KARI-CS-2026-03</span>
-              <span>pp. 11–16</span>
-            </div>
+            <div class="toc-card-meta"><span class="toc-badge case">Case Study / 事例研究報告</span><span>Article ID: KARI-CS-2026-03</span><span>pp. 11–16</span></div>
             <div class="toc-title">機微力相互作用モデル（P-E-A構造）に基づく職務役割適合性の探索的事例研究：マネジャー職と営業スペシャリスト職における個人内能力プロファイルの対比</div>
             <div class="toc-author">山本 洋平（一般社団法人 機微力研究所）</div>
             <a href="cs-2026-03.html" class="toc-action">全文ページを読む &rarr;</a>
@@ -558,222 +557,688 @@
         </div>
       </div>
 
-      <article id="article-01">
-        <div class="paper-header">
-          <span class="paper-type">Technical Report / 技術報告（Article ID: KARI-TR-2026-01）</span>
-          <h3 class="paper-title-ja">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</h3>
-          <p class="paper-title-en">Structural Analysis of "KIBI Ability" in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction</p>
-          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
-          <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
-          <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 1–6 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
+      <!-- TOC: ENGLISH -->
+      <div class="toc-wrapper lang-content" data-lang="en" lang="en">
+        <div class="toc-heading">Table of Contents (3 Articles)</div>
+        <div class="toc-grid">
+          <div class="toc-card">
+            <div class="toc-card-meta"><span class="toc-badge">Technical Report</span><span>Article ID: KARI-TR-2026-01</span><span>pp. 1–6</span></div>
+            <div class="toc-title">Structural Analysis of "KIBI Ability" in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="#article-01" class="toc-action">Read Full Text Below &darr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge note">Research Note</span><span>Article ID: KARI-RN-2026-02</span><span>pp. 7–10</span></div>
+            <div class="toc-title">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="rn-2026-02.html" class="toc-action">Read Full Article &rarr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge case">Case Study</span><span>Article ID: KARI-CS-2026-03</span><span>pp. 11–16</span></div>
+            <div class="toc-title">An Exploratory Case Study on Role-Competency Alignment Based on the KIBI Interaction Model (P-E-A Structure): Contrasting Intra-Individual Capability Profiles Between Managerial and Sales Specialist Roles</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="cs-2026-03.html" class="toc-action">Read Full Article &rarr;</a>
+          </div>
         </div>
+      </div>
 
-        <div class="abstract-box">
-          <h3>要旨 / Abstract</h3>
-          <p>
-            本技術報告では、人間の微細な感情の揺らぎや文脈の変化を察知し、適切な相互作用を導く能力である「機微力（KIBI）」の理論的構造を整理したうえで、非対面・オンラインコミュニケーション環境特有の認知的負荷および相互作用摩擦のメカニズムを明らかにする。機微力を構成する5つのファクター（状況想像力・リアクション力・気持ち察し力・共感力・柔軟性）および醸成の3要素（相手軸思考・自己相対化・アクセプタンス）を提示し、対面・ビデオ・電話の3条件を比較した面接模擬実験（SD法による印象ずれ値分析および行動観察）の知見を踏まえ、非対面時に影響を与える16のマルチモーダル・パラメータと、音声伝達遅延（双方向約0.30秒）が日常会話の「間」（約0.2秒）との乖離を通じて疲労を誘発する構造を分析する。最後に、非言語・言語・音響の3領域を統合した5つの摩擦低減ガイドラインを体系化し、今後のHuman-in-the-Loop型AIインタラクションおよび教育現場支援への応用可能性を展望する。
-          </p>
-          <p class="keywords"><strong>キーワード：</strong>機微力（KIBI）、オンラインコミュニケーション、非言語インタラクション、SD法、マルチモーダル分析、Human-in-the-Loop</p>
+      <!-- TOC: CHINESE -->
+      <div class="toc-wrapper lang-content" data-lang="zh" lang="zh">
+        <div class="toc-heading">收录文章目录 / Table of Contents（共3篇）</div>
+        <div class="toc-grid">
+          <div class="toc-card">
+            <div class="toc-card-meta"><span class="toc-badge">技术报告 / Technical Report</span><span>文章编号：KARI-TR-2026-01</span><span>pp. 1–6</span></div>
+            <div class="toc-title">非面对面在线交流中“机微力（KIBI）”的结构分析及减少交互摩擦的设计指南</div>
+            <div class="toc-author">山本 洋平（一般社团法人 机微力研究所）</div>
+            <a href="#article-01" class="toc-action">在本页阅读全文 &darr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge note">研究笔记 / Research Note</span><span>文章编号：KARI-RN-2026-02</span><span>pp. 7–10</span></div>
+            <div class="toc-title">AI与数据驱动型组织中“机微力（KIBI）”与HR Tech的整合模型：兼顾定量人才管理与心理安全感的探讨</div>
+            <div class="toc-author">山本 洋平（一般社团法人 机微力研究所）</div>
+            <a href="rn-2026-02.html" class="toc-action">前往全文页面 &rarr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge case">案例研究报告 / Case Study</span><span>文章编号：KARI-CS-2026-03</span><span>pp. 11–16</span></div>
+            <div class="toc-title">基于机微力交互模型（P-E-A结构）的岗位角色适配性探索性案例研究：管理岗与销售专家岗个人内部能力画像对比</div>
+            <div class="toc-author">山本 洋平（一般社团法人 机微力研究所）</div>
+            <a href="cs-2026-03.html" class="toc-action">前往全文页面 &rarr;</a>
+          </div>
         </div>
+      </div>
 
-        <div class="paper-body">
-          <h3>1．はじめに</h3>
-          <p>
-            リモートワークやオンライン教育の定着に伴い、組織運営や学習支援の場におけるコミュニケーション様式は、従来の対面（Face-to-Face：以下、F2F）を前提としたモデルから、画面と音声を介した非対面・ハイブリッド型へと構造的に移行している。F2F環境においては、空間の共有を通じた暗黙知の伝達やハイコンテクストな関係構築が自然に行われてきたが、二次元の画面と制限された音響チャネルのみを介するオンライン環境では、微細な非言語情報が欠落・変質しやすく、意図しない齟齬や心理的疲労、さらにはメンタルヘルス上の課題を引き起こす要因となっている。
-          </p>
-          <p>
-            一般社団法人 機微力研究所では、東京大学・東京工科大学・千葉工業大学等の研究機関との学術的連携を通じて、人間のわずかな感情の揺らぎを感じ取り、相手の状況や内面を察知して最適な応答を導く能力を<strong>「機微力（KIBI Ability）」</strong>と定義し、その定量的測定および理論化を進めてきた。本報告では、機微力の構成要素を体系化するとともに、非対面環境におけるコミュニケーション特性の実証的知見と、摩擦を低減するための実践的ガイドラインを技術報告として整理する。
-          </p>
+      <!-- TOC: SPANISH -->
+      <div class="toc-wrapper lang-content" data-lang="es" lang="es">
+        <div class="toc-heading">Índice de artículos (3 artículos)</div>
+        <div class="toc-grid">
+          <div class="toc-card">
+            <div class="toc-card-meta"><span class="toc-badge">Informe técnico</span><span>ID: KARI-TR-2026-01</span><span>pp. 1–6</span></div>
+            <div class="toc-title">Análisis estructural de la "Capacidad KIBI" en la comunicación en línea no presencial y directrices de diseño para mitigar la fricción interactiva</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="#article-01" class="toc-action">Leer texto completo abajo &darr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge note">Nota de investigación</span><span>ID: KARI-RN-2026-02</span><span>pp. 7–10</span></div>
+            <div class="toc-title">Un modelo integrado de la "Capacidad KIBI" y HR Tech en organizaciones impulsadas por IA y datos: Equilibrando la gestión cuantitativa del talento con la seguridad psicológica</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="rn-2026-02.html" class="toc-action">Leer artículo completo &rarr;</a>
+          </div>
+          <div class="toc-card featured-new">
+            <div class="toc-card-meta"><span class="toc-badge case">Estudio de caso</span><span>ID: KARI-CS-2026-03</span><span>pp. 11–16</span></div>
+            <div class="toc-title">Estudio de caso exploratorio sobre la alineación rol-competencia basado en el Modelo de Interacción KIBI (Estructura P-E-A): Contraste de perfiles de capacidad intraindividual entre roles gerenciales y especialistas en ventas</div>
+            <div class="toc-author">Yohei Yamamoto (KIBI Ability Research Institute)</div>
+            <a href="cs-2026-03.html" class="toc-action">Leer artículo completo &rarr;</a>
+          </div>
+        </div>
+      </div>
 
-          <h3>2．「機微力（KIBI）」の理論的構造と醸成要因</h3>
-          <p>
-            機微力は単一の性格特性ではなく、「相手を知る」プロセスと「自己を調整する」プロセスが連動する複合的能力である。これまでの研究により、機微力は以下の5つのファクターから構成されることが整理されている（図表1）。
-          </p>
+      <!-- ==================== ARTICLE 01 (4 LANGUAGES) ==================== -->
+      <div id="article-01">
 
-          <div class="figure-box">
-            <div class="figure-caption">図表1　機微力（KIBI）を構成する5つのファクター</div>
-            <div class="factor-grid">
-              <div class="factor-item">
-                <strong>① 状況想像力</strong>
-                相手が置かれている環境・文脈・制約条件を立体的に把握する力。
-              </div>
-              <div class="factor-item">
-                <strong>② リアクション力</strong>
-                視線・頷き・声色など、相手の微細な外表的変化を即座に察知する力。
-              </div>
-              <div class="factor-item">
-                <strong>③ 気持ち察し力</strong>
-                外表的サインの背後にある相手の心の揺らぎや感情変化を推論する力。
-              </div>
-              <div class="factor-item">
-                <strong>④ 共感力</strong>
-                自己と他者の価値観の違いを理解したうえで、相手の目線に立って捉える力。
-              </div>
-              <div class="factor-item">
-                <strong>⑤ 柔軟性</strong>
-                把握した状況と感情に基づき、相手にとって最適な応答や振る舞いを模索する力。
+        <!-- ARTICLE 01: JAPANESE (CANONICAL) -->
+        <article class="lang-content active" data-lang="ja" lang="ja">
+          <div class="paper-header home-paper-header">
+            <span class="paper-type">Technical Report / 技術報告（Article ID: KARI-TR-2026-01）</span>
+            <h3 class="paper-title-main">非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</h3>
+            <p class="paper-title-sub">Structural Analysis of "KIBI Ability" in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction</p>
+            <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+            <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+            <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 1–6 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
+          </div>
+
+          <div class="abstract-box">
+            <h3>要旨 / Abstract</h3>
+            <p>
+              本技術報告では、人間の微細な感情の揺らぎや文脈の変化を察知し、適切な相互作用を導く能力である「機微力（KIBI）」の理論的構造を整理したうえで、非対面・オンラインコミュニケーション環境特有の認知的負荷および相互作用摩擦のメカニズムを明らかにする。機微力を構成する5つのファクター（状況想像力・リアクション力・気持ち察し力・共感力・柔軟性）および醸成の3要素（相手軸思考・自己相対化・アクセプタンス）を提示し、対面・ビデオ・電話の3条件を比較した面接模擬実験（SD法による印象ずれ値分析および行動観察）の知見を踏まえ、非対面時に影響を与える16のマルチモーダル・パラメータと、音声伝達遅延（双方向約0.30秒）が日常会話の「間」（約0.2秒）との乖離を通じて疲労を誘発する構造を分析する。最後に、非言語・言語・音響の3領域を統合した5つの摩擦低減ガイドラインを体系化し、今後のHuman-in-the-Loop型AIインタラクションおよび教育現場支援への応用可能性を展望する。
+            </p>
+            <p class="keywords"><strong>キーワード：</strong>機微力（KIBI）、オンラインコミュニケーション、非言語インタラクション、SD法、マルチモーダル分析、Human-in-the-Loop</p>
+          </div>
+
+          <div class="paper-body">
+            <h3>1．はじめに</h3>
+            <p>
+              リモートワークやオンライン教育の定着に伴い、組織運営や学習支援の場におけるコミュニケーション様式は、従来の対面（Face-to-Face：以下、F2F）を前提としたモデルから、画面と音声を介した非対面・ハイブリッド型へと構造的に移行している。F2F環境においては、空間の共有を通じた暗黙知の伝達やハイコンテクストな関係構築が自然に行われてきたが、二次元の画面と制限された音響チャネルのみを介するオンライン環境では、微細な非言語情報が欠落・変質しやすく、意図しない齟齬や心理的疲労、さらにはメンタルヘルス上の課題を引き起こす要因となっている。
+            </p>
+            <p>
+              一般社団法人 機微力研究所では、東京大学・東京工科大学・千葉工業大学等の研究機関との学術的連携を通じて、人間のわずかな感情の揺らぎを感じ取り、相手の状況や内面を察知して最適な応答を導く能力を<strong>「機微力（KIBI Ability）」</strong>と定義し、その定量的測定および理論化を進めてきた。本報告では、機微力の構成要素を体系化するとともに、非対面環境におけるコミュニケーション特性の実証的知見と、摩擦を低減するための実践的ガイドラインを技術報告として整理する。
+            </p>
+
+            <h3>2．「機微力（KIBI）」の理論的構造と醸成要因</h3>
+            <p>
+              機微力は単一の性格特性ではなく、「相手を知る」プロセスと「自己を調整する」プロセスが連動する複合的能力である。これまでの研究により、機微力は以下の5つのファクターから構成されることが整理されている（図表1）。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">図表1　機微力（KIBI）を構成する5つのファクター</div>
+              <div class="factor-grid">
+                <div class="factor-item"><strong>① 状況想像力</strong>相手が置かれている環境・文脈・制約条件を立体的に把握する力。</div>
+                <div class="factor-item"><strong>② リアクション力</strong>視線・頷き・声色など、相手の微細な外表的変化を即座に察知する力。</div>
+                <div class="factor-item"><strong>③ 気持ち察し力</strong>外表的サインの背後にある相手の心の揺らぎや感情変化を推論する力。</div>
+                <div class="factor-item"><strong>④ 共感力</strong>自己と他者の価値観の違いを理解したうえで、相手の目線に立って捉える力。</div>
+                <div class="factor-item"><strong>⑤ 柔軟性</strong>把握した状況と感情に基づき、相手にとって最適な応答や振る舞いを模索する力。</div>
               </div>
             </div>
+
+            <p>さらに、機微力の醸成・育成においては、次の3つの認知的態度が基盤として機能する。</p>
+            <ol>
+              <li><strong>相手軸思考：</strong>自己の前提を一旦保留し、相手の立場から同一の事象を再構成して思考・感受しようとする志向性。</li>
+              <li><strong>自己相対化：</strong>自己視点でも相手視点でもなく、第三者的な俯瞰視点から相互作用全体を客観的に捉えるメタ認知能力。</li>
+              <li><strong>アクセプタンス（受容）：</strong>相手の言動に対して拙速に評価・反発せず、まず事象をありのまま受け入れたうえで共通点と相違点を識別する態度。</li>
+            </ol>
+
+            <h3>3．非対面環境における相互作用特性と実証実験の知見</h3>
+            <h4>3.1 オンライン特有の副次的効果と潜在的リスク</h4>
+            <p>
+              オンラインコミュニケーションは必ずしもF2Fの劣化版ではない。たとえば、進行役の接続トラブルといった不測の事態において、参加者が即座に声掛けを行ったり、ホスト不在の時間を自律的に活用してフラットな議論へ移行したりするなど、階層性を超えた相互承認が生まれやすい側面を持つ。一方で、画面越しには物理的な緊張感が緩和される反面、発言の責任感が希薄化しやすく、「言い逃げ」や情緒的なすれ違いが潜在化しやすいという構造的課題も存在する。
+            </p>
+
+            <h4>3.2 対面・ビデオ・電話の比較実験（SD法および行動観察）</h4>
+            <p>
+              コミュニケーション媒体の違いが「相手の気持ちの察しやすさ」に与える影響を検証するため、採用面接を模した「対面面接」「ビデオ面接」「電話面接」の3条件による官能評価試験および動画行動観察を実施した（山本ほか, 国際P2M学会発表）。実験では、応募者が面接官から受けた印象と、面接官自身が与えたと認識している印象を、SD法（Semantic Differential法：7段階尺度、「つめたい—温かい」「緊張した—リラックスした」等の形容詞対）を用いて評価し、両者の「ずれ値」を算出するとともに、アイコンタクト・頷き・笑顔の単独および同期頻度を計測した。
+            </p>
+            <p>
+              その結果、対面条件と比較してビデオ条件および電話条件では、相手の微細な情緒変化を察知する精度（印象の一致度）が変化することが確認された。特に視覚情報を欠く電話条件では、「リラックス」「温和」の指標が低下する一方で「頼りがい」が過大に評価される傾向が見られ、媒体特性によって対人印象に系統的なバイアスが生じることが示唆された。
+            </p>
+
+            <h3>4．非対面時の16パラメータと「間」の遅延による認知的疲労</h3>
+            <p>
+              非対面コミュニケーションの質を左右する要素は、言語内容のみならず、視覚・聴覚・環境条件を含む多層的なパラメータから成る。本研究では、非対面時の印象形成および相互作用に影響を与える主要素として、以下の16パラメータを抽出した（図表2）。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">図表2　非対面コミュニケーションに影響を与える16パラメータ</div>
+              <ul class="param-grid">
+                <li>① 頷きの回数・速度</li><li>② 笑顔の頻度</li><li>③ 目線（視線位置）</li><li>④ 姿勢・ジェスチャー</li>
+                <li>⑤ 間・相槌のタイミング</li><li>⑥ 瞬きの回数・速度</li><li>⑦ 話す速度（発話速度）</li><li>⑧ 声の高低（ピッチ）</li>
+                <li>⑨ 表情の変化</li><li>⑩ 眼鏡（瞳孔の視認性）</li><li>⑪ マスク（口元の視認性）</li><li>⑫ 気遣いの言葉の有無</li>
+                <li>⑬ 包容力（総合的受容感）</li><li>⑭ 息づかい（吐息等）</li><li>⑮ 音響環境（雑音・干渉）</li><li>⑯ モニターの大小・解像度</li>
+              </ul>
+            </div>
+
+            <p>
+              また、オンライン環境特有の疲労感の主要因として、<strong>音声伝達遅延と日常会話の「間」の乖離</strong>が挙げられる。一般的なネットワーク経由の音声伝達では一方向あたり約0.15秒、双方向で約0.30秒の遅延が発生する。これに対し、人間の日常会話における自然な発話交代の静寂（「間」）は約0.2秒とされている。この約0.1秒の微細なズレを人間の脳は違和感や認知的摩擦として敏感に検知し続けるため、画面の凝視や複数ウィンドウの横断、空間距離感の喪失と相まって、F2Fとは異質の疲労が蓄積する。さらに、この「間」の取りにくさは、場を和ませるユーモアや笑いの総量を減少させる要因にもなっている。
+            </p>
+
+            <h3>5．摩擦低減のための5つのガイドライン</h3>
+            <p>
+              以上の実証的知見およびパラメータ分析に基づき、【非言語面】【言語面】【音響面】の3分野を統合した「非対面コミュニケーション摩擦低減ガイドライン」を5項目に体系化した（図表3）。物理的な機材や回線品質の問題を除き、参加者および主催者の双方の振る舞いを設計することで、心理的不快感や発言躊躇を構造的に緩和できる。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">図表3　非対面コミュニケーションにおける5つの課題と対策ガイドライン</div>
+              <table class="data-table">
+                <thead>
+                  <tr><th style="width: 17%;">区分</th><th style="width: 27%;">顕在化する課題</th><th style="width: 32%;">具体的な対策（行動設計）</th><th style="width: 24%;">期待される効果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>参加者側 ①</strong><br>（非言語）</td><td>カメラ越しに常に視線が合っている状態が「監視感・不快感」を生みやすい。</td><td>あえて視線を外す、メモを取る等の動きを加える。視線を合わせる際は頷きや相槌を意図的に大きく示す。</td><td>心理的不快感が軽減され、話しやすい好印象が形成される。</td></tr>
+                  <tr><td><strong>参加者側 ②</strong><br>（非言語）</td><td>遅延により発言のタイミング（ターンテイキング）を見計らうことが難しい。</td><td>少し前のめりに座り直す、ミュートを明示的に解除するなど、発話意図の視覚的サインを出す。</td><td>周囲が画面上の微細なサインを察知しやすくなり、円滑な発言交代が促される。</td></tr>
+                  <tr><td><strong>参加者側 ③</strong><br>（言語・音響）</td><td>言語化能力への苦手意識から消極的な姿勢に終始しがちになる。</td><td>ジェスチャーと柔らかい表情を併用し、語彙の巧拙よりも発話に込めた「思い」と適切な音圧を意識する。</td><td>聞き手に誠実な意図が伝わり、対人評価と信頼感が向上する。</td></tr>
+                  <tr><td><strong>主催者側 ④</strong><br>（非言語）</td><td>相手の反応が分かりづらいため、一方的な発話や過度なリアクション要求に陥る。</td><td>一方通行を避け、参加者の声を都度確認しながら進行する。参加者側も頷きや笑顔で応答を返す。</td><td>双方向のフィードバックループが回復し、安定した場の空気が醸成される。</td></tr>
+                  <tr><td><strong>主催者側 ⑤</strong><br>（総合・場づくり）</td><td>主催者都合の進行に偏り、一部参加者が関与しづらい空気が固定化する。</td><td>互いの立場から見た不安を理解し、譲歩と安心の提供を前提とした進行設計を継続する。</td><td>場の淀みや歪みが可視化され、組織課題の解決と創発的な議論に繋がる。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6．おわりに：生成AI・マルチモーダル計測時代への展望</h3>
+            <p>
+              F2Fコミュニケーションにおいて人々が無意識に共有している「場の空気」や「熱量」は、オンライン環境では二次元の映像と音声という限定的なチャネルへと圧縮される。しかし、他者理解を志向する内省と「機微力（KIBI）」の重要性は、非対面環境や生成AIが介在する現代においてこそ一層高まっている。
+            </p>
+            <p>
+              本報告で整理した16パラメータおよび5つのファクターは、現在当研究所が推進しているマルチモーダル感性AIを用いた非接触型の「認知的摩擦（Cognitive Friction）」および「深い納得（Deep Conviction）」の検知モデル、ならびに教育現場におけるHuman-in-the-Loop型の授業設計検証モデルの基礎理論として継承されている。今後は、人間の暗黙知を代替するのではなく拡張するAIインタラクションの設計原理として、さらなる実証研究を進めていく。
+            </p>
+
+            <div class="paper-notes">
+              <h4>注記・参考文献 / Notes &amp; References</h4>
+              <ul>
+                <li><strong>初出・再構成に関する注記：</strong>本技術報告は、著者が過去に発表した商業誌寄稿（『企業と人材』2020年8月号, pp. 40–45）および学会発表の知見を基礎とし、一般社団法人 機微力研究所の非営利学術研究の立場から、理論体系および最新の研究展望を加えて全面的に再構成・発展させたものである。</li>
+                <li><strong>関連学会発表：</strong>山本洋平, 飯島美帆, 小関菜月, 関研一，「人の気持ちの些細な変化を察する能力の測定方法に関する検討」，第28回国際P2M学会 秋季研究発表大会 予稿集．</li>
+                <li><strong>利益相反（COI）の開示：</strong>本報告は一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用製品・サービスの推奨を目的とするものではない。</li>
+              </ul>
+            </div>
+
+            <div class="next-article-box">
+              <div class="next-article-label">Vol. 1, No. 1 収録記事（次ページ）</div>
+              <div class="next-article-title">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察（研究ノート / KARI-RN-2026-02）</div>
+              <a href="rn-2026-02.html" class="toc-action">全文ページを読む &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 01: ENGLISH -->
+        <article class="lang-content" data-lang="en" lang="en">
+          <div class="translation-banner">
+            <strong>English Translation:</strong> Full-text English version of this article. The canonical version of record is published in Japanese.
+          </div>
+          <div class="paper-header home-paper-header">
+            <span class="paper-type">Technical Report (Article ID: KARI-TR-2026-01)</span>
+            <h3 class="paper-title-main">Structural Analysis of "KIBI Ability" in Non-Face-to-Face Online Communication and Design Guidelines for Mitigating Interactional Friction</h3>
+            <p class="paper-title-sub">Original Japanese Title: 非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</p>
+            <p class="paper-authors">Yohei Yamamoto</p>
+            <p class="paper-affiliation">KIBI Ability Research Institute, Tokyo, Japan</p>
+            <p class="paper-citation-meta">Volume/Issue: Vol. 1, No. 1, pp. 1–6 | Published: December 2026 | Open Access (Full HTML)</p>
           </div>
 
-          <p>
-            さらに、機微力の醸成・育成においては、次の3つの認知的態度が基盤として機能する。
-          </p>
-          <ol>
-            <li><strong>相手軸思考：</strong>自己の前提を一旦保留し、相手の立場から同一の事象を再構成して思考・感受しようとする志向性。</li>
-            <li><strong>自己相対化：</strong>自己視点でも相手視点でもなく、第三者的な俯瞰視点から相互作用全体を客観的に捉えるメタ認知能力。</li>
-            <li><strong>アクセプタンス（受容）：</strong>相手の言動に対して拙速に評価・反発せず、まず事象をありのまま受け入れたうえで共通点と相違点を識別する態度。</li>
-          </ol>
-
-          <h3>3．非対面環境における相互作用特性と実証実験の知見</h3>
-          <h4>3.1 オンライン特有の副次的効果と潜在的リスク</h4>
-          <p>
-            オンラインコミュニケーションは必ずしもF2Fの劣化版ではない。たとえば、進行役の接続トラブルといった不測の事態において、参加者が即座に声掛けを行ったり、ホスト不在の時間を自律的に活用してフラットな議論へ移行したりするなど、階層性を超えた相互承認が生まれやすい側面を持つ。一方で、画面越しには物理的な緊張感が緩和される反面、発言の責任感が希薄化しやすく、「言い逃げ」や情緒的なすれ違いが潜在化しやすいという構造的課題も存在する。
-          </p>
-
-          <h4>3.2 対面・ビデオ・電話の比較実験（SD法および行動観察）</h4>
-          <p>
-            コミュニケーション媒体の違いが「相手の気持ちの察しやすさ」に与える影響を検証するため、採用面接を模した「対面面接」「ビデオ面接」「電話面接」の3条件による官能評価試験および動画行動観察を実施した（山本ほか, 国際P2M学会発表）。実験では、応募者が面接官から受けた印象と、面接官自身が与えたと認識している印象を、SD法（Semantic Differential法：7段階尺度、「つめたい—温かい」「緊張した—リラックスした」等の形容詞対）を用いて評価し、両者の「ずれ値」を算出するとともに、アイコンタクト・頷き・笑顔の単独および同期頻度を計測した。
-          </p>
-          <p>
-            その結果、対面条件と比較してビデオ条件および電話条件では、相手の微細な情緒変化を察知する精度（印象の一致度）が変化することが確認された。特に視覚情報を欠く電話条件では、「リラックス」「温和」の指標が低下する一方で「頼りがい」が過大に評価される傾向が見られ、媒体特性によって対人印象に系統的なバイアスが生じることが示唆された。
-          </p>
-
-          <h3>4．非対面時の16パラメータと「間」の遅延による認知的疲労</h3>
-          <p>
-            非対面コミュニケーションの質を左右する要素は、言語内容のみならず、視覚・聴覚・環境条件を含む多層的なパラメータから成る。本研究では、非対面時の印象形成および相互作用に影響を与える主要素として、以下の16パラメータを抽出した（図表2）。
-          </p>
-
-          <div class="figure-box">
-            <div class="figure-caption">図表2　非対面コミュニケーションに影響を与える16パラメータ</div>
-            <ul class="param-grid">
-              <li>① 頷きの回数・速度</li>
-              <li>② 笑顔の頻度</li>
-              <li>③ 目線（視線位置）</li>
-              <li>④ 姿勢・ジェスチャー</li>
-              <li>⑤ 間・相槌のタイミング</li>
-              <li>⑥ 瞬きの回数・速度</li>
-              <li>⑦ 話す速度（発話速度）</li>
-              <li>⑧ 声の高低（ピッチ）</li>
-              <li>⑨ 表情の変化</li>
-              <li>⑩ 眼鏡（瞳孔の視認性）</li>
-              <li>⑪ マスク（口元の視認性）</li>
-              <li>⑫ 気遣いの言葉の有無</li>
-              <li>⑬ 包容力（総合的受容感）</li>
-              <li>⑭ 息づかい（吐息等）</li>
-              <li>⑮ 音響環境（雑音・干渉）</li>
-              <li>⑯ モニターの大小・解像度</li>
-            </ul>
+          <div class="abstract-box">
+            <h3>Abstract</h3>
+            <p>
+              This technical report clarifies the theoretical structure of "KIBI Ability"—the human capacity to sense subtle emotional fluctuations and contextual shifts to guide appropriate interaction—and examines the mechanisms of cognitive load and interactional friction specific to non-face-to-face online communication. It defines five core factors of KIBI Ability (situational imagination, reaction sensitivity, emotional inference, empathy, and flexibility) alongside three foundational cultivation attitudes (other-centered thinking, self-relativization, and acceptance). Drawing on simulated interview experiments comparing face-to-face, video, and telephone conditions via the Semantic Differential (SD) method and behavioral observation, the report identifies 16 multimodal parameters affecting remote communication and analyzes how bidirectional audio latency (~0.30 s) diverges from natural conversational pauses (~0.20 s) to induce fatigue. Finally, it systematizes five behavioral guidelines integrating nonverbal, verbal, and acoustic domains to inform future Human-in-the-Loop AI interaction and educational support.
+            </p>
+            <p class="keywords"><strong>Keywords:</strong> KIBI Ability, Online Communication, Nonverbal Interaction, Semantic Differential Method, Multimodal Analysis, Human-in-the-Loop</p>
           </div>
 
-          <p>
-            また、オンライン環境特有の疲労感の主要因として、<strong>音声伝達遅延と日常会話の「間」の乖離</strong>が挙げられる。一般的なネットワーク経由の音声伝達では一方向あたり約0.15秒、双方向で約0.30秒の遅延が発生する。これに対し、人間の日常会話における自然な発話交代の静寂（「間」）は約0.2秒とされている。この約0.1秒の微細なズレを人間の脳は違和感や認知的摩擦として敏感に検知し続けるため、画面の凝視や複数ウィンドウの横断、空間距離感の喪失と相まって、F2Fとは異質の疲労が蓄積する。さらに、この「間」の取りにくさは、場を和ませるユーモアや笑いの総量を減少させる要因にもなっている。
-          </p>
+          <div class="paper-body">
+            <h3>1. Introduction</h3>
+            <p>
+              With the widespread adoption of remote work and online education, communication modalities in organizational management and learning support have structurally shifted from traditional Face-to-Face (F2F) models toward non-face-to-face and hybrid formats mediated by screens and audio. Whereas F2F environments naturally support tacit knowledge sharing and high-context relationship building through shared physical space, online environments constrained to two-dimensional screens and limited acoustic channels frequently drop or distort subtle nonverbal cues—triggering unintended misunderstandings, psychological fatigue, and mental health challenges.
+            </p>
+            <p>
+              Through academic collaborations with universities including the University of Tokyo, Tokyo University of Technology, and Chiba Institute of Technology, the KIBI Ability Research Institute has defined the capacity to perceive subtle emotional fluctuations, infer others' situational and inner states, and enact optimal responses as <strong>"KIBI Ability,"</strong> advancing its quantitative measurement and theoretical formalization. This report systematizes the components of KIBI Ability, presents empirical insights on non-face-to-face communication, and outlines practical design guidelines for mitigating interactional friction.
+            </p>
 
-          <h3>5．摩擦低減のための5つのガイドライン</h3>
-          <p>
-            以上の実証的知見およびパラメータ分析に基づき、【非言語面】【言語面】【音響面】の3分野を統合した「非対面コミュニケーション摩擦低減ガイドライン」を5項目に体系化した（図表3）。物理的な機材や回線品質の問題を除き、参加者および主催者の双方の振る舞いを設計することで、心理的不快感や発言躊躇を構造的に緩和できる。
-          </p>
+            <h3>2. Theoretical Structure and Cultivation Factors of "KIBI Ability"</h3>
+            <p>
+              KIBI Ability is not a single personality trait, but a composite capability linking "understanding the other" with "regulating oneself." Prior research establishes five constituent factors (Figure 1).
+            </p>
 
-          <div class="figure-box">
-            <div class="figure-caption">図表3　非対面コミュニケーションにおける5つの課題と対策ガイドライン</div>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th style="width: 17%;">区分</th>
-                  <th style="width: 27%;">顕在化する課題</th>
-                  <th style="width: 32%;">具体的な対策（行動設計）</th>
-                  <th style="width: 24%;">期待される効果</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>参加者側 ①</strong><br>（非言語）</td>
-                  <td>カメラ越しに常に視線が合っている状態が「監視感・不快感」を生みやすい。</td>
-                  <td>あえて視線を外す、メモを取る等の動きを加える。視線を合わせる際は頷きや相槌を意図的に大きく示す。</td>
-                  <td>心理的不快感が軽減され、話しやすい好印象が形成される。</td>
-                </tr>
-                <tr>
-                  <td><strong>参加者側 ②</strong><br>（非言語）</td>
-                  <td>遅延により発言のタイミング（ターンテイキング）を見計らうことが難しい。</td>
-                  <td>少し前のめりに座り直す、ミュートを明示的に解除するなど、発話意図の視覚的サインを出す。</td>
-                  <td>周囲が画面上の微細なサインを察知しやすくなり、円滑な発言交代が促される。</td>
-                </tr>
-                <tr>
-                  <td><strong>参加者側 ③</strong><br>（言語・音響）</td>
-                  <td>言語化能力への苦手意識から消極的な姿勢に終始しがちになる。</td>
-                  <td>ジェスチャーと柔らかい表情を併用し、語彙の巧拙よりも発話に込めた「思い」と適切な音圧を意識する。</td>
-                  <td>聞き手に誠実な意図が伝わり、対人評価と信頼感が向上する。</td>
-                </tr>
-                <tr>
-                  <td><strong>主催者側 ④</strong><br>（非言語）</td>
-                  <td>相手の反応が分かりづらいため、一方的な発話や過度なリアクション要求に陥る。</td>
-                  <td>一方通行を避け、参加者の声を都度確認しながら進行する。参加者側も頷きや笑顔で応答を返す。</td>
-                  <td>双方向のフィードバックループが回復し、安定した場の空気が醸成される。</td>
-                </tr>
-                <tr>
-                  <td><strong>主催者側 ⑤</strong><br>（総合・場づくり）</td>
-                  <td>主催者都合の進行に偏り、一部参加者が関与しづらい空気が固定化する。</td>
-                  <td>互いの立場から見た不安を理解し、譲歩と安心の提供を前提とした進行設計を継続する。</td>
-                  <td>場の淀みや歪みが可視化され、組織課題の解決と創発的な議論に繋がる。</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="figure-box">
+              <div class="figure-caption">Figure 1. Five Constituent Factors of KIBI Ability</div>
+              <div class="factor-grid">
+                <div class="factor-item"><strong>1. Situational Imagination</strong>Grasping the environment, context, and constraints surrounding the other person multidimensionally.</div>
+                <div class="factor-item"><strong>2. Reaction Sensitivity</strong>Promptly noticing subtle outward cues such as gaze, nodding, and vocal tone.</div>
+                <div class="factor-item"><strong>3. Emotional Inference</strong>Inferring inner emotional fluctuations behind observable behavioral signs.</div>
+                <div class="factor-item"><strong>4. Empathy</strong>Understanding differences in values and viewing situations from the other's perspective.</div>
+                <div class="factor-item"><strong>5. Flexibility</strong>Searching for and enacting the most appropriate response based on perceived context and emotion.</div>
+              </div>
+            </div>
+
+            <p>Furthermore, three foundational cognitive attitudes support the cultivation of KIBI Ability:</p>
+            <ol>
+              <li><strong>Other-Centered Thinking:</strong> Temporarily suspending one's own assumptions to reconstruct and sense the situation from the other person's standpoint.</li>
+              <li><strong>Self-Relativization:</strong> Metacognitive ability to observe the entire interaction objectively from a third-person bird's-eye view, beyond both self and other perspectives.</li>
+              <li><strong>Acceptance:</strong> Refraining from hasty judgment or resistance, accepting the other's words and behavior as they are before identifying commonalities and differences.</li>
+            </ol>
+
+            <h3>3. Interactional Characteristics and Empirical Findings in Online Environments</h3>
+            <h4>3.1 Secondary Benefits and Latent Risks Unique to Online Communication</h4>
+            <p>
+              Online communication is not merely a degraded version of F2F interaction. For instance, during unexpected technical glitches such as a host's connection drop, participants often spontaneously support one another and transition into flat, autonomous discussions—fostering mutual recognition across hierarchies. Conversely, while screen mediation lowers physical tension, it can also dilute accountability for remarks, allowing unaddressed emotional misalignments to accumulate beneath the surface.
+            </p>
+
+            <h4>3.2 Comparative Experiment Across Face-to-Face, Video, and Telephone Conditions</h4>
+            <p>
+              To examine how communication media affect the accuracy of perceiving others' feelings, we conducted sensory evaluation trials and video behavioral observations across three simulated hiring interview conditions: Face-to-Face, Video, and Telephone (Yamamoto et al., International Association of P2M). Using the Semantic Differential (SD) method (7-point scales such as "cold–warm" and "tense–relaxed"), we calculated the "impression gap" between the impression applicants received and the impression interviewers intended to convey, while measuring individual and synchronized frequencies of eye contact, nodding, and smiling.
+            </p>
+            <p>
+              Compared to F2F, both video and telephone conditions altered the accuracy of sensing subtle emotional shifts (impression alignment). In particular, the telephone condition—lacking visual information—showed declines in perceived "relaxation" and "gentleness" alongside an overestimation of "dependability," suggesting that medium characteristics introduce systematic biases into interpersonal impressions.
+            </p>
+
+            <h3>4. Sixteen Multimodal Parameters and Cognitive Fatigue from Audio Latency</h3>
+            <p>
+              The quality of non-face-to-face communication is governed not only by verbal content but by multilayered visual, auditory, and environmental parameters. This study identified 16 core parameters influencing remote impression formation and interaction (Figure 2).
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">Figure 2. Sixteen Multimodal Parameters Affecting Non-Face-to-Face Communication</div>
+              <ul class="param-grid">
+                <li>1. Frequency &amp; speed of nodding</li><li>2. Frequency of smiling</li><li>3. Gaze direction / eye position</li><li>4. Posture &amp; gestures</li>
+                <li>5. Pauses &amp; backchannel timing</li><li>6. Blink frequency &amp; speed</li><li>7. Speaking rate</li><li>8. Vocal pitch</li>
+                <li>9. Facial expression shifts</li><li>10. Glasses (pupil visibility)</li><li>11. Masks (mouth visibility)</li><li>12. Considerate verbal cues</li>
+                <li>13. Sense of receptivity</li><li>14. Breathing / sighs</li><li>15. Acoustic environment (noise)</li><li>16. Monitor size &amp; resolution</li>
+              </ul>
+            </div>
+
+            <p>
+              A primary source of online-specific fatigue is the <strong>divergence between network audio latency and natural conversational pauses ("ma")</strong>. Standard network audio introduces roughly 0.15 seconds of one-way latency (~0.30 seconds round-trip), whereas natural turn-taking silence in everyday human conversation is approximately 0.20 seconds. Because the human brain continuously detects this subtle ~0.10-second mismatch as discomfort and cognitive friction—compounded by sustained screen gaze, multi-window switching, and loss of spatial distance—a distinct form of fatigue accumulates, also suppressing spontaneous humor and laughter.
+            </p>
+
+            <h3>5. Five Design Guidelines for Mitigating Interactional Friction</h3>
+            <p>
+              Synthesizing these empirical findings across nonverbal, verbal, and acoustic domains, we systematized five practical guidelines for mitigating friction in remote communication (Table 3). Beyond hardware or bandwidth issues, designing behaviors for both participants and hosts structurally alleviates discomfort and hesitation.
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">Table 3. Five Challenges and Behavioral Design Guidelines for Non-Face-to-Face Communication</div>
+              <table class="data-table">
+                <thead>
+                  <tr><th style="width: 17%;">Role / Domain</th><th style="width: 27%;">Manifest Challenge</th><th style="width: 32%;">Behavioral Design Countermeasure</th><th style="width: 24%;">Expected Effect</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Participant 1</strong><br>(Nonverbal)</td><td>Constant direct camera gaze creates a sense of surveillance or discomfort.</td><td>Intentionally shift gaze occasionally (e.g., taking notes); when looking at the camera, amplify nodding and backchannel cues.</td><td>Reduces psychological discomfort and fosters an approachable impression.</td></tr>
+                  <tr><td><strong>Participant 2</strong><br>(Nonverbal)</td><td>Audio latency makes judging turn-taking timing difficult.</td><td>Provide clear visual cues of intent to speak, such as leaning slightly forward or visibly unmuting.</td><td>Helps others detect subtle cues on screen and enables smoother turn-taking.</td></tr>
+                  <tr><td><strong>Participant 3</strong><br>(Verbal/Acoustic)</td><td>Self-consciousness about verbal articulation leads to passive participation.</td><td>Combine warm expressions and gestures, prioritizing sincere intent and clear vocal projection over polished phrasing.</td><td>Conveys authenticity to listeners, enhancing interpersonal trust and evaluation.</td></tr>
+                  <tr><td><strong>Host 4</strong><br>(Nonverbal)</td><td>Difficulty reading audience reactions leads to one-way monologues or forced responses.</td><td>Avoid one-way delivery by regularly checking in with participants; participants respond with visible nods and smiles.</td><td>Restores bidirectional feedback loops and stabilizes group atmosphere.</td></tr>
+                  <tr><td><strong>Host 5</strong><br>(Facilitation)</td><td>Host-centric pacing leaves certain participants hesitant to engage.</td><td>Anticipate mutual anxieties across roles and design facilitation around psychological safety and accommodation.</td><td>Makes hidden stagnation visible, enabling problem solving and emergent dialogue.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6. Conclusion: Outlook for the Era of Generative AI and Multimodal Sensing</h3>
+            <p>
+              The "atmosphere" and "energy" unconsciously shared in F2F communication are compressed into narrow 2D visual and audio channels online. Yet reflective empathy and "KIBI Ability" become even more vital in non-face-to-face environments and interactions mediated by generative AI.
+            </p>
+            <p>
+              The 16 parameters and five core factors systematized here directly underpin the Institute's current research on contactless multimodal affective AI models for detecting "Cognitive Friction" and "Deep Conviction," as well as Human-in-the-Loop instructional validation frameworks. Moving forward, we will continue empirical research establishing AI interaction principles that augment—rather than replace—human tacit knowledge.
+            </p>
+
+            <div class="paper-notes">
+              <h4>Notes &amp; References</h4>
+              <ul>
+                <li><strong>Note on Prior Publication &amp; Reconstruction:</strong> This technical report builds upon the author's earlier trade-journal contribution (<em>Kigyo to Jinzai</em>, August 2020, pp. 40–45) and conference presentations, comprehensively reconstructed and expanded with theoretical systematization and current research perspectives at the KIBI Ability Research Institute.</li>
+                <li><strong>Related Conference Presentation:</strong> Yamamoto, Y., Iijima, M., Koseki, N., &amp; Seki, K. Study on measurement methods for the ability to sense subtle changes in human feelings. <em>Proceedings of the 28th International Association of P2M Autumn Conference</em>.</li>
+                <li><strong>Conflict of Interest (COI) Disclosure:</strong> This report was produced as part of the nonprofit academic activities of the KIBI Ability Research Institute and is not intended to endorse any commercial product or service.</li>
+              </ul>
+            </div>
+
+            <div class="next-article-box">
+              <div class="next-article-label">Vol. 1, No. 1 — Next Article</div>
+              <div class="next-article-title">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety (Research Note / KARI-RN-2026-02)</div>
+              <a href="rn-2026-02.html" class="toc-action">Read Full Article &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARTICLE 01: CHINESE (SIMPLIFIED) -->
+        <article class="lang-content" data-lang="zh" lang="zh">
+          <div class="translation-banner">
+            <strong>中文译本：</strong>本文为完整中文翻译版本，学术规范原版（Canonical Version）以日语发布。
+          </div>
+          <div class="paper-header home-paper-header">
+            <span class="paper-type">技术报告 / Technical Report（文章编号：KARI-TR-2026-01）</span>
+            <h3 class="paper-title-main">非面对面在线交流中“机微力（KIBI）”的结构分析及减少交互摩擦的设计指南</h3>
+            <p class="paper-title-sub">日语原题：非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</p>
+            <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+            <p class="paper-affiliation">一般社团法人 机微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+            <p class="paper-citation-meta">刊载卷期：Vol. 1, No. 1, pp. 1–6 | 发布日期：2026年12月 | 开放获取（HTML全文公开）</p>
           </div>
 
-          <h3>6．おわりに：生成AI・マルチモーダル計測時代への展望</h3>
-          <p>
-            F2Fコミュニケーションにおいて人々が無意識に共有している「場の空気」や「熱量」は、オンライン環境では二次元の映像と音声という限定的なチャネルへと圧縮される。しかし、他者理解を志向する内省と「機微力（KIBI）」の重要性は、非対面環境や生成AIが介在する現代においてこそ一層高まっている。
-          </p>
-          <p>
-            本報告で整理した16パラメータおよび5つのファクターは、現在当研究所が推進しているマルチモーダル感性AIを用いた非接触型の「認知的摩擦（Cognitive Friction）」および「深い納得（Deep Conviction）」の検知モデル、ならびに教育現場におけるHuman-in-the-Loop型の授業設計検証モデルの基礎理論として継承されている。今後は、人間の暗黙知を代替するのではなく拡張するAIインタラクションの設計原理として、さらなる実証研究を進めていく。
-          </p>
-
-          <div class="paper-notes">
-            <h4>注記・参考文献 / Notes &amp; References</h4>
-            <ul>
-              <li><strong>初出・再構成に関する注記：</strong>本技術報告は、著者が過去に発表した商業誌寄稿（『企業と人材』2020年8月号, pp. 40–45）および学会発表の知見を基礎とし、一般社団法人 機微力研究所の非営利学術研究の立場から、理論体系および最新の研究展望を加えて全面的に再構成・発展させたものである。</li>
-              <li><strong>関連学会発表：</strong>山本洋平, 飯島美帆, 小関菜月, 関研一，「人の気持ちの些細な変化を察する能力の測定方法に関する検討」，第28回国際P2M学会 秋季研究発表大会 予稿集．</li>
-              <li><strong>利益相反（COI）の開示：</strong>本報告は一般社団法人 機微力研究所の非営利学術活動として作成されたものであり、特定の商用製品・サービスの推奨を目的とするものではない。</li>
-            </ul>
+          <div class="abstract-box">
+            <h3>摘要 / Abstract</h3>
+            <p>
+              本技术报告在梳理“机微力（KIBI）”——即察觉人类细微情感波动与语境变化并引导恰当互动的能力——之理论结构的基础上，揭示了非面对面在线交流环境特有的认知负荷与交互摩擦机制。报告提出了构成机微力的五大要素（情境想象力、反应察觉力、情绪推测力、共情力、灵活性）及培育所需的三种认知态度（他者视角思考、自我相对化、接纳），并结合对比面对面、视频与电话三种条件的模拟面试实验（SD法印象偏差分析与行为观察），提取了影响非面对面交流的16项多模态参数，剖析了约0.30秒的双向音频延迟与日常对话自然停顿（约0.2秒）之间的乖离引发认知疲劳的结构。最后，整合非语言、语言与声学三大领域，体系化提出了5项摩擦缓解指南，并展望了其在人机协同（Human-in-the-Loop）AI交互与教育现场支持中的应用前景。
+            </p>
+            <p class="keywords"><strong>关键词：</strong>机微力（KIBI）、在线交流、非语言交互、语义差异法（SD法）、多模态分析、人机协同（Human-in-the-Loop）</p>
           </div>
 
-          <div class="next-article-box">
-            <div class="next-article-label">Vol. 1, No. 1 収録記事（次ページ）</div>
-            <div class="next-article-title">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察（研究ノート / KARI-RN-2026-02）</div>
-            <a href="rn-2026-02.html" class="toc-action">全文ページを読む &rarr;</a>
+          <div class="paper-body">
+            <h3>1．引言</h3>
+            <p>
+              随着远程办公与在线教育的普及，组织运营与学习支持中的沟通模式正从传统的面对面（Face-to-Face，简称F2F）模式，结构性地向借助屏幕与音频的非面对面及混合模式转型。在F2F环境中，通过共享物理空间能够自然实现隐性知识传递与高语境关系构建；而在仅依赖二维屏幕与受限声学通道的在线环境中，细微的非语言信息极易缺失或失真，从而诱发非预期的误解、心理疲劳乃至心理健康问题。
+            </p>
+            <p>
+              一般社团法人 机微力研究所通过与东京大学、东京工科大学、千叶工业大学等高校的学术合作，将敏锐感知他人细微情绪波动、察觉对方处境与内心并作出最优回应的能力定义为<strong>“机微力（KIBI Ability）”</strong>，持续推进其定量测量与理论建构。本报告旨在体系化梳理机微力的构成要素，汇总非面对面交流的实证研究成果，并提出缓解交互摩擦的实践设计指南。
+            </p>
+
+            <h3>2．“机微力（KIBI）”的理论结构与培育要素</h3>
+            <p>
+              机微力并非单一的性格特质，而是将“理解他人”与“调节自我”联动的复合型能力。既有研究将其归纳为以下五大核心要素（图1）。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">图1　构成机微力（KIBI）的五大要素</div>
+              <div class="factor-grid">
+                <div class="factor-item"><strong>① 情境想象力</strong>立体把握对方所处的环境、语境及制约条件的能力。</div>
+                <div class="factor-item"><strong>② 反应察觉力</strong>即时捕捉视线、点头、声色等细微外在变化的能力。</div>
+                <div class="factor-item"><strong>③ 情绪推测力</strong>从外在信号背后推断对方心理波动与情感变化的能力。</div>
+                <div class="factor-item"><strong>④ 共情力</strong>在理解彼此价值观差异的基础上，站在对方视角看待问题的能力。</div>
+                <div class="factor-item"><strong>⑤ 灵活性</strong>基于把握的情境与情感，探索对对方而言最优回应与举止的能力。</div>
+              </div>
+            </div>
+
+            <p>此外，培育机微力需要以下三种认知态度作为基础：</p>
+            <ol>
+              <li><strong>他者视角思考：</strong>暂时搁置自身预设，尝试从对方立场重构并感受同一事件的思维取向。</li>
+              <li><strong>自我相对化：</strong>既非自我视角也非对方视角，而是以第三方俯瞰视角客观审视整体互动的元认知能力。</li>
+              <li><strong>接纳（Acceptance）：</strong>不对他人言行急于评判或反驳，先如实接纳事实，再识别共同点与差异点的态度。</li>
+            </ol>
+
+            <h3>3．非面对面环境的交互特征与实证实验发现</h3>
+            <h4>3.1 在线交流特有的积极效应与潜在风险</h4>
+            <p>
+              在线交流并非单纯的F2F劣化版。例如在主持人突发断网等意外状况下，参与者往往会迅速互相招呼并自主展开平等讨论，易于催生跨越层级的相互认可。另一方面，隔屏交流虽缓和了物理紧张感，却也容易淡化发言责任感，使情绪错位潜藏于水面之下。
+            </p>
+
+            <h4>3.2 面对面、视频与电话的对比实验（SD法与行为观察）</h4>
+            <p>
+              为验证媒介差异对“察觉对方情绪难易度”的影响，我们以模拟招聘面试的形式开展了“面对面”“视频”“电话”三条件的感官评估实验与视频行为观察（山本等，国际P2M学会发表）。实验采用语义差异法（SD法，7级量表，如“冷漠—温暖”“紧张—放松”）计算应聘者感受到的印象与面试官自认为传递的印象之间的“偏差值”，并测量了眼神接触、点头与微笑的频次及同步率。
+            </p>
+            <p>
+              结果显示，与面对面条件相比，视频与电话条件下感知细微情绪变化的精度（印象一致度）均发生变化。尤其在缺乏视觉信息的电话条件下，“放松”“温和”评分下降，而“可靠感”却被高估，表明媒介特性会在人际印象中产生系统性偏差。
+            </p>
+
+            <h3>4．非面对面交流的16项参数与音频延迟引发的认知疲劳</h3>
+            <p>
+              决定非面对面交流质量的因素不仅限于语言内容，还涵盖视觉、听觉与环境条件等多层参数。本研究提炼出影响非面对面印象形成与互动的16项核心参数（图2）。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">图2　影响非面对面交流的16项多模态参数</div>
+              <ul class="param-grid">
+                <li>① 点头的次数与速度</li><li>② 微笑的频率</li><li>③ 视线位置</li><li>④ 姿势与手势</li>
+                <li>⑤ 停顿与附和的时机</li><li>⑥ 眨眼的次数与速度</li><li>⑦ 语速</li><li>⑧ 声调高低（音高）</li>
+                <li>⑨ 表情变化</li><li>⑩ 眼镜（瞳孔可见度）</li><li>⑪ 口罩（口部可见度）</li><li>⑫ 体贴关怀用语的有无</li>
+                <li>⑬ 包容感（综合接纳度）</li><li>⑭ 呼吸声（叹息等）</li><li>⑮ 声学环境（噪音干扰）</li><li>⑯ 显示器尺寸与分辨率</li>
+              </ul>
+            </div>
+
+            <p>
+              此外，在线环境特有疲劳感的主要诱因在于<strong>音频传输延迟与日常对话自然停顿（“间”）的乖离</strong>。一般网络音频单向延迟约0.15秒、双向约0.30秒，而人类日常对话中自然的话轮转换静默约为0.2秒。大脑会持续将这约0.1秒的细微错位识别为违和感与认知摩擦，叠加长时间凝视屏幕、多窗口切换与空间距离感丧失，导致截然不同于F2F的疲劳累积，同时也减少了缓和气氛的幽默与笑声。
+            </p>
+
+            <h3>5．缓解摩擦的5项设计指南</h3>
+            <p>
+              基于上述实证发现与参数分析，我们整合【非语言】【语言】【声学】三大领域，体系化构建了5项“非面对面交流摩擦缓解指南”（表3）。除硬件与网络因素外，通过优化参与者与主持人的行为设计，可结构性地缓解心理不适与发言顾虑。
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">表3　非面对面交流的5大痛点与行为设计指南</div>
+              <table class="data-table">
+                <thead>
+                  <tr><th style="width: 17%;">角色/领域</th><th style="width: 27%;">显性痛点</th><th style="width: 32%;">具体对策（行为设计）</th><th style="width: 24%;">预期效果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>参与者 ①</strong><br>（非语言）</td><td>透过镜头持续对视易产生“被监视感与不适感”。</td><td>适度移开视线或低头记录；直视镜头时有意识地放大点头与附和动作。</td><td>减轻心理不适，塑造易于沟通的良好印象。</td></tr>
+                  <tr><td><strong>参与者 ②</strong><br>（非语言）</td><td>音频延迟导致难以把握发言切入时机（话轮转换）。</td><td>通过微微前倾坐姿、明确解除静音等视觉信号传递发言意图。</td><td>便于周围人捕捉屏幕细微信号，促进顺畅交替发言。</td></tr>
+                  <tr><td><strong>参与者 ③</strong><br>（语言·声学）</td><td>因对语言表达缺乏自信而陷入消极被动。</td><td>配合柔和表情与手势，比起辞藻华丽更注重传递真诚“心意”与恰当音量。</td><td>向听者传递诚恳意图，提升人际评价与信任感。</td></tr>
+                  <tr><td><strong>主持人 ④</strong><br>（非语言）</td><td>难以察觉对方反应，易陷入单向宣讲或过度索要反馈。</td><td>避免单向输出，适时确认参与者意见；参与者亦以点头微笑积极呼应。</td><td>修复双向反馈闭环，营造稳定的会议氛围。</td></tr>
+                  <tr><td><strong>主持人 ⑤</strong><br>（综合场域）</td><td>流程偏向主持人单方节奏，部分成员难以融入。</td><td>理解各方立场的不安，以让步与提供安心感为前提持续优化主持设计。</td><td>显性化场域滞涩，促成组织问题解决与涌现式讨论。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6．结语：面向生成式AI与多模态测量时代的展望</h3>
+            <p>
+              F2F交流中人们无意识共享的“场域氛围”与“热情”，在在线环境中被压缩进有限的二维音视频通道。然而，在非面对面环境与生成式AI介入的当今时代，指向理解他者的内省与“机微力（KIBI）”反而愈发重要。
+            </p>
+            <p>
+              本报告梳理的16项参数与五大要素，已直接延续为本研究所当前推进的非接触式多模态情感AI“认知摩擦（Cognitive Friction）”与“深度认同（Deep Conviction）”检测模型，以及教育现场人机协同（Human-in-the-Loop）教学验证模型的理论基础。未来我们将持续深化实证研究，确立增强而非替代人类隐性知识的AI交互设计原则。
+            </p>
+
+            <div class="paper-notes">
+              <h4>附注与参考文献 / Notes &amp; References</h4>
+              <ul>
+                <li><strong>初出与重构说明：</strong>本技术报告以作者过往发表的专业期刊文章（《企业与人才》2020年8月号，pp. 40–45）及学会发表成果为基础，立足一般社团法人 机微力研究所的非营利学术立场，补充理论体系与最新研究展望全面重构发展而成。</li>
+                <li><strong>相关学会发表：</strong>山本洋平, 饭岛美帆, 小关菜月, 关研一，《关于察觉他人细微情感变化能力测量方法的探讨》，第28届国际P2M学会秋季研究发表大会论文集。</li>
+                <li><strong>利益冲突（COI）声明：</strong>本报告系一般社团法人 机微力研究所非营利学术活动成果，不以推荐任何特定商业产品或服务为目的。</li>
+              </ul>
+            </div>
+
+            <div class="next-article-box">
+              <div class="next-article-label">Vol. 1, No. 1 收录文章（下一篇）</div>
+              <div class="next-article-title">AI与数据驱动型组织中“机微力（KIBI）”与HR Tech的整合模型：兼顾定量人才管理与心理安全感的探讨（研究笔记 / KARI-RN-2026-02）</div>
+              <a href="rn-2026-02.html" class="toc-action">前往全文页面 &rarr;</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+        <!-- ARTICLE 01: SPANISH -->
+        <article class="lang-content" data-lang="es" lang="es">
+          <div class="translation-banner">
+            <strong>Traducción al español:</strong> Versión completa en español de este artículo. La versión canónica oficial se publica en japonés.
+          </div>
+          <div class="paper-header home-paper-header">
+            <span class="paper-type">Informe técnico / Technical Report (ID: KARI-TR-2026-01)</span>
+            <h3 class="paper-title-main">Análisis estructural de la "Capacidad KIBI" en la comunicación en línea no presencial y directrices de diseño para mitigar la fricción interactiva</h3>
+            <p class="paper-title-sub">Título original en japonés: 非対面・オンラインコミュニケーションにおける「機微力（KIBI）」の構造分析と摩擦低減のための設計指針</p>
+            <p class="paper-authors">Yohei Yamamoto</p>
+            <p class="paper-affiliation">KIBI Ability Research Institute, Tokio, Japón</p>
+            <p class="paper-citation-meta">Volumen/Número: Vol. 1, No. 1, pp. 1–6 | Publicación: Diciembre de 2026 | Acceso abierto (HTML completo)</p>
+          </div>
+
+          <div class="abstract-box">
+            <h3>Resumen / Abstract</h3>
+            <p>
+              Este informe técnico sistematiza la estructura teórica de la "Capacidad KIBI" —la aptitud humana para percibir fluctuaciones emocionales sutiles y cambios contextuales para guiar interacciones adecuadas— y analiza la carga cognitiva y la fricción interactiva propias de los entornos en línea no presenciales. Presenta los cinco factores que componen la Capacidad KIBI (imaginación situacional, sensibilidad de reacción, inferencia emocional, empatía y flexibilidad) junto con tres actitudes fundamentales (pensamiento centrado en el otro, autorrelativización y aceptación). A partir de experimentos de entrevistas simuladas que comparan condiciones presenciales, por video y telefónicas mediante el método de Diferencial Semántico (SD) y observación conductual, identifica 16 parámetros multimodales y analiza cómo la latencia de audio bidireccional (~0,30 s) diverge de las pausas conversacionales naturales (~0,20 s), induciendo fatiga. Por último, sistematiza cinco directrices conductuales que integran los planos no verbal, verbal y acústico con miras a la IA afectiva Human-in-the-Loop y el apoyo educativo.
+            </p>
+            <p class="keywords"><strong>Palabras clave:</strong> Capacidad KIBI, Comunicación en línea, Interacción no verbal, Diferencial Semántico, Análisis multimodal, Human-in-the-Loop</p>
+          </div>
+
+          <div class="paper-body">
+            <h3>1. Introducción</h3>
+            <p>
+              Con la consolidación del teletrabajo y la educación en línea, la comunicación organizacional y educativa ha migrado estructuralmente de modelos presenciales (Face-to-Face, F2F) hacia entornos no presenciales e híbridos mediados por pantallas y audio. Mientras que los espacios F2F facilitan naturalmente la transmisión de conocimiento tácito y vínculos de alto contexto, los entornos en línea —limitados a pantallas bidimensionales y canales acústicos restringidos— suelen omitir o distorsionar señales no verbales sutiles, generando malentendidos, fatiga psicológica y riesgos de salud mental.
+            </p>
+            <p>
+              En colaboración con instituciones como la Universidad de Tokio, la Universidad Tecnológica de Tokio y el Instituto Tecnológico de Chiba, el KIBI Ability Research Institute define como <strong>"Capacidad KIBI"</strong> la aptitud de percibir sutiles fluctuaciones emocionales, inferir el estado interno y situacional ajeno y responder de manera óptima. Este informe sistematiza sus componentes, expone hallazgos empíricos sobre la comunicación remota y propone directrices prácticas para reducir la fricción interactiva.
+            </p>
+
+            <h3>2. Estructura teórica y factores de desarrollo de la "Capacidad KIBI"</h3>
+            <p>
+              La Capacidad KIBI no es un rasgo de personalidad aislado, sino una competencia compuesta que articula "comprender al otro" con "autorregularse", estructurada en cinco factores (Figura 1).
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">Figura 1. Cinco factores constitutivos de la Capacidad KIBI</div>
+              <div class="factor-grid">
+                <div class="factor-item"><strong>1. Imaginación situacional</strong>Comprender de forma tridimensional el entorno, contexto y restricciones del interlocutor.</div>
+                <div class="factor-item"><strong>2. Sensibilidad de reacción</strong>Detectar al instante cambios externos sutiles como la mirada, el asentimiento y el tono de voz.</div>
+                <div class="factor-item"><strong>3. Inferencia emocional</strong>Deducir las fluctuaciones afectivas internas detrás de las señales observables.</div>
+                <div class="factor-item"><strong>4. Empatía</strong>Reconocer diferencias de valores y adoptar la perspectiva de la otra persona.</div>
+                <div class="factor-item"><strong>5. Flexibilidad</strong>Buscar y ejecutar la respuesta más adecuada a partir del contexto y emoción percibidos.</div>
+              </div>
+            </div>
+
+            <p>Asimismo, su desarrollo se apoya en tres actitudes cognitivas fundamentales:</p>
+            <ol>
+              <li><strong>Pensamiento centrado en el otro:</strong> Suspender temporalmente las propias premisas para reconstruir la situación desde el punto de vista ajeno.</li>
+              <li><strong>Autorrelativización:</strong> Capacidad metacognitiva de observar objetivamente toda la interacción desde una perspectiva externa de tercer observador.</li>
+              <li><strong>Aceptación:</strong> Evitar juicios o rechazos apresurados, recibiendo primero las palabras y conductas tal como son antes de identificar puntos en común y diferencias.</li>
+            </ol>
+
+            <h3>3. Características interactivas y hallazgos empíricos en entornos remotos</h3>
+            <h4>3.1 Efectos secundarios positivos y riesgos latentes</h4>
+            <p>
+              La comunicación en línea no es necesariamente una versión degradada de la presencial. Ante imprevistos técnicos como la desconexión del anfitrión, los participantes suelen apoyarse espontáneamente e iniciar debates horizontales, fomentando el reconocimiento mutuo por encima de las jerarquías. No obstante, la mediación de la pantalla también puede diluir el sentido de responsabilidad al hablar y dejar latentes desencuentros emocionales.
+            </p>
+
+            <h4>3.2 Experimento comparativo: presencial, video y teléfono</h4>
+            <p>
+              Para evaluar cómo el medio influye en la percepción emocional, realizamos pruebas de evaluación sensorial y observación conductual en video bajo tres condiciones de entrevista simulada: presencial, video y teléfono (Yamamoto et al., Asociación Internacional de P2M). Mediante el método de Diferencial Semántico (SD, escalas de 7 puntos como "frío–cálido" o "tenso–relajado"), calculamos la brecha entre la impresión percibida por el candidato y la proyectada por el entrevistador, midiendo además frecuencias sincronizadas de contacto visual, asentimiento y sonrisa.
+            </p>
+            <p>
+              En comparación con el formato presencial, tanto el video como el teléfono alteraron la precisión en la lectura emocional. En particular, la condición telefónica —carente de pistas visuales— redujo los indicadores de "relajación" y "calidez", pero sobrestimó la "confiabilidad", evidenciando sesgos sistemáticos inducidos por el medio.
+            </p>
+
+            <h3>4. Dieciséis parámetros multimodales y fatiga cognitiva por latencia de audio</h3>
+            <p>
+              La calidad de la interacción remota depende de parámetros visuales, auditivos y ambientales multicapa. Este estudio extrajo 16 parámetros clave que inciden en la formación de impresiones y la interacción (Figura 2).
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">Figura 2. Dieciséis parámetros multimodales en la comunicación no presencial</div>
+              <ul class="param-grid">
+                <li>1. Frecuencia y velocidad de asentimiento</li><li>2. Frecuencia de sonrisa</li><li>3. Dirección de la mirada</li><li>4. Postura y gestos</li>
+                <li>5. Pausas y ritmo de retroalimentación</li><li>6. Frecuencia y velocidad de parpadeo</li><li>7. Velocidad del habla</li><li>8. Tono de voz (pitch)</li>
+                <li>9. Cambios de expresión facial</li><li>10. Gafas (visibilidad pupilar)</li><li>11. Mascarillas (visibilidad bucal)</li><li>12. Expresiones de consideración</li>
+                <li>13. Sensación de receptividad</li><li>14. Respiración / suspiros</li><li>15. Entorno acústico (ruido)</li><li>16. Tamaño y resolución del monitor</li>
+              </ul>
+            </div>
+
+            <p>
+              Una causa central de la fatiga en línea es la <strong>divergencia entre la latencia de audio en red y las pausas conversacionales naturales</strong>. La transmisión de audio suele presentar ~0,15 s de retraso unidireccional (~0,30 s bidireccional), frente a los ~0,20 s de silencio natural en el cambio de turno hablado. El cerebro detecta continuamente ese desfase de ~0,10 s como incomodidad y fricción cognitiva, lo que, sumado a la fijación visual y pérdida de distancia espacial, acumula una fatiga singular y reduce el humor espontáneo.
+            </p>
+
+            <h3>5. Cinco directrices de diseño para mitigar la fricción</h3>
+            <p>
+              Integrando los planos no verbal, verbal y acústico, sistematizamos cinco directrices conductuales para reducir la fricción en la comunicación remota (Tabla 3). Más allá del hardware o la conectividad, diseñar conscientemente la conducta de participantes y anfitriones atenúa el malestar psicológico.
+            </p>
+
+            <div class="figure-box">
+              <div class="figure-caption">Tabla 3. Cinco desafíos y directrices conductuales para la comunicación no presencial</div>
+              <table class="data-table">
+                <thead>
+                  <tr><th style="width: 17%;">Rol / Ámbito</th><th style="width: 27%;">Desafío manifiesto</th><th style="width: 32%;">Medida conductual</th><th style="width: 24%;">Efecto esperado</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Participante 1</strong><br>(No verbal)</td><td>El contacto visual constante por cámara genera sensación de vigilancia o incomodidad.</td><td>Desviar brevemente la mirada (ej. tomar notas); al mirar a cámara, enfatizar asentimientos y señales de escucha.</td><td>Reduce el malestar psicológico y proyecta una impresión cercana.</td></tr>
+                  <tr><td><strong>Participante 2</strong><br>(No verbal)</td><td>La latencia dificulta anticipar los turnos de palabra.</td><td>Ofrecer señales visuales claras de intención de hablar, como inclinarse hacia adelante o quitar el silencio de forma visible.</td><td>Facilita la lectura de señales en pantalla y agiliza el cambio de turno.</td></tr>
+                  <tr><td><strong>Participante 3</strong><br>(Verbal/Acústico)</td><td>La inseguridad verbal conduce a una actitud pasiva.</td><td>Combinar gestos y expresión afable, priorizando la intención sincera y un volumen adecuado sobre la elocuencia perfecta.</td><td>Transmite autenticidad y eleva la confianza interpersonal.</td></tr>
+                  <tr><td><strong>Anfitrión 4</strong><br>(No verbal)</td><td>La dificultad para leer reacciones deriva en monólogos unidireccionales.</td><td>Evitar exposiciones unilaterales verificando la voz de los asistentes; los participantes responden con gestos visibles.</td><td>Restaura el ciclo bidireccional de retroalimentación y estabiliza el clima grupal.</td></tr>
+                  <tr><td><strong>Anfitrión 5</strong><br>(Facilitación)</td><td>Una conducción centrada solo en el anfitrión inhibe la participación de ciertos miembros.</td><td>Comprender las inquietudes mutuas y diseñar la facilitación priorizando la seguridad psicológica y la flexibilidad.</td><td>Visibiliza tensiones ocultas y habilita el diálogo emergente y resolutivo.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6. Conclusión: Perspectivas ante la IA generativa y la medición multimodal</h3>
+            <p>
+              La "atmósfera" y energía compartidas inconscientemente en encuentros presenciales se comprimen en estrechos canales 2D en línea. Sin embargo, la introspección empática y la "Capacidad KIBI" cobran aún mayor relevancia en la comunicación remota y mediada por IA generativa.
+            </p>
+            <p>
+              Los 16 parámetros y cinco factores aquí sistematizados sustentan las actuales investigaciones del Instituto en modelos de IA afectiva multimodal sin contacto para detectar "Fricción Cognitiva" y "Convicción Profunda", así como marcos educativos Human-in-the-Loop orientados a potenciar —y no sustituir— el conocimiento tácito humano.
+            </p>
+
+            <div class="paper-notes">
+              <h4>Notas y referencias / Notes &amp; References</h4>
+              <ul>
+                <li><strong>Nota sobre publicación previa y reconstrucción:</strong> Este informe se basa en una contribución previa del autor (<em>Kigyo to Jinzai</em>, agosto de 2020, pp. 40–45) y ponencias académicas, reconstruidas íntegramente con sistematización teórica y perspectivas actuales en el KIBI Ability Research Institute.</li>
+                <li><strong>Ponencia relacionada:</strong> Yamamoto, Y., Iijima, M., Koseki, N., &amp; Seki, K. Estudio sobre métodos de medición de la capacidad para percibir cambios sutiles en los sentimientos humanos. <em>28.º Congreso de Otoño de la Asociación Internacional de P2M</em>.</li>
+                <li><strong>Declaración de COI:</strong> Este informe forma parte de las actividades académicas sin fines de lucro del Instituto y no promueve ningún producto o servicio comercial.</li>
+              </ul>
+            </div>
+
+            <div class="next-article-box">
+              <div class="next-article-label">Vol. 1, No. 1 — Siguiente artículo</div>
+              <div class="next-article-title">Un modelo integrado de la "Capacidad KIBI" y HR Tech en organizaciones impulsadas por IA y datos: Equilibrando la gestión cuantitativa del talento con la seguridad psicológica (Nota de investigación / KARI-RN-2026-02)</div>
+              <a href="rn-2026-02.html" class="toc-action">Leer artículo completo &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <!-- 本誌について -->
+    <!-- ==================== ABOUT / AIMS & SCOPE ==================== -->
     <section id="about">
-      <h2>本誌について / Aims &amp; Scope</h2>
-      <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">
-        『KIBI Ability Research Institute Technical Journal』は、一般社団法人 機微力研究所が発行するオンライン学術・技術報告誌です。人間の微細な感情や文脈の変化を察知し相互作用を導く「機微力（KIBI理論）」をはじめ、組織と個人の共鳴を捉える「マインドマッチ」、組織内の「心理的安全性」、ならびにグローバル社会における「異文化コミュニケーション・多文化共生」に関する研究成果・事例研究・技術報告を迅速かつオープンに公開することを目的としています。
-      </p>
-      <p style="font-size: 0.94rem;">
-        本誌に掲載されるすべての論文・技術報告は、非営利の学術的知見の共有を目的として無料で閲覧・利用可能です（オープンアクセス）。
-      </p>
+      <h2>
+        <span class="lang-inline active" data-lang="ja">本誌について / Aims &amp; Scope</span>
+        <span class="lang-inline" data-lang="en">Aims &amp; Scope</span>
+        <span class="lang-inline" data-lang="zh">关于本刊 / Aims &amp; Scope</span>
+        <span class="lang-inline" data-lang="es">Acerca de la revista / Aims &amp; Scope</span>
+      </h2>
+      <div class="lang-content active" data-lang="ja" lang="ja">
+        <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">『KIBI Ability Research Institute Technical Journal』は、一般社団法人 機微力研究所が発行するオンライン学術・技術報告誌です。人間の微細な感情や文脈の変化を察知し相互作用を導く「機微力（KIBI理論）」をはじめ、組織と個人の共鳴を捉える「マインドマッチ」、組織内の「心理的安全性」、ならびにグローバル社会における「異文化コミュニケーション・多文化共生」に関する研究成果・事例研究・技術報告を迅速かつオープンに公開することを目的としています。</p>
+        <p style="font-size: 0.94rem;">本誌に掲載されるすべての論文・技術報告は、非営利の学術的知見の共有を目的として無料で閲覧・利用可能です（オープンアクセス）。</p>
+      </div>
+      <div class="lang-content" data-lang="en" lang="en">
+        <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">The <em>KIBI Ability Research Institute Technical Journal</em> is an online academic and technical report journal published by the KIBI Ability Research Institute (Tokyo, Japan). Its mission is the rapid, open dissemination of research findings, case studies, and technical reports on "KIBI Ability (KIBI Theory)"—the capacity to sense subtle human emotions and contextual shifts—as well as "Mind Match" person-organization resonance, organizational psychological safety, and intercultural communication in global society.</p>
+        <p style="font-size: 0.94rem;">All articles and technical reports published in this journal are freely accessible for nonprofit academic knowledge sharing (Open Access).</p>
+      </div>
+      <div class="lang-content" data-lang="zh" lang="zh">
+        <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">《KIBI Ability Research Institute Technical Journal》是由一般社团法人 机微力研究所发行的在线学术与技术报告期刊，致力于迅速且开放地发布围绕“机微力（KIBI理论）”、组织与个体共鸣“心理适配（Mind Match）”、组织“心理安全感”以及全球化社会中的“跨文化交流与多元文化共生”的研究成果、案例研究与技术报告。</p>
+        <p style="font-size: 0.94rem;">本刊登载的所有论文与技术报告均面向非营利学术知识共享免费开放阅览（开放获取 / Open Access）。</p>
+      </div>
+      <div class="lang-content" data-lang="es" lang="es">
+        <p style="font-size: 0.94rem; margin-bottom: 0.8rem;"><em>KIBI Ability Research Institute Technical Journal</em> es una revista académica y técnica en línea publicada por el KIBI Ability Research Institute (Tokio, Japón). Su propósito es difundir de manera ágil y abierta investigaciones, estudios de caso e informes técnicos sobre la "Capacidad KIBI (Teoría KIBI)", la resonancia persona-organización ("Mind Match"), la seguridad psicológica organizacional y la comunicación intercultural.</p>
+        <p style="font-size: 0.94rem;">Todos los artículos e informes técnicos publicados están disponibles de forma gratuita para el intercambio académico sin fines de lucro (Acceso Abierto).</p>
+      </div>
     </section>
 
-    <!-- 編集・倫理方針 -->
+    <!-- ==================== POLICY ==================== -->
     <section id="policy">
-      <h2>編集・研究倫理方針 / Editorial &amp; Ethics Policy</h2>
-      <ul class="policy-list">
+      <h2>
+        <span class="lang-inline active" data-lang="ja">編集・研究倫理方針 / Editorial &amp; Ethics Policy</span>
+        <span class="lang-inline" data-lang="en">Editorial &amp; Research Ethics Policy</span>
+        <span class="lang-inline" data-lang="zh">编辑与研究伦理方针 / Editorial &amp; Ethics Policy</span>
+        <span class="lang-inline" data-lang="es">Política editorial y de ética en la investigación</span>
+      </h2>
+      <ul class="policy-list lang-content active" data-lang="ja" lang="ja">
         <li><strong>品質管理（作成と検証の分離）：</strong>掲載原稿は、所内の独立した品質検証プロセスおよび編集委員会の確認を経て公開されます。なお、本誌は所内テクニカルレポート・技術報告誌であり、外部学会の査読付き原著論文とは明確に区分して管理します。</li>
         <li><strong>研究倫理・利益相反（COI）管理：</strong>人間を対象とする実証データを含む報告については、匿名加工・インフォームドコンセント等の倫理的配慮を徹底し、関連企業等との利益相反（COI）がある場合は本文中に明記します。</li>
         <li><strong>著作権：</strong>掲載記事の著作権は特段の記載がない限り著者または一般社団法人 機微力研究所に帰属します。出典を明記した学術的引用を歓迎します。</li>
       </ul>
+      <ul class="policy-list lang-content" data-lang="en" lang="en">
+        <li><strong>Quality Control (Separation of Authorship and Review):</strong> Published manuscripts undergo independent internal quality verification and editorial board review. As an institutional technical report journal, articles are clearly distinguished from externally peer-reviewed conference or journal papers.</li>
+        <li><strong>Research Ethics &amp; Conflict of Interest (COI):</strong> Studies involving human empirical data strictly uphold anonymization and informed consent, with any potential conflicts of interest explicitly disclosed in the text.</li>
+        <li><strong>Copyright:</strong> Unless otherwise stated, copyright belongs to the authors or the KIBI Ability Research Institute. Academic citation with proper attribution is welcomed.</li>
+      </ul>
+      <ul class="policy-list lang-content" data-lang="zh" lang="zh">
+        <li><strong>质量管理（撰写与审核分离）：</strong>刊载稿件均须经过所内独立质量核查流程及编辑委员会确认。本刊定位为所内技术报告期刊，与外部学术会议或期刊的同行评审原著论文明确区分管理。</li>
+        <li><strong>研究伦理与利益冲突（COI）管理：</strong>涉及人类实证数据的报告严格落实匿名化处理与知情同意等伦理规范，若存在与相关企业的利益冲突将在正文中明确披露。</li>
+        <li><strong>版权声明：</strong>除特别注明外，刊载文章版权归作者或一般社团法人 机微力研究所所有，欢迎注明出处的学术引用。</li>
+      </ul>
+      <ul class="policy-list lang-content" data-lang="es" lang="es">
+        <li><strong>Control de calidad:</strong> Los manuscritos publicados pasan por una verificación interna independiente y revisión del comité editorial. Como revista institucional de informes técnicos, se distingue claramente de artículos con revisión por pares externa.</li>
+        <li><strong>Ética de investigación y COI:</strong> Los estudios con datos empíricos humanos garantizan anonimización y consentimiento informado, declarando explícitamente cualquier posible conflicto de intereses.</li>
+        <li><strong>Derechos de autor:</strong> Salvo indicación contraria, los derechos pertenecen a los autores o al KIBI Ability Research Institute. Se fomenta la citación académica con atribución adecuada.</li>
+      </ul>
     </section>
 
-    <!-- 発行機関・奥付（ISSN審査必須情報） -->
+    <!-- ==================== PUBLISHER INFORMATION ==================== -->
     <section id="publisher">
-      <h2>発行機関・奥付 / Publisher Information</h2>
+      <h2>
+        <span class="lang-inline active" data-lang="ja">発行機関・奥付 / Publisher Information</span>
+        <span class="lang-inline" data-lang="en">Publisher Information &amp; Colophon</span>
+        <span class="lang-inline" data-lang="zh">出版机构与版权页 / Publisher Information</span>
+        <span class="lang-inline" data-lang="es">Información editorial y colofón</span>
+      </h2>
       <table class="meta-table">
         <tr>
-          <th>誌名（Title）</th>
+          <th>
+            <span class="lang-inline active" data-lang="ja">誌名（Title）</span>
+            <span class="lang-inline" data-lang="en">Journal Title</span>
+            <span class="lang-inline" data-lang="zh">刊名（Title）</span>
+            <span class="lang-inline" data-lang="es">Título de la revista</span>
+          </th>
           <td>KIBI Ability Research Institute Technical Journal<br>（一般社団法人 機微力研究所 テクニカルジャーナル）</td>
         </tr>
         <tr>
@@ -781,44 +1246,152 @@
           <td>ISSN 2761-1663 (Online)</td>
         </tr>
         <tr>
-          <th>刊行頻度・創刊</th>
-          <td>不定期刊（年1回以上発行） / 2026年12月創刊（Vol. 1, No. 1）</td>
+          <th>
+            <span class="lang-inline active" data-lang="ja">刊行頻度・創刊</span>
+            <span class="lang-inline" data-lang="en">Frequency &amp; Launch</span>
+            <span class="lang-inline" data-lang="zh">刊期与创刊</span>
+            <span class="lang-inline" data-lang="es">Periodicidad e inicio</span>
+          </th>
+          <td>
+            <span class="lang-inline active" data-lang="ja">不定期刊（年1回以上発行） / 2026年12月創刊（Vol. 1, No. 1）</span>
+            <span class="lang-inline" data-lang="en">Irregular (at least annually) / Launched December 2026 (Vol. 1, No. 1)</span>
+            <span class="lang-inline" data-lang="zh">不定期刊（每年至少1期） / 2026年12月创刊（Vol. 1, No. 1）</span>
+            <span class="lang-inline" data-lang="es">Irregular (al menos anual) / Inaugurada en diciembre de 2026 (Vol. 1, No. 1)</span>
+          </td>
         </tr>
         <tr>
-          <th>発行機関（Publisher）</th>
+          <th>
+            <span class="lang-inline active" data-lang="ja">発行機関（Publisher）</span>
+            <span class="lang-inline" data-lang="en">Publisher</span>
+            <span class="lang-inline" data-lang="zh">出版机构（Publisher）</span>
+            <span class="lang-inline" data-lang="es">Editorial (Publisher)</span>
+          </th>
           <td>一般社団法人 機微力研究所（KIBI Ability Research Institute）</td>
         </tr>
         <tr>
-          <th>代表者・編集長</th>
-          <td>所長　山本 洋平（Yohei Yamamoto）</td>
+          <th>
+            <span class="lang-inline active" data-lang="ja">代表者・編集長</span>
+            <span class="lang-inline" data-lang="en">President &amp; Editor-in-Chief</span>
+            <span class="lang-inline" data-lang="zh">代表理事兼主编</span>
+            <span class="lang-inline" data-lang="es">Presidente y Editor en Jefe</span>
+          </th>
+          <td>
+            <span class="lang-inline active" data-lang="ja">所長　山本 洋平（Yohei Yamamoto）</span>
+            <span class="lang-inline" data-lang="en">Yohei Yamamoto, President &amp; Director</span>
+            <span class="lang-inline" data-lang="zh">所长　山本 洋平（Yohei Yamamoto）</span>
+            <span class="lang-inline" data-lang="es">Yohei Yamamoto, Presidente y Director</span>
+          </td>
         </tr>
         <tr>
-          <th>出版地・所在地<br>（Place of Publication）</th>
-          <td>〒110-0016 東京都台東区台東3-42-7 2階（日本 / Tokyo, Japan）</td>
+          <th>
+            <span class="lang-inline active" data-lang="ja">出版地・所在地</span>
+            <span class="lang-inline" data-lang="en">Place of Publication</span>
+            <span class="lang-inline" data-lang="zh">出版地与地址</span>
+            <span class="lang-inline" data-lang="es">Lugar de publicación</span>
+          </th>
+          <td>
+            <span class="lang-inline active" data-lang="ja">〒110-0016 東京都台東区台東3-42-7 2階（日本 / Tokyo, Japan）</span>
+            <span class="lang-inline" data-lang="en">2F, 3-42-7 Taito, Taito-ku, Tokyo 110-0016, Japan</span>
+            <span class="lang-inline" data-lang="zh">日本东京都台东区台东3-42-7 2层（邮编110-0016 / Tokyo, Japan）</span>
+            <span class="lang-inline" data-lang="es">2F, 3-42-7 Taito, Taito-ku, Tokio 110-0016, Japón</span>
+          </td>
         </tr>
         <tr>
-          <th>連絡先・公式サイト</th>
-          <td>TEL：03-6848-1191<br>公式サイト：<a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">https://kibi-lab.or.jp/</a></td>
+          <th>
+            <span class="lang-inline active" data-lang="ja">連絡先・公式サイト</span>
+            <span class="lang-inline" data-lang="en">Contact &amp; Website</span>
+            <span class="lang-inline" data-lang="zh">联系方式与官网</span>
+            <span class="lang-inline" data-lang="es">Contacto y sitio web</span>
+          </th>
+          <td>TEL: +81-3-6848-1191 (03-6848-1191)<br><a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">https://kibi-lab.or.jp/</a></td>
         </tr>
       </table>
     </section>
 
   </main>
 
+  
   <footer>
     <div class="footer-grid">
       <div>
-        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
-        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        <div class="lang-content active" data-lang="ja" lang="ja">
+          <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+          〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        </div>
+        <div class="lang-content" data-lang="en" lang="en">
+          <strong>KIBI Ability Research Institute</strong> (General Incorporated Association)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokyo 110-0016, Japan / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="zh" lang="zh">
+          <strong>一般社团法人 机微力研究所</strong>（KIBI Ability Research Institute）<br>
+          日本东京都台东区台东3-42-7 2层（邮编110-0016） / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="es" lang="es">
+          <strong>KIBI Ability Research Institute</strong> (Asociación General Incorporada)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokio 110-0016, Japón / TEL: +81-3-6848-1191
+        </div>
       </div>
       <div>
-        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">
+          <span class="lang-inline active" data-lang="ja">研究所公式サイト</span>
+          <span class="lang-inline" data-lang="en">Official Institute Website</span>
+          <span class="lang-inline" data-lang="zh">研究所官方网站</span>
+          <span class="lang-inline" data-lang="es">Sitio web oficial del Instituto</span>
+        </a>
       </div>
     </div>
     <div class="copyright">
       &copy; 2026 KIBI Ability Research Institute. All rights reserved.
     </div>
   </footer>
+
+  
+  <script>
+    (function () {
+      const SUPPORTED = ['ja', 'en', 'zh', 'es'];
+      const STORAGE_KEY = 'kibi_journal_lang';
+
+      function setLanguage(lang, save) {
+        if (!SUPPORTED.includes(lang)) lang = 'ja';
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.lang-content, .lang-inline, .lang-flex').forEach(el => {
+          el.classList.toggle('active', el.dataset.lang === lang);
+        });
+
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      // Priority: URL ?lang=xx > localStorage > browser language > default 'ja'
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+      let savedLang = '';
+      try { savedLang = (localStorage.getItem(STORAGE_KEY) || '').toLowerCase(); } catch (e) {}
+      const navLang = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+
+      if (SUPPORTED.includes(urlLang)) {
+        setLanguage(urlLang, true);
+      } else if (SUPPORTED.includes(savedLang)) {
+        setLanguage(savedLang, false);
+      } else if (SUPPORTED.includes(navLang)) {
+        setLanguage(navLang, false);
+      } else {
+        setLanguage('ja', false);
+      }
+    })();
+  </script>
 
 </body>
 </html>

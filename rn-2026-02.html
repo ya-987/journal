@@ -12,7 +12,12 @@
   <meta name="citation_journal_title" content="KIBI Ability Research Institute Technical Journal">
   <meta name="citation_volume" content="1">
   <meta name="citation_issue" content="1">
+  <meta name="citation_firstpage" content="7">
+  <meta name="citation_lastpage" content="10">
   <meta name="citation_issn" content="2761-1663">
+  <meta name="DC.title" lang="en" content="An Integrated Model of 'KIBI Ability' and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety">
+  <meta name="DC.description" lang="en" content="This research note explores the integration of KIBI Ability with HR Tech across nine people analytics domains and proposes the concept of KIBI as an 'Organizational Damper' that sustains psychological safety during organizational change and D&I initiatives.">
+  <meta name="citation_language" content="ja">
   <style>
     :root {
       --primary: #1b365d;
@@ -25,8 +30,9 @@
       --border: #dce1e7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.85;
@@ -40,6 +46,9 @@
       color: #ffffff;
       padding: 2rem 1.5rem 1.6rem;
       border-bottom: 4px solid var(--accent);
+    }
+    header.home-header {
+      padding: 2.5rem 1.5rem 2rem;
     }
     .container {
       max-width: 960px;
@@ -62,15 +71,14 @@
       line-height: 1.3;
       margin-bottom: 0.3rem;
     }
-    header h1 a {
-      color: #ffffff;
+    header.home-header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
     }
-    header h1 a:hover {
-      text-decoration: none;
-      opacity: 0.9;
-    }
+    header h1 a { color: #ffffff; }
+    header h1 a:hover { text-decoration: none; opacity: 0.9; }
     .subtitle {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #d6e0ee;
       margin-bottom: 1rem;
     }
@@ -83,34 +91,83 @@
       padding: 0.6rem 1rem;
       border-radius: 4px;
     }
-    .issn-bar span strong {
-      color: #f3d27a;
-    }
+    .issn-bar span strong { color: #f3d27a; }
 
-    /* Navigation */
+    /* Navigation + Global Language Switcher */
     nav {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
     }
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.8rem;
-      padding: 0.8rem 1.5rem;
-      max-width: 960px;
-      margin: 0 auto;
-      font-size: 0.9rem;
+      gap: 0.4rem 1.4rem;
+      font-size: 0.88rem;
       font-weight: 600;
+    }
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary);
+      padding: 0.28rem 0.7rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+      background: #eef3f9;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Language Visibility */
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    .lang-inline { display: none; }
+    .lang-inline.active { display: inline; }
+    .lang-flex { display: none; }
+    .lang-flex.active { display: flex; }
+
+    .translation-banner {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.84rem;
+      color: #334155;
     }
 
     /* Main */
-    main {
-      padding: 2rem 1.5rem 3.5rem;
-    }
+    main { padding: 2rem 1.5rem 3.5rem; }
     section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -118,12 +175,96 @@
       padding: 2rem 2.2rem;
       margin-bottom: 2rem;
     }
+    section > h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Issue & TOC */
+    .issue-meta {
+      background: #f1f4f9;
+      border: 1px solid #d5dfec;
+      padding: 0.9rem 1.25rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .issue-meta .vol { font-size: 1.08rem; font-weight: 700; color: var(--primary); }
+    .issue-meta .pubdate { font-size: 0.9rem; color: var(--text-muted); }
+
+    .toc-wrapper { margin-bottom: 2.4rem; }
+    .toc-heading { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-bottom: 0.85rem; letter-spacing: 0.03em; }
+    .toc-grid { display: flex; flex-direction: column; gap: 0.9rem; }
+    .toc-card {
+      background: #fbfcfd;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--primary);
+      border-radius: 5px;
+      padding: 1rem 1.25rem;
+      transition: background-color 0.15s ease;
+    }
+    .toc-card.featured-new { border-left-color: var(--accent); }
+    .toc-card:hover { background: #f4f7fb; }
+    .toc-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .toc-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8eef7;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+    }
+    .toc-badge.note { color: #7c5c00; background: #fbf3db; }
+    .toc-badge.case { color: #1f5c3a; background: #e6f4ec; }
+    .toc-title { font-size: 1.02rem; font-weight: 700; color: #111111; line-height: 1.45; margin-bottom: 0.3rem; }
+    .toc-author { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .toc-action {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 0.25rem 0.85rem;
+      border-radius: 3px;
+    }
+    .toc-action:hover { background: var(--primary); color: #ffffff; text-decoration: none; }
+
+    .next-article-box {
+      margin-top: 2rem;
+      background: #f8fafc;
+      border: 1px solid #d5dfec;
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 1.1rem 1.35rem;
+    }
+    .next-article-label { font-size: 0.8rem; font-weight: 700; color: #7c5c00; margin-bottom: 0.3rem; }
+    .next-article-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
 
     /* Article Styling */
     .paper-header {
       border-bottom: 2px solid var(--primary);
       padding-bottom: 1.4rem;
       margin-bottom: 1.8rem;
+    }
+    .home-paper-header {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
     }
     .paper-type {
       display: inline-block;
@@ -135,36 +276,25 @@
       border-radius: 3px;
       margin-bottom: 0.7rem;
     }
-    .paper-title-ja {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 1.5rem;
+    .paper-type.case-type { color: #1f5c3a; background: #e6f4ec; }
+    .paper-title-main {
+      font-family: "Georgia", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.48rem;
       font-weight: 700;
       color: #111111;
       line-height: 1.45;
       margin-bottom: 0.45rem;
     }
-    .paper-title-en {
-      font-family: "Georgia", serif;
-      font-size: 1.02rem;
+    .paper-title-sub {
+      font-family: "Georgia", "Yu Mincho", serif;
+      font-size: 0.98rem;
       color: #444444;
       font-style: italic;
       margin-bottom: 1rem;
     }
-    .paper-authors {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #222222;
-      margin-bottom: 0.25rem;
-    }
-    .paper-affiliation {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-    }
-    .paper-citation-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
+    .paper-authors { font-size: 0.95rem; font-weight: 600; color: #222222; margin-bottom: 0.25rem; }
+    .paper-affiliation { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .paper-citation-meta { font-size: 0.84rem; color: var(--text-muted); }
 
     .abstract-box {
       background: #f8fafc;
@@ -174,16 +304,8 @@
       margin-bottom: 2rem;
       font-size: 0.93rem;
     }
-    .abstract-box h3 {
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-    .keywords {
-      margin-top: 0.8rem;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .abstract-box h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .keywords { margin-top: 0.8rem; font-size: 0.86rem; color: var(--text-muted); }
 
     .paper-body h3 {
       font-size: 1.12rem;
@@ -192,18 +314,10 @@
       padding-bottom: 0.3rem;
       border-bottom: 1px solid #e2e8f0;
     }
-    .paper-body p {
-      font-size: 0.96rem;
-      margin-bottom: 1rem;
-      text-align: justify;
-    }
-    .paper-body ul, .paper-body ol {
-      margin: 0.6rem 0 1.2rem 1.5rem;
-      font-size: 0.95rem;
-    }
-    .paper-body li {
-      margin-bottom: 0.45rem;
-    }
+    .paper-body h4 { font-size: 1rem; color: #222222; margin: 1.3rem 0 0.5rem; }
+    .paper-body p { font-size: 0.96rem; margin-bottom: 1rem; text-align: justify; }
+    .paper-body ul, .paper-body ol { margin: 0.6rem 0 1.2rem 1.5rem; font-size: 0.95rem; }
+    .paper-body li { margin-bottom: 0.45rem; }
 
     .figure-box {
       background: #fbfcfd;
@@ -219,23 +333,47 @@
       margin-bottom: 0.8rem;
       text-align: center;
     }
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin: 0.4rem 0;
+    .factor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+    .factor-item {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.86rem;
     }
-    table.data-table th, table.data-table td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
+    .factor-item strong { display: block; color: var(--primary); margin-bottom: 0.25rem; font-size: 0.9rem; }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem 1.2rem;
+      font-size: 0.87rem;
+      list-style: none;
+      margin: 0 !important;
     }
-    table.data-table th {
-      background: #eef3f9;
-      color: var(--primary);
-      font-weight: 700;
+    .param-grid li {
+      padding: 0.3rem 0.5rem;
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 3px;
+      margin-bottom: 0 !important;
     }
+
+    .pea-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
+    .pea-card {
+      background: #ffffff;
+      border: 1px solid #d5dfec;
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+    }
+    .pea-card strong { display: block; color: var(--primary); font-size: 0.93rem; margin-bottom: 0.3rem; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.4rem 0; }
+    table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+    table.data-table th { background: #eef3f9; color: var(--primary); font-weight: 700; }
 
     .quote-box {
       background: #f9fafc;
@@ -253,48 +391,29 @@
       font-size: 0.86rem;
       color: var(--text-muted);
     }
-    .paper-notes h4 {
-      font-size: 0.92rem;
-      color: var(--primary);
-      margin: 0 0 0.5rem;
-    }
+    .paper-notes h4 { font-size: 0.92rem; color: var(--primary); margin: 0 0 0.5rem; }
 
-    .back-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    table.meta-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    table.meta-table th, table.meta-table td { border-bottom: 1px solid var(--border); padding: 0.75rem 0.8rem; text-align: left; vertical-align: top; }
+    table.meta-table th { width: 28%; color: var(--primary); background: #f9fafc; font-weight: 600; }
 
-    footer {
-      background: #1a222d;
-      color: #c5ced9;
-      padding: 2rem 1.5rem;
-      font-size: 0.86rem;
-    }
-    footer .footer-grid {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1.2rem;
-    }
+    .policy-list { padding-left: 1.25rem; font-size: 0.93rem; }
+    .policy-list li { margin-bottom: 0.65rem; }
+
+    .back-link { display: inline-block; margin-top: 1.5rem; font-size: 0.9rem; font-weight: 600; }
+
+    footer { background: #1a222d; color: #c5ced9; padding: 2rem 1.5rem; font-size: 0.86rem; }
+    footer .footer-grid { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; }
     footer a { color: #9ec5ff; }
-    .copyright {
-      max-width: 960px;
-      margin: 1.4rem auto 0;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.8rem;
-      color: #8f9cad;
-    }
+    .copyright { max-width: 960px; margin: 1.4rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; color: #8f9cad; }
 
     @media (max-width: 640px) {
-      header h1 { font-size: 1.35rem; }
+      header h1, header.home-header h1 { font-size: 1.35rem; }
       section { padding: 1.3rem 1.2rem; }
-      .paper-title-ja { font-size: 1.22rem; }
+      .paper-title-main { font-size: 1.22rem; }
+      table.meta-table th { width: 38%; }
     }
+
   </style>
 </head>
 <body>
@@ -303,28 +422,58 @@
     <div class="container">
       <div class="journal-badge">Open Access Technical Journal</div>
       <h1><a href="index.html">KIBI Ability Research Institute Technical Journal</a></h1>
-      <p class="subtitle">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</p>
+      <p class="subtitle">
+        <span class="lang-inline active" data-lang="ja">一般社団法人 機微力研究所 テクニカルジャーナル（所内研究報告・技術論文誌）</span>
+        <span class="lang-inline" data-lang="en">Technical Journal of KIBI Ability Research Institute (Institutional Research &amp; Technical Reports)</span>
+        <span class="lang-inline" data-lang="zh">一般社团法人 机微力研究所 技术期刊（所内研究报告·技术论文集）</span>
+        <span class="lang-inline" data-lang="es">Revista Técnica del KIBI Ability Research Institute (Informes de Investigación y Artículos Técnicos)</span>
+      </p>
       <div class="issn-bar">
         <span><strong>ISSN 2761-1663 (Online)</strong></span>
-        <span><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
-        <span><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline active" data-lang="ja"><strong>発行機関:</strong> 一般社団法人 機微力研究所</span>
+        <span class="lang-inline" data-lang="en"><strong>Publisher:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版机构:</strong> 一般社团法人 机微力研究所</span>
+        <span class="lang-inline" data-lang="es"><strong>Editorial:</strong> KIBI Ability Research Institute</span>
+        <span class="lang-inline active" data-lang="ja"><strong>出版地:</strong> 東京都台東区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="en"><strong>Place of Publication:</strong> Taito-ku, Tokyo, Japan</span>
+        <span class="lang-inline" data-lang="zh"><strong>出版地:</strong> 日本东京都台东区（Tokyo, Japan）</span>
+        <span class="lang-inline" data-lang="es"><strong>Lugar de publicación:</strong> Taito-ku, Tokio, Japón</span>
       </div>
     </div>
   </header>
 
-  <nav aria-label="サイト内ナビゲーション">
-    <ul>
-      <li><a href="index.html">&larr; ジャーナル トップ（目次）へ戻る</a></li>
-    </ul>
+  <nav aria-label="Site Navigation">
+    <div class="nav-inner">
+      <ul>
+        <li>
+          <a href="index.html">
+            <span class="lang-inline active" data-lang="ja">&larr; ジャーナル トップ（目次）へ戻る</span>
+            <span class="lang-inline" data-lang="en">&larr; Back to Journal Home (TOC)</span>
+            <span class="lang-inline" data-lang="zh">&larr; 返回期刊首页（目录）</span>
+            <span class="lang-inline" data-lang="es">&larr; Volver al inicio de la revista (Índice)</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ja" aria-pressed="true">日本語 (Canonical)</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+
+    </div>
   </nav>
 
   <main class="container">
     <section>
-      <article>
+
+      <!-- ================= JAPANESE (CANONICAL) ================= -->
+      <article class="lang-content active" data-lang="ja" lang="ja">
         <div class="paper-header">
           <span class="paper-type">Research Note / 研究ノート（Article ID: KARI-RN-2026-02）</span>
-          <h2 class="paper-title-ja">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</h2>
-          <p class="paper-title-en">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety</p>
+          <h2 class="paper-title-main">AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</h2>
+          <p class="paper-title-sub">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety</p>
           <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
           <p class="paper-affiliation">一般社団法人 機微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
           <p class="paper-citation-meta">掲載巻号：Vol. 1, No. 1, pp. 7–10 | 公開日：2026年12月 | オープンアクセス（HTML全文公開）</p>
@@ -437,23 +586,458 @@
           <a href="index.html" class="back-link">&larr; ジャーナル トップ（目次）へ戻る</a>
         </div>
       </article>
+
+      <!-- ================= ENGLISH ================= -->
+      <article class="lang-content" data-lang="en" lang="en">
+        <div class="translation-banner">
+          <strong>English Translation:</strong> Full-text English version of this article. The canonical version of record is published in Japanese.
+        </div>
+        <div class="paper-header">
+          <span class="paper-type">Research Note (Article ID: KARI-RN-2026-02)</span>
+          <h2 class="paper-title-main">An Integrated Model of "KIBI Ability" and HR Tech in AI- and Data-Driven Organizations: Balancing Quantitative Talent Management with Psychological Safety</h2>
+          <p class="paper-title-sub">Original Japanese Title: AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</p>
+          <p class="paper-authors">Yohei Yamamoto</p>
+          <p class="paper-affiliation">KIBI Ability Research Institute, Tokyo, Japan</p>
+          <p class="paper-citation-meta">Volume/Issue: Vol. 1, No. 1, pp. 7–10 | Published: December 2026 | Open Access (Full HTML)</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>Abstract</h3>
+          <p>
+            This research note examines the role of "KIBI Ability"—the human capacity to sense and infer subtle emotional and contextual shifts—within AI- and data-driven organizations from two complementary perspectives: technology (quantitative prediction and virtual experimentation) and human interaction (diversity inclusion and psychological safety). First, it systematizes nine application domains combining KIBI data with HR Tech (scientific recruitment, future performance analysis, early turnover prediction, optimal placement, compatibility-based assignment, high-performer analysis, engagement driver analysis, turnover risk analysis, and leave-of-absence risk analysis), highlighting the advantages of safe, data-driven virtual experimentation. Second, focusing on the process of overcoming interpersonal friction in Diversity &amp; Inclusion (D&amp;I) settings, it proposes the functional significance of KIBI Ability as an "Organizational Damper" that absorbs psychological fluctuations accompanying organizational transformation.
+          </p>
+          <p class="keywords"><strong>Keywords:</strong> KIBI Ability, HR Tech, People Analytics, Diversity &amp; Inclusion (D&amp;I), Psychological Safety, Organizational Damper</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1. Introduction</h3>
+          <p>
+            As generative AI and data science advance into real-world social implementation, organizational decision-making and talent management are rapidly transitioning from conventional approaches reliant on intuition and experience toward quantitative, data-driven frameworks (HR Tech and People Analytics). At the same time, the true source of organizational innovation and sustainable growth lies in the interaction and emotional conviction of individuals holding diverse values; numerical optimization alone cannot prevent internal friction or psychological exhaustion.
+          </p>
+          <p>
+            At the KIBI Ability Research Institute, we define the capacity to perceive and infer subtle shifts in others' feelings as <strong>"KIBI Ability"</strong> and have advanced research on its quantitative measurement and applications in talent and organizational development through domestic and international academic conferences. This research note outlines a framework integrating technology (HR Tech) with human sensitivity (KIBI Ability), and clarifies the function of KIBI Ability as an "Organizational Damper" within diverse organizations.
+          </p>
+
+          <h3>2. Integrating KIBI Ability and HR Tech: Nine Application Domains and Virtual Experimentation</h3>
+          <p>
+            Combining quantitative KIBI assessment data and behavioral indicators with HR Tech enables structural enhancement across the entire talent management lifecycle—from recruitment and placement to development and retention. The primary research and application themes currently under examination and validation at the Institute and partner organizations fall into nine domains (Table 1).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Table 1. Nine Research and Application Domains Combining KIBI Data with HR Tech</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">Phase</th>
+                  <th style="width: 74%;">Specific Analytics &amp; Modeling Themes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Recruitment &amp; Early Adaptation</strong></td>
+                  <td>
+                    (1) Scientific recruitment utilizing HR data management and statistical methods<br>
+                    (2) Future performance analysis of newly hired employees<br>
+                    (3) Short-term turnover probability analysis (prediction) for new hires
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Placement &amp; Team Formation</strong></td>
+                  <td>
+                    (4) Construction of optimal role-placement models<br>
+                    (5) Compatibility-based assignment using Mind-Match scores (team dynamics optimization)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Development &amp; Enablement</strong></td>
+                  <td>
+                    (6) High-performer characteristic analysis<br>
+                    (7) Engagement driver analysis
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Well-Being &amp; Prevention</strong></td>
+                  <td>
+                    (8) Individual employee turnover risk analysis<br>
+                    (9) Individual leave-of-absence risk analysis (early detection of mental health strain)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Model building in HR Tech is an iterative trial-and-error process of hypothesis formulation and empirical validation. It requires persistence to confront gaps between predictions and reality and continuously refine models. Crucially, however, approaches grounded in data and simulation offer a major advantage as <strong>"Virtual Experiments."</strong> Even unconventional placement strategies or high-risk interventions that would be difficult to execute directly in a live organization can be rapidly and safely tested in a virtual space, dramatically accelerating the pace of exploratory organizational development.
+          </p>
+
+          <h3>3. The Role of "KIBI Ability" in Diversity &amp; Inclusion</h3>
+          <p>
+            Running parallel to quantitative technological approaches, an approach targeting human emotion and awareness is indispensable. In Diversity &amp; Inclusion (D&amp;I) environments where members from varied backgrounds collaborate, acquiring theoretical knowledge alone does not lead to genuine mutual understanding.
+          </p>
+          <p>
+            Practical dialogues in organizations adopting KIBI Theory reveal the following staged process:
+          </p>
+
+          <div class="quote-box">
+            <strong>From Cognitive Understanding to Emotional Resonance:</strong><br>
+            1. First, systematically understand KIBI Theory as structured knowledge (formation of a cognitive foundation).<br>
+            2. Next, experience real interpersonal interactions in which subtle cues intertwine, involving value conflicts and psychological friction (the starting point of authentic relationship building).<br>
+            3. Only after navigating such friction does KIBI Ability begin to function as a <strong>common language</strong> that avoids excluding difference—embracing diversity as valuable and treating the blending of perspectives as an organizational asset.
+          </div>
+
+          <p>
+            The key to organizational innovation lies in whether departments and members with different expertise and cultural backgrounds can accept one another "as they are" without forced homogenization, combining their differences into new value. KIBI Ability serves as the mediating interface that enables this synthesis of heterogeneity.
+          </p>
+
+          <h3>4. KIBI Ability as an "Organizational Damper" and Future Outlook</h3>
+          <p>
+            In contemporary organizations experiencing rapid environmental shifts and technological transformation, psychological "tremors" accompanying structural reforms and strategic pivots are inevitable. The fundamental significance of embedding KIBI Ability across an organization lies in its function as an <strong>"Organizational Damper"</strong> that absorbs and mitigates these tremors.
+          </p>
+          <p>
+            Just as seismic dampers in architectural structures absorb external shock energy to prevent structural collapse, equipping each organizational member with KIBI Ability buffers the psychological impact of change and sustains organization-wide <strong>Psychological Safety</strong>. Implementing objective, data-driven HR Tech alongside the human buffering capacity of KIBI Ability as dual wheels represents a vital design principle for next-generation autonomous, decentralized organizational management.
+          </p>
+
+          <div class="paper-notes">
+            <h4>Notes &amp; References</h4>
+            <ul>
+              <li><strong>Note on Prior Publication &amp; Reconstruction:</strong> This research note is based on insights from the author's earlier trade-journal column (published July 2021, "KIBI Ability to Cherish in the Era of AI and Sensitivity: Multiplying with Technology from the Field") and has been comprehensively reconstructed and expanded from the perspective of nonprofit academic research at the KIBI Ability Research Institute, adding systematization of HR Tech application domains and organizational theory.</li>
+              <li><strong>Conflict of Interest (COI) Disclosure:</strong> This research note was prepared as part of the nonprofit academic activities of the KIBI Ability Research Institute and is not intended to promote any specific commercial product, certification, or service.</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; Back to Journal Home (TOC)</a>
+        </div>
+      </article>
+
+      <!-- ================= CHINESE (SIMPLIFIED) ================= -->
+      <article class="lang-content" data-lang="zh" lang="zh">
+        <div class="translation-banner">
+          <strong>中文译本：</strong>本文为完整中文翻译版本，学术规范原版（Canonical Version）以日语发布。
+        </div>
+        <div class="paper-header">
+          <span class="paper-type">研究笔记 / Research Note（文章编号：KARI-RN-2026-02）</span>
+          <h2 class="paper-title-main">AI与数据驱动型组织中“机微力（KIBI）”与HR Tech的整合模型：兼顾定量人才管理与心理安全感的探讨</h2>
+          <p class="paper-title-sub">日语原题：AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</p>
+          <p class="paper-authors">山本 洋平（Yohei Yamamoto）</p>
+          <p class="paper-affiliation">一般社团法人 机微力研究所（KIBI Ability Research Institute, Tokyo, Japan）</p>
+          <p class="paper-citation-meta">刊载卷期：Vol. 1, No. 1, pp. 7–10 | 发布日期：2026年12月 | 开放获取（HTML全文公开）</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>摘要 / Abstract</h3>
+          <p>
+            本研究笔记探讨了在AI与人力资源技术（HR Tech）迅速发展的现代组织运营中，“机微力（KIBI）”——即察觉并推测人类细微情感与语境变化的能力——所发挥的作用，并从技术（定量预测与虚拟实验）和人际互动（多样性包容与心理安全感）两个侧面展开分析。首先，文章体系化梳理了机微力数据与HR Tech结合的9大应用领域（科学招聘、未来绩效分析、短期离职预测、优化配置、契合度编组、高绩效者分析、敬业度驱动分析、离职风险分析、休职风险分析），阐述了数据驱动型“虚拟实验”在试错探索方面的显著优势。其次，聚焦多元与包容（D&amp;I）实践现场克服人际摩擦的过程，提出了机微力作为“组织阻尼器（Organizational Damper）”的功能意义，即吸收组织变革伴随的心理震荡并维系心理安全感。
+          </p>
+          <p class="keywords"><strong>关键词：</strong>机微力（KIBI）、HR Tech、人才分析（People Analytics）、多元与包容（D&amp;I）、心理安全感、组织阻尼器</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1．引言</h3>
+          <p>
+            随着生成式AI与数据科学的社会化落地，组织决策与人才管理正加速从依赖经验与直觉的传统模式，向基于数据的定量化、科学化模式（HR Tech／人才分析）转型。另一方面，组织创新与可持续成长的源泉在于拥有多元价值观的个体之间的互动与情感认同，单纯的数值优化无法防止组织内部的摩擦与心理倦怠。
+          </p>
+          <p>
+            一般社团法人 机微力研究所将察觉、推测他人细微情感变化的能力定义为<strong>“机微力（KIBI）”</strong>，并通过国内外学术会议持续推进其定量测量方法及在人才培养与组织发展中的应用研究。本研究笔记旨在梳理技术（HR Tech）与人类感性（机微力）的整合框架，并阐明在多元个体交融的组织中，机微力作为“组织阻尼器”的核心功能。
+          </p>
+
+          <h3>2．机微力与HR Tech的整合：9大应用领域与虚拟实验的意义</h3>
+          <p>
+            将机微力测评数据及行为指标与HR Tech相结合，能够从招聘、配置、培养到留任的全周期结构化地提升人才管理水平。目前本研究所与合作机构正在探讨与验证的主要课题可归纳为以下9大领域（表1）。
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">表1　机微力数据与HR Tech结合的9大研究与应用领域</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">阶段</th>
+                  <th style="width: 76%;">具体分析与建模课题</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>招聘与初期适应</strong></td>
+                  <td>
+                    ① 运用人事数据管理与统计技术的科学招聘<br>
+                    ② 新入职员工未来绩效分析<br>
+                    ③ 新入职员工短期离职可能性分析（预测）
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>配置与团队编组</strong></td>
+                  <td>
+                    ④ 岗位优化配置模型构建<br>
+                    ⑤ 基于契合度评分的相性配属（团队动力学优化）
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>培养与赋能</strong></td>
+                  <td>
+                    ⑥ 高绩效者特征分析<br>
+                    ⑦ 敬业度提升驱动因素分析
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>身心健康与预防</strong></td>
+                  <td>
+                    ⑧ 员工个体离职风险分析<br>
+                    ⑨ 员工个体休职风险分析（心理健康异常的早期征兆检测）
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            HR Tech的模型构建是一个不断提出假设并脚踏实地进行验证的试错过程，需要正视预测结果与现实之间的差距，并持续耐心地修正模型。与此同时，基于数据与模拟的方法具有作为<strong>“虚拟实验（Virtual Experiment）”</strong>的巨大优势。即便是现实组织中执行风险较高的举措，或打破常规的新颖配置与干预构想，也能在虚拟空间中快速、安全地试行与验证，从而大幅提升组织发展的探索速度。
+          </p>
+
+          <h3>3．“机微力”在多元与包容（D&amp;I）中的作用</h3>
+          <p>
+            与技术层面的定量方法并行且不可或缺的，是针对人类情感与意识层面的介入。在多元背景成员协同工作的多元与包容（D&amp;I）现场，仅靠学习理论知识无法达成真正的相互理解。
+          </p>
+          <p>
+            从导入机微力（KIBI理论）现场的实践对话中，可以归纳出以下阶段性演进过程：
+          </p>
+
+          <div class="quote-box">
+            <strong>从认知理解走向情感共鸣的过程：</strong><br>
+            1. 首先，将KIBI理论作为系统性知识加以理解（认知基础的形成）。<br>
+            2. 其次，在真实对话场景中经历“机微”交织、伴随价值观碰撞与心理阵痛的互动（建立本质关系的起点）。<br>
+            3. 唯有经历此类摩擦之后，机微力才真正开始发挥<strong>共通语言</strong>的作用——不排斥他者异质性，而是“认可差异为美，视交融为宝”。
+          </div>
+
+          <p>
+            组织内部创新的关键在于，拥有不同专业背景与文化的部门及成员能否在不被同质化的前提下，“保持差异”地相互接纳并结合成新价值。机微力正是媒介这种异质性结合的关键接口。
+          </p>
+
+          <h3>4．作为“组织阻尼器”的机微力与未来展望</h3>
+          <p>
+            在环境剧变与技术快速迭代的现代组织中，结构改革与战略调整必然引发心理层面的“震荡”。将机微力渗透至整个组织的本质意义，在于其吸收并缓和此类震荡的<strong>“组织阻尼器（Organizational Damper）”</strong>功能。
+          </p>
+          <p>
+            正如建筑结构中的减震阻尼器通过吸收外部冲击能量防止建筑倒塌一样，当组织中的每一位成员都具备机微力时，变革带来的心理冲击便能得到有效缓冲，从而保障整个组织的<strong>心理安全感（Psychological Safety）</strong>。将AI与HR Tech的客观数据驱动与机微力的人文缓冲机制作为双轮并行落地，将成为下一代自律分布式组织运营的重要设计原则。
+          </p>
+
+          <div class="paper-notes">
+            <h4>附注与参考文献 / Notes &amp; References</h4>
+            <ul>
+              <li><strong>初出与重构说明：</strong>本研究笔记以作者过往发表的专业期刊专栏（2021年7月《AI时代与感性时代更应珍视的“机微力”——与技术的乘法效应：来自现场的观察》）为基础，立足一般社团法人 机微力研究所的非营利学术研究立场，补充HR Tech应用领域体系化与组织论视角全面重构并发展而成。</li>
+              <li><strong>利益冲突（COI）声明：</strong>本研究笔记系一般社团法人 机微力研究所非营利学术活动成果，不以推荐任何特定商业产品、测评认证或服务为目的。</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; 返回期刊首页（目录）</a>
+        </div>
+      </article>
+
+      <!-- ================= SPANISH ================= -->
+      <article class="lang-content" data-lang="es" lang="es">
+        <div class="translation-banner">
+          <strong>Traducción al español:</strong> Versión completa en español de este artículo. La versión canónica oficial se publica en japonés.
+        </div>
+        <div class="paper-header">
+          <span class="paper-type">Nota de investigación / Research Note (ID: KARI-RN-2026-02)</span>
+          <h2 class="paper-title-main">Un modelo integrado de la "Capacidad KIBI" y HR Tech en organizaciones impulsadas por IA y datos: Equilibrando la gestión cuantitativa del talento con la seguridad psicológica</h2>
+          <p class="paper-title-sub">Título original en japonés: AI・データ駆動型組織における「機微力（KIBI）」とHR Techの統合モデル：定量的タレントマネジメントと心理的安全性の両立に向けた考察</p>
+          <p class="paper-authors">Yohei Yamamoto</p>
+          <p class="paper-affiliation">KIBI Ability Research Institute, Tokio, Japón</p>
+          <p class="paper-citation-meta">Volumen/Número: Vol. 1, No. 1, pp. 7–10 | Publicación: Diciembre de 2026 | Acceso abierto (HTML completo)</p>
+        </div>
+
+        <div class="abstract-box">
+          <h3>Resumen / Abstract</h3>
+          <p>
+            Esta nota de investigación analiza el papel de la "Capacidad KIBI" —la aptitud humana para percibir e inferir cambios sutiles en las emociones y el contexto— en organizaciones modernas impulsadas por la IA y el análisis de datos de recursos humanos (HR Tech), desde dos perspectivas complementarias: la tecnología (predicción cuantitativa y experimentación virtual) y la interacción humana (inclusión de la diversidad y seguridad psicológica). Primero, sistematiza nueve dominios de aplicación que combinan datos KIBI con HR Tech (selección científica, análisis de desempeño futuro, predicción de rotación temprana, asignación óptima, conformación de equipos por afinidad, análisis de alto desempeño, factores de compromiso y análisis de riesgo de renuncia o baja laboral), destacando las ventajas de la experimentación virtual segura. Segundo, centrándose en la superación de fricciones interpersonales en entornos de Diversidad e Inclusión (D&amp;I), propone el valor funcional de la Capacidad KIBI como un "Amortiguador Organizacional" (Organizational Damper) capaz de absorber las fluctuaciones psicológicas derivadas del cambio organizacional.
+          </p>
+          <p class="keywords"><strong>Palabras clave:</strong> Capacidad KIBI, HR Tech, People Analytics, Diversidad e Inclusión (D&amp;I), Seguridad psicológica, Amortiguador organizacional</p>
+        </div>
+
+        <div class="paper-body">
+          <h3>1. Introducción</h3>
+          <p>
+            A medida que avanza la implementación social de la IA generativa y la ciencia de datos, la toma de decisiones organizacionales y la gestión del talento están migrando rápidamente de enfoques tradicionales basados en la intuición y la experiencia hacia modelos cuantitativos y científicos basados en datos (HR Tech y People Analytics). Sin embargo, la verdadera fuente de la innovación y el crecimiento sostenible reside en la interacción y la convicción emocional de personas con valores diversos; la mera optimización numérica no puede evitar la fricción interna ni el desgaste psicológico.
+          </p>
+          <p>
+            En el KIBI Ability Research Institute, definimos la capacidad de percibir e inferir cambios sutiles en los sentimientos ajenos como <strong>"Capacidad KIBI"</strong>, impulsando investigaciones sobre su medición cuantitativa y su aplicación al desarrollo del talento y las organizaciones en congresos académicos nacionales e internacionales. Esta nota presenta un marco que integra la tecnología (HR Tech) con la sensibilidad humana (Capacidad KIBI) y describe su función como "Amortiguador Organizacional" en entornos diversos.
+          </p>
+
+          <h3>2. Integración de la Capacidad KIBI y HR Tech: Nueve dominios y experimentación virtual</h3>
+          <p>
+            La combinación de métricas de Capacidad KIBI e indicadores conductuales con HR Tech permite fortalecer estructuralmente todo el ciclo de gestión del talento, desde la selección y la asignación hasta el desarrollo y la retención. Los temas principales que actualmente se estudian y validan en el Instituto y en organizaciones colaboradoras se agrupan en nueve dominios (Tabla 1).
+          </p>
+
+          <div class="figure-box">
+            <div class="figure-caption">Tabla 1. Nueve dominios de investigación y aplicación que combinan datos KIBI y HR Tech</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">Fase</th>
+                  <th style="width: 74%;">Temas específicos de análisis y modelado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Selección y adaptación inicial</strong></td>
+                  <td>
+                    (1) Selección científica mediante gestión de datos de RR. HH. y técnicas estadísticas<br>
+                    (2) Análisis del desempeño futuro de nuevas incorporaciones<br>
+                    (3) Análisis predictivo de rotación a corto plazo en nuevos ingresos
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Asignación y formación de equipos</strong></td>
+                  <td>
+                    (4) Construcción de modelos de asignación óptima de puestos<br>
+                    (5) Asignación basada en compatibilidad (optimización de dinámicas de equipo)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Desarrollo y potenciación</strong></td>
+                  <td>
+                    (6) Análisis de características de colaboradores de alto desempeño<br>
+                    (7) Análisis de factores impulsores del compromiso (engagement)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Bienestar y prevención</strong></td>
+                  <td>
+                    (8) Análisis individualizado del riesgo de renuncia<br>
+                    (9) Análisis individualizado del riesgo de baja laboral (detección temprana de malestar psicológico)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            La construcción de modelos en HR Tech es un proceso iterativo de ensayo y error basado en la formulación y verificación constante de hipótesis. Exige perseverancia para examinar con honestidad la brecha entre las predicciones y la realidad y ajustar los modelos de forma continua. No obstante, el enfoque basado en datos y simulación ofrece una gran ventaja como <strong>"Experimentación Virtual"</strong>: incluso iniciativas con alto riesgo de ejecución en la práctica real o propuestas innovadoras de asignación fuera de lo convencional pueden probarse de forma rápida y segura en un entorno virtual, acelerando notablemente la exploración en el desarrollo organizacional.
+          </p>
+
+          <h3>3. El papel de la "Capacidad KIBI" en la Diversidad e Inclusión (D&amp;I)</h3>
+          <p>
+            En paralelo al enfoque tecnológico cuantitativo, resulta indispensable intervenir en la dimensión emocional y consciente de las personas. En los entornos de Diversidad e Inclusión (D&amp;I), donde colaboran personas con trayectorias diversas, la mera adquisición de conocimientos teóricos no basta para lograr una comprensión mutua genuina.
+          </p>
+          <p>
+            El diálogo práctico en entornos que implementan la teoría KIBI revela el siguiente proceso escalonado:
+          </p>
+
+          <div class="quote-box">
+            <strong>De la comprensión cognitiva a la resonancia emocional:</strong><br>
+            1. Primero, comprender sistemáticamente la teoría KIBI como conocimiento estructurado (formación de la base cognitiva).<br>
+            2. Segundo, experimentar interacciones reales en las que los matices sutiles se entrelazan, atravesando choques de valores y cierta fricción psicológica (punto de partida de vínculos auténticos).<br>
+            3. Solo tras superar dicha fricción, la Capacidad KIBI comienza a operar como un <strong>lenguaje común</strong> que no excluye la diferencia, sino que valora la diversidad y convierte la mezcla de perspectivas en un tesoro organizacional.
+          </div>
+
+          <p>
+            La clave de la innovación organizacional radica en que áreas y miembros con distintas especialidades y culturas puedan aceptarse mutuamente "siendo diferentes", sin homogeneizarse, combinando su diversidad para crear nuevo valor. La Capacidad KIBI actúa como la interfaz mediadora que posibilita esa síntesis de la heterogeneidad.
+          </p>
+
+          <h3>4. La Capacidad KIBI como "Amortiguador Organizacional" y perspectivas futuras</h3>
+          <p>
+            En las organizaciones actuales, sometidas a cambios constantes y rápida adopción tecnológica, las "sacudidas" psicológicas derivadas de reformas estructurales o giros estratégicos son inevitables. El significado profundo de difundir la Capacidad KIBI en toda la organización reside en su función como <strong>"Amortiguador Organizacional" (Organizational Damper)</strong> que absorbe y atenúa dichas tensiones.
+          </p>
+          <p>
+            Así como los amortiguadores sísmicos en arquitectura absorben la energía de impactos externos para evitar el colapso de un edificio, cuando cada miembro desarrolla la Capacidad KIBI, el impacto psicológico del cambio se amortigua y se preserva la <strong>seguridad psicológica</strong> colectiva. Implementar en paralelo la analítica objetiva de IA/HR Tech y la capacidad humana de amortiguación que ofrece KIBI constituye un principio de diseño esencial para las organizaciones autónomas y descentralizadas de próxima generación.
+          </p>
+
+          <div class="paper-notes">
+            <h4>Notas y referencias / Notes &amp; References</h4>
+            <ul>
+              <li><strong>Nota sobre publicación previa y reconstrucción:</strong> Esta nota se fundamenta en una columna especializada publicada previamente por el autor en julio de 2021 y ha sido reconstruida y ampliada integralmente desde la perspectiva académica sin fines de lucro del KIBI Ability Research Institute, incorporando la sistematización de dominios HR Tech y un marco de teoría organizacional.</li>
+              <li><strong>Declaración de conflicto de intereses (COI):</strong> Este trabajo se elaboró como parte de las actividades académicas sin fines de lucro del KIBI Ability Research Institute y no tiene por objeto promocionar ningún producto, certificación o servicio comercial específico.</li>
+            </ul>
+          </div>
+
+          <a href="index.html" class="back-link">&larr; Volver al inicio de la revista (Índice)</a>
+        </div>
+      </article>
+
     </section>
   </main>
 
+  
   <footer>
     <div class="footer-grid">
       <div>
-        <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
-        〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        <div class="lang-content active" data-lang="ja" lang="ja">
+          <strong>一般社団法人 機微力研究所</strong>（KIBI Ability Research Institute）<br>
+          〒110-0016 東京都台東区台東3-42-7 2階 / TEL: 03-6848-1191
+        </div>
+        <div class="lang-content" data-lang="en" lang="en">
+          <strong>KIBI Ability Research Institute</strong> (General Incorporated Association)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokyo 110-0016, Japan / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="zh" lang="zh">
+          <strong>一般社团法人 机微力研究所</strong>（KIBI Ability Research Institute）<br>
+          日本东京都台东区台东3-42-7 2层（邮编110-0016） / TEL: +81-3-6848-1191
+        </div>
+        <div class="lang-content" data-lang="es" lang="es">
+          <strong>KIBI Ability Research Institute</strong> (Asociación General Incorporada)<br>
+          2F, 3-42-7 Taito, Taito-ku, Tokio 110-0016, Japón / TEL: +81-3-6848-1191
+        </div>
       </div>
       <div>
-        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">研究所公式サイト</a>
+        <a href="https://kibi-lab.or.jp/" target="_blank" rel="noopener">
+          <span class="lang-inline active" data-lang="ja">研究所公式サイト</span>
+          <span class="lang-inline" data-lang="en">Official Institute Website</span>
+          <span class="lang-inline" data-lang="zh">研究所官方网站</span>
+          <span class="lang-inline" data-lang="es">Sitio web oficial del Instituto</span>
+        </a>
       </div>
     </div>
     <div class="copyright">
       &copy; 2026 KIBI Ability Research Institute. All rights reserved.
     </div>
   </footer>
+
+  
+  <script>
+    (function () {
+      const SUPPORTED = ['ja', 'en', 'zh', 'es'];
+      const STORAGE_KEY = 'kibi_journal_lang';
+
+      function setLanguage(lang, save) {
+        if (!SUPPORTED.includes(lang)) lang = 'ja';
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.lang-content, .lang-inline, .lang-flex').forEach(el => {
+          el.classList.toggle('active', el.dataset.lang === lang);
+        });
+
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+      });
+
+      // Priority: URL ?lang=xx > localStorage > browser language > default 'ja'
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+      let savedLang = '';
+      try { savedLang = (localStorage.getItem(STORAGE_KEY) || '').toLowerCase(); } catch (e) {}
+      const navLang = (navigator.language || 'ja').toLowerCase().slice(0, 2);
+
+      if (SUPPORTED.includes(urlLang)) {
+        setLanguage(urlLang, true);
+      } else if (SUPPORTED.includes(savedLang)) {
+        setLanguage(savedLang, false);
+      } else if (SUPPORTED.includes(navLang)) {
+        setLanguage(navLang, false);
+      } else {
+        setLanguage('ja', false);
+      }
+    })();
+  </script>
 
 </body>
 </html>
